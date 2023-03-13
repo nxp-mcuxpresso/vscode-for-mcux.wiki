@@ -1,0 +1,1 @@
+### Use this GitHub Issues section to report ambiguities or problems encountered in this documentation. For MCUXpresso for Visual Studio Code extension issues, feedback or search for solutions and ideas please follow [Community page](https://community.nxp.com/t5/Restricted-Beta-MCUXpresso-for/gh-p/60523).
