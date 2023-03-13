@@ -1,0 +1,49 @@
+# Devicetree
+
+A devicetree is a data structure that is used to *describe* and *configure* hardware. It is extensively used in Zephyr projects.
+
+
+## Prerequisites
+
+In order to use the provided devicetree view, it is necessary to have a Zephyr project and the *Devicetree Compiler* (DTC) installed. For more information, refer to [Zephyr](Working-with-Zephyr) and [Dependecies Installation](Dependency-Installation).
+
+
+## Devicetree view
+
+After compiling the Zephyr Project and refreshing the Devicetree view, it will be populated with a tree-like view of the hardware hierarchy of the project. You can inspect the nodes and their associated values. 
+
+![Devicetree overview](./pictures/nxp-devicetree-overview.png)
+
+Clicking on a node will redirect the user to the source definition of that node. If the node is the merge result of multiple definitions, the one that sets the final value will be opened.
+
+
+## Devicetree view commands
+
+The node name and value can be copied to the clipboard by opening the *context menu* (right click on a node), and choosing the *Copy Name* command.
+
+![Copy Name](./pictures/nxp-devicetree-copyname.png)
+
+Node values can be referenced programmatically in source code, using specific macros. These can be generated for most of the nodes by opening the *context menu* and choosing the *Copy C Identifier* command.
+
+![Copy C Identifier](./pictures/nxp-devicetree-copyidentifier.png)
+
+This will copy the associated macro to the clipboard. For more information, refer to [Devicetree bindings](https://docs.zephyrproject.org/latest/build/dts/bindings.html).
+
+
+## Devicetree overlay files
+
+There are multiple ways to override nodes and properties found in the device tree. The most convenient one is to create an overlay file with the required changes. The devicetree view keeps track of the overlay files used during compilation under the *Overlay files* category. 
+
+If there are no overlay files created for the current project, one can easily be added by clicking the prompt under overlay files.
+
+![Create overlay prompt](./pictures/nxp-devicetree-createoverlay.png)
+
+After creating the overlay file, the view will be refreshed and display the currently available overlay files. Clicking on an overlay file will open a new tab in order to edit it.
+
+If there are multiple overlay files, the one used during the build process will have a *check* next to it.
+
+![Multiple overlay files](./pictures/nxp-devicetree-multipleoverlays.png)
+
+After modifying an overlay file, it is necessary to rebuild the project and refresh the view for it to update.
+
+For more information on how to use overlay files, refer to [Devicetree HOWTOs](https://docs.zephyrproject.org/latest/build/dts/howtos.html#use-devicetree-overlays).
