@@ -32,3 +32,5 @@ The Unregister Energy Measurement Archive button can be used to remove the selec
 The Energy Measurement File Path preference is used to set the desired location of the decompressed archive.
 
 ![EnergyPreference](./pictures/nxp-energy-file-path-preference.png)
+
+[home](Home)

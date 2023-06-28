@@ -72,3 +72,5 @@ Once an image is loaded into this view, you have several other options in toolba
 - Option to strip or to keep assembly symbols from Callgraph. By default, assembly symbols are removed from Callgraph. The symbols are considered as "assembly" if the user is using -fstack-usage to generate stack usage information for the symbols from C/C++ sources, but some symbols from disassembled application are not found in this generated stack usage information.
 
 ![Asm stripping](./pictures/nxp-imageinfo-asm-stripping.png)
+
+[home](Home)

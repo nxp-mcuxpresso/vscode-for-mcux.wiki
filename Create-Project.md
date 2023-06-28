@@ -124,3 +124,5 @@ A view with the list of all the available components will become open, just sele
 ![Select components](./pictures/nxp-select-components.png)
 
 The component will be added in the component list inside CmakeList.
+
+[home](Home)

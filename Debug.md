@@ -68,3 +68,5 @@ The second step is to configure a console for semihost printing. Our recommendat
 
 >**NOTE:** If the mcuxTelnetPort field is not set, alternative method to configure the Serial Monitor is to identify the default semihost port set by the debugger connection (this can be detected in the Debug Console log) and to use that port for TCP port configuration. But this supposes that at each debug session, a new port is generated so Serial Monitor should be reconfigured. For this reason, we recommend setting mcuxTelnetPort field to preserve the same port between consecutive debug sessions.
 >![Semihosting Port](./pictures/nxp-debug-semihosting-port.png)
+
+[home](Home)

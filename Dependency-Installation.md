@@ -66,3 +66,5 @@ If a machine is not connected to the internet, preventing access to the online f
 - Start MCUXpresso Installer on the target machine and select and install the components as created in the offline image.
 
 >**NOTE:** Some installation steps (the ones requiring active internet connection at install) are not included in the offline image (example: python modules). These are not addressed by the current offline image functionality.
+
+[home](Home)

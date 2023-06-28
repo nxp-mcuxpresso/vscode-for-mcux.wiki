@@ -83,3 +83,5 @@ If a repository is removed from view but some information is required by a proje
 Once a repository is installed, the Source Control view within Visual Studio Code will track all sub-repositories that constitute the given git repository.  This is a useful utility for monitoring changes made during development.
 
 ![Source control repository](./pictures/nxp-source-control-gitsdk.png)
+
+[home](Home)

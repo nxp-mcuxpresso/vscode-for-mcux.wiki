@@ -62,3 +62,5 @@ Zephyr kernel configuration configuration can be changed by editing zephyr/.conf
 To open Kconfig graphical interface go to the project's context menu and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the KConfig interface.
 
 ![Zephyr KConfig interface](./pictures/nxp-zephyr-kconfig.png)
+
+[home](Home)

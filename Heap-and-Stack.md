@@ -36,3 +36,5 @@ In order to have data populated, this view retrieves various data from target (r
 Pressing once again, it will re-enable the full functionality.
 
 ![Heap Stack Enable](./pictures/nxp-debug-heap-stack-enable.png)
+
+[home](Home)

@@ -50,3 +50,5 @@ If a newer version of the packs are available online, use the context menu to *U
 ## Create a project
 
 Go to *Import Example* viewer as explained on [Create and build project](Create-Project) and select the Open-CMIS Pack repository.
+
+[home](Home)

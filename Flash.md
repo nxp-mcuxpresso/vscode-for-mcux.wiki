@@ -38,3 +38,5 @@ The preview can be accessed by pressing the **Preview** button next to **Run** b
 
 * Keep wizard open upon completion - whether the Flash Programmer wizard will be kept open after the flash operation. 
 >**NOTE:** the wizard will remain open regardless of this option if the operation fails.
+
+[home](Home)
