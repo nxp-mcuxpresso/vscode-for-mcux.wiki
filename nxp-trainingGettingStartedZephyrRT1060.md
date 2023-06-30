@@ -562,22 +562,11 @@ This Kconfig lab is completed.  But the following steps will clean up the VS Cod
 #   3   Debug Lab
 In this lab, we will go through detailed steps to run the Synchronization application on the RT1060 EVKB. The Debug lab includes steps to build/debug the application and details on debug tools/controls in VS Code. It also includes steps to enable thread awareness by setting up Kconfig symbols for the application example. We will take a closer look at key features like Thread status, Stack usage, Call Stack, Thread structure, and more.
 
-
-
-
-
-
-
-
-
-
-
 ## 3.1  Import Synchronization application example 
 Follow the steps to import the example, similar to the steps in the ***Zephyr_VS_Code_hello_world_lab guide***.
-1.	To import the synchronization application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel. 
+1.	To import the synchronization application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel.  
 
-
- 
+    ![Import Example](./pictures/training-zephyr-3-1-1.png)
 
 2.	Select the following board settings to import the example:
 
@@ -587,7 +576,7 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
     -	For application type, select **Repository Application**.
     -	Click **Create** and the example should be added to the Projects view.
 
- 
+        ![Synchronization Zephyr](./pictures/training-zephyr-3-1-2.png)
  
 ##  3.2 Enable thread awareness and build the example
 1.	To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. Repeat the steps in the ***Zephyr_VS_Code_Kconfig_lab guide*** to modify the prj.conf file and verify the generated .config file. 
@@ -599,31 +588,23 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
     CONFIG_THREAD_STACK_INFO=y
     ```
  
+     ![CONFIG Values](./pictures/training-zephyr-3-2-1.png)
+
 2.	In the MCUXpresso view, right-click the project and select **Clean selected** (in case the project was previously built on an NXP laptop). 
- 
+
+    ![Clean Project](./pictures/training-zephyr-3-2-2.png)
 
     The output window during the Clean shows progress, and after the Clean shows the Build files:
 
-
- 
-
-
+    ![Clean Output](./pictures/training-zephyr-3-2-2b.png)
 
 3.	Build the project by clicking the **Build Selected** Gear icon. 
 
- 
+    ![Build Selected](./pictures/training-zephyr-3-2-3a.png)
 
     After the build, the debug console window displays the memory usage (or compiler errors if any). 
 
-
- 
-
-
-
-
-
-
-
+    ![Build Output Results](./pictures/training-zephyr-3-2-3b.png)
 
 4.	Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
@@ -642,6 +623,7 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
     ```json
     "setupCommands": [{"text":"set remotetimeout 60000"}],
      ```
+    ![Explorer Launch.Json](./pictures/training-zephyr-3-2-4.png)
 
 5.	To enable the Peripheral view in VS Code for debugging, we need to add the svdPath pointing to the SVD file in the launch.json file. Please refer to the ***Zephyr_VS_Code_installation_lab*** guide and follow the steps to import the MCUXpresso SDK repository.
 
@@ -650,18 +632,24 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
     ```json
     "svdPath": "C:/Users/NXP/mcux-sdk/svd/MIMXRT1062/MIMXRT1062.xml",
     ```
-    
+
+    ![SVD Path Added](./pictures/training-zephyr-3-2-5.png)
+
 ##  3.3 Exploring Debug Tools and Controls 
 After building the application and enabling thread awareness, let’s explore the debug tools and controls in the Run and Debug view. 
 
 1.	If not already connected to the board, connect the micro-USB cable to J1, to power and debug the EVK. Connect the Serial monitor to the EVK’s COM port and click **Start Monitoring**. 
- 
+
+    ![Serical Monitor](./pictures/training-zephyr-3-3-1.png)
 
 2.	Click the play icon to **Debug** the Synchronization application.
- 
+
+    ![Debug Project](./pictures/training-zephyr-3-3-2.png)
 
 3.	If this target selection pops up at the top of the window, select the **zephyr_final (zephyr.elf)** in the pop-up for selecting the launch target.
- 
+
+    ![Zephyr Target Selection](./pictures/training-zephyr-3-3-3.png)
+
 4.	The following debug tools/controls are enabled in the Run and Debug view:
     1.	**Debug controls**: Resume/Pause, Step over, Step into, Restart, Stop
     2.	**Variables**: Locals and Registers 
@@ -670,11 +658,11 @@ After building the application and enabling thread awareness, let’s explore th
     5.	**Breakpoints**: Add, toggle, and view breakpoints in the code
     6.	**Status ribbon**: Ribbon color changes to orange
 
- 
+        ![Debug Perspective](./pictures/training-zephyr-3-3-4.png)
 
 5.	To continue with the debug execution click **Resume**. The application prints hello world (both threads) in the Serial Monitor view.
- 
 
+    ![Serial Monitor Output](./pictures/training-zephyr-3-3-5.png)
 
 ##  3.4 Debugging with Thread awareness – RTOS Viewer
 The synchronization application has two threads (threadA and threadB) taking turns printing a message to the console. The example uses semaphores to synchronize the two tasks. 
@@ -683,36 +671,42 @@ The synchronization application has two threads (threadA and threadB) taking tur
 1.	While the debug session is active, go to the **Run and Debug** view, and open the source file with the main() subroutine in the editor.
 
     Add a breakpoint by double-clicking on the left side of line 48. A red dot next to the line and an entry in the Breakpoints window confirms the addition of the breakpoint. 
- 
 
+    ![Add Breakpoint](./pictures/training-zephyr-3-4-1.png)
 
 2.	The debug session will halt at the helloLoop(), and the debug controls can be used to resume or step through the code. The synchronization application will print to the terminal after clicking **Resume** a couple of times.
  
+     ![RTOS VIEWER 1](./pictures/training-zephyr-3-4-2a.png)
+
     When the debugger halts at the breakpoint, the application threads and details are displayed in the RTOS viewer window. The details include the status of each thread along with its priorities, stack pointer, and stack usage. 
 
     **Pause** the debug session to notice the changes in the status of each thread.
  
+      ![RTOS VIEWER 2](./pictures/training-zephyr-3-4-2b.png)
 
 3.	Along with the RTOS viewer, the **Call Stack** window provides more information about the threads in the application:
     -	Thread 1: **threadA**
 
-    
+         ![Thread A](./pictures/training-zephyr-3-4-3a.png)    
 
     -	Thread 2: **idle** 
 
-    
+         ![Idle Thread](./pictures/training-zephyr-3-4-3b.png)    
 
     -	Thread 3: **threadB**
 
- 
+         ![Thread B](./pictures/training-zephyr-3-4-3c.png)    
 
 4.	The **Watch** window and the **Variables** window can be used to add local variables and CPU registers that need to be monitored.
 
-           
+    ![Watch and Variables](./pictures/training-zephyr-3-4-4.png)       
 
 5.	The Peripheral View will be added to the Debug view when the debugger is connected. To search for a specific peripheral, type the name in the text box (eg. LPUART).
- 
- 
+
+
+    ![Peripheral View](./pictures/training-zephyr-3-4-5a.png)    
+
+    ![Peripheral View LPUART](./pictures/training-zephyr-3-4-5b.png)    
 
 6.	To end the debug session, remove all Breakpoints and resume the application. Click **Stop** to end the debug session. Click **Stop Monitoring** to disconnect the Serial Monitor. To revert the changes made to the git repo please go through the ***Zephyr_VS_Code_hello_world_Lab guide***.
 
