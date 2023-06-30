@@ -162,7 +162,7 @@ It can be disconnected by clicking Stop Monitoring after debug.
 ##  1.5 Debug the application
 Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
-    :information_source: This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
+    ℹ️ This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
 
 
 To update the launch file, switch to the Explorer view (Ctrl+Shift+E) and open the file
