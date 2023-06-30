@@ -83,88 +83,99 @@ After successfully installing Zephyr and setting up the VS Code extension for MC
 
     Use Git to revert any changes made to the Zephyr repository (repo).  These steps show a command-line option to reset the repo.  This could be done using the Source Control view in VS Code, but it can be very slow waiting for VS Code to index all the Git repos in the workspace.
 
-2. Open the Terminal view in VS Code.  If it is not visible in the workspace, use the menu
- 
-    View->Terminal.
- 
+2. Open the **Terminal view** in VS Code.  If it is not visible in the workspace, use the menu **View->Terminal**.
+
+    ![View Terminal](./pictures/training-zephyr-1-1-2.png)
 
 3. The Terminal provides a Powershell prompt, and should start in the directory of your active project.   
 
+    ![View Terminal](./pictures/training-zephyr-1-1-3.png)
+
 4. For these Git commands, you should change directories to the Zephyr repo directory, like C:\Users\NXP\zephyrproject\zephyr .  You can use the commands cd .. as needed to back up to the zephyr folder:
- 
+
+    ![View Terminal](./pictures/training-zephyr-1-1-4.png)
 
 5. The git status command will list any files that have changed locally since the last commit in the Git repo.
- 
+
+    ![View Terminal](./pictures/training-zephyr-1-1-5.png) 
 
 6. This Git command will clean any untracked files and delete them.  We are excluding the __repo__ directory links here, because these are created by the VS Code extension when the projects are imported.
 
     git clean -df -e __repo__
- 
+    ![View Terminal](./pictures/training-zephyr-1-1-6.png)
 
 7. For files tracked in the repo, we will revert them with this command:
 
     git reset --hard 
- 
+
+     ![View Terminal](./pictures/training-zephyr-1-1-7.png)
 
  8. Click the MCUXpresso view on the left toolbar.  Find any open projects, the example shown here is the button.  Right-Click on the project, and select Project > Remove Project from Workspace.
 
- 
+     ![View Terminal](./pictures/training-zephyr-1-1-8.png)
 
 Now the workspace has been reset to its starting point.  We can begin the lab in the next section.
 
-
-
-
 ##  1.2 Import hello_world sample 
-1.	To import the hello_world application from the Zephyr Repository, click Import example from Repository in the Projects view.
+1.	To import the hello_world application from the Zephyr Repository, click **Import example from Repository** in the Projects view.
 
- 
+    ![View Terminal](./pictures/training-zephyr-1-2-1.png)
 
 2.	Select the following board settings to import the example:
--	For selecting the board, type RT1060 to find the board arm/mimxrt1060_evkb. 
-Make sure that the board ends with ‘B’ for the EVKB.
--   For selecting the example, type hello to find the application samples/hello_world
--   For application type, select Repository Application.
--   Click Create and the example should be added to the Projects view.
+-	For selecting the board, type **RT1060** to find the board **arm/mimxrt1060_evkb**. 
+Make sure that the board ends with ‘B’ for the EVK**B**.
+-   For selecting the example, type **hello** to find the application **samples/hello_world**
+-   For application type, select **Repository Application**.
+-   Click **Create** and the example should be added to the Projects view.
+
+    ![View Terminal](./pictures/training-zephyr-1-2-2.png)
 
 ##  1.3 Build the application
 The hello_world project needs to build the application image. After the code builds without any errors, the application can be run on the EVK board. 
-1.	In the MCUXpresso view, right-click the project and select Clean selected (in case the project was previously built on an NXP laptop). 
- 
+1.	In the MCUXpresso view, right-click the project and select **Clean selected** (in case the project was previously built on an NXP laptop). 
+
+    ![View Terminal](./pictures/training-zephyr-1-3-1.png)
 
     The output window during the Clean shows progress, and after the Clean shows the Build files:
- 
 
-2.	Build the project by clicking the Build Selected Gear icon. 
- 
+    ![View Terminal](./pictures/training-zephyr-1-3-1b.png)
 
-    After the build, the debug console window displays the memory usage (or compiler errors if any). 
- 
+2.	Build the project by clicking the **Build Selected** Gear icon. 
+
+     ![View Terminal](./pictures/training-zephyr-1-3-2a.png)
+
+     After the build, the debug console window displays the memory usage (or compiler errors if any). 
+
+    ![View Terminal](./pictures/training-zephyr-1-3-2b.png)
 
 ##  1.4 Connect Serial Monitor to the board
 To use the Serial Monitor integrated into VS Code, connect the micro-USB cable to J1 to power the EVK. 
 The onboard debugger provides a USB-UART bridge to interface with the Serial monitor.
 
-1.	Connect the Serial monitor to the EVK’s COM port and select the Baud rate. The screenshots show the EVK enumerates as COM17, but the COM port number may be different for you.  To capture the data sent over UART, click Start Monitoring. 
-It can be disconnected by clicking Stop Monitoring after debug.
- 
+1.	Connect the Serial monitor to the EVK’s **COM port** and select the **Baud rate**. The screenshots show the EVK enumerates as COM17, but the COM port number may be different for you.  To capture the data sent over UART, click **Start Monitoring**. 
+
+    It can be disconnected by clicking **Stop Monitoring** after debug.
+
+     ![View Terminal](./pictures/training-zephyr-1-4-1.png)
 
 2.	If the serial monitor view is disabled, right-click on the panel and select the Serial Monitor option.
- 
+
+     ![View Terminal](./pictures/training-zephyr-1-4-2.png)
 
 3.	Optional settings for the Serial Monitor: 
     1.	To add a monitor for another COM port select **Open an additional monitor**.
     2.	Click the icon to clear the output terminal. 
     3.	Click the **gear** icon for additional settings (data bits, stop bits, parity, DTR, RTS). 
     4.	To send a message to the serial terminal, type the command in the text box.
- 
+
+     ![View Terminal](./pictures/training-zephyr-1-4-3.png)
 
 ##  1.5 Debug the application
 Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
 > **Note** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
 
-To update the launch file, switch to the Explorer view (Ctrl+Shift+E) and open the file
+To update the launch file, switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
 **hello_world > .vscode > launch.json**
 
@@ -178,23 +189,32 @@ Add this line, and save the file (Ctrl+S):
 "setupCommands": [{"text":"set remotetimeout 60000"}],
 ```
 
-1.	Click the play icon to Debug the application:
- 
+![View Terminal](./pictures/training-zephyr-1-5-0.png)
 
-2.	If the target selection pops up at the top of the window, select the generated zephyr_final, zephyr.elf file to download and debug.
+1.	Click the play icon to **Debug** the application:
 
- 
+     ![View Terminal](./pictures/training-zephyr-1-5-1.png)
+
+2.	If the target selection pops up at the top of the window, select the generated **zephyr_final, zephyr.elf** file to download and debug.
+
+     ![View Terminal](./pictures/training-zephyr-1-5-2.png)
+
 3.	In the Serial Monitor view, the application prints the boot banner during the startup code before reaching main().
-  
+
+     ![View Terminal](./pictures/training-zephyr-1-5-3.png)
+
 4.	The execution will pause at the default breakpoint at main(). 
-To continue execution click Continue on the debug options.
- 
+To continue execution click **Continue** on the debug options.
+
+     ![View Terminal](./pictures/training-zephyr-1-5-4.png)
 
 5.	In the Serial monitor view, the application prints hello world.
 
-  
+     ![View Terminal](./pictures/training-zephyr-1-5-5.png)
 
-6.	 Click Stop to end the debug session.
+6.	 Click **Stop** to end the debug session.
+
+     ![View Terminal](./pictures/training-zephyr-1-5-6.png)
 
 #   2 Kconfig Lab
 The software used to build Zephyr applications can be configured at build time to adapt for specific application and platform needs. Configuration is handled through Kernel Config (Kconfig), which is the same configuration system used by the Linux kernel. The goal is to support configuration without having to change any source code.
