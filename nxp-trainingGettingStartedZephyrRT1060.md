@@ -102,6 +102,7 @@ After successfully installing Zephyr and setting up the VS Code extension for MC
 6. This Git command will clean any untracked files and delete them.  We are excluding the __repo__ directory links here, because these are created by the VS Code extension when the projects are imported.
 
     git clean -df -e __repo__
+
     ![View Terminal](./pictures/training-zephyr-1-1-6.png)
 
 7. For files tracked in the repo, we will revert them with this command:
@@ -216,6 +217,8 @@ To continue execution click **Continue** on the debug options.
 
      ![View Terminal](./pictures/training-zephyr-1-5-6.png)
 
+---
+
 #   2 Kconfig Lab
 The software used to build Zephyr applications can be configured at build time to adapt for specific application and platform needs. Configuration is handled through Kernel Config (Kconfig), which is the same configuration system used by the Linux kernel. The goal is to support configuration without having to change any source code.
 
@@ -240,34 +243,40 @@ For Zephyr application development, typical Kconfig options are set at the appli
 
 ##  2.1 Changing a Kconfig symbol for an application
 First we will import a Zephyr sample application into VS Code, build it, explore the existing Kconfig symbols, and make a simple Kconfig change.  This section uses the blinky application, and will modify the application Kconfig in [prj.conf](https://github.com/zephyrproject-rtos/zephyr/blob/main/samples/basic/blinky/prj.conf).
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in Zephyr_VS_Code_hello_world_Lab.pdf.
-  
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in ***Zephyr_VS_Code_hello_world_Lab.pdf***.
+
+    ![Import Zephyr Example](./pictures/training-zephyr-2-1-1.png)
 2.	Import the blinky sample with the following settings:
     -	For the board, you can type **RT1060** to filter the board **arm/mimxrt1060_evkb**. Be sure this is the board with ‘B’ on the end of the EVK**B** name, otherwise the LED will not blink on your board.
     -	For the example template, type **blinky** to filter the app **samples/basic/blinky**
     -	For Application type, select **Repository Application**
     -	Click **Create**
- 
+
+        ![Import Blinky Example](./pictures/training-zephyr-2-1-2.png)
 
 3.	Clean the blinky project.  Note that we are cleaning this project in case this project was built previously (like on an NXP laptop already used for this lab).  Cleaning will force a full rebuild.  To clean the project, click the MCUXpresso view on the left toolbar, right-click the blinky project, and select **Clean Selected**.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-3a.png)
 
     The Output tab will print the progress during the clean and rebuild, and show the Clean finishes when the Build files are written.
- 
 
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-3b.png)
 
 4.	Build the blinky project
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-4.png)
 
 5.	If not already connected to the board, connect the micro-USB cable to J1, to power and debug the EVK.  In VS Code, connect the Serial Monitor to the EVK’s COM port, and click **Start Monitoring**.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-5.png)
 
 6.	When the build completes, take note of the memory sizes.  We will refer back to this memory usage in the later steps in this lab.  In VS Code, this is found in the Output view after the build completes.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-6.png)
 
 7.	Fix the device name in the debugger launch file.  Switch to the **Explorer view**, under the blinky project, open the file **.vscode->launch.json**.  This step will not be needed in later versions of the MCUXpresso extension.
 
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-7.png)
 
 8.	Make the highlighted changes below: copying the mcuxDevice and mcuxLinkServerCore settings, and adding the setupCommands line.  Save the file (Ctrl-S).
 
@@ -303,10 +312,11 @@ First we will import a Zephyr sample application into VS Code, build it, explore
     ```
 9.	Debug the blinky project.
 
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-9.png)
 
 10.	If this target selection pops-up at the top of the window, select the generated **zephyr_final, zephyr.elf file** to download and debug:
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-10.png)
 
 11.	In the Serial Monitor view, you will see the app prints the boot banner during the startup code, before main() is reached:
 
@@ -315,18 +325,23 @@ First we will import a Zephyr sample application into VS Code, build it, explore
     *** Booting Zephyr OS build zephyr-v3.3.0 ***
     ```
 12.	Continue executing the application.  The green LED near the center of the EVK board should be blinking.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-12.png)
 
 13.	Stop the debugger
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-13.png)
 
 Now that we have the default blinky sample working, we will explore some Kconfig settings, and make some simple changes.
 
 14.	In the Explorer view, find the **build folder** under the blinky project.  This is a generated folder created when building the blinky project.  Every Zephyr application has a build folder after it is built.  It contains all the generated files from the build tools, like the object code from the compiler, and the linker outputs.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-14.png)
 
 15.	In the build folder, open the file **zephyr/.config**.  
-  
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-15.png)
+
 The .config file is the final merged Kconfig settings for the application, generated when the application is built.  It is a helpful resource to use to confirm the Kconfig settings used by the application.  The Kconfig settings can come from many different source files during the build.  They can also have dependencies on other Kconfigs.  Sometimes a Kconfig setting can be confusing when reviewing the sources.  Verifying the Kconfig in the .config file confirms the setting used during the build.  And these lab steps demonstrate, after making Kconfig changes, it is helpful to review the generated .config file to confirm those changes were used during the build.
 
 Another good tip is to review the .config file to optimize you application.  You may find there are features/drivers/subsystems enabled that you do not need in your application, and you can make changes to remove them.  Or the .config file may reveal settings that are not ideal for your application, and you can change them.
@@ -344,7 +359,8 @@ Because the .config file is generated during the build, it is important to under
     ```
 
 17.	In the Explorer view, open the **prj.conf** file under the blinky project.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-1-17.png)
 
 18.	Modify the prj.conf file, by copying the line highlighted below.  This will disable the Console subsystem, and it will be removed from the application.  Save the prj.conf file (Ctrl-S)
 
@@ -380,7 +396,7 @@ Because the .config file is generated during the build, it is important to under
 In this section, we will introduce a tool integrated with Zephyr called guiconfig.  This is an interactive tool to explore and configure Kconfig symbols.  Guiconfig can be helpful to search for Kconfig symbols, see the different options, understand the dependencies with other symbols, and find where the symbols are located in the source files.  
 
 Zephyr offers two similar tools for this, the other is called menuconfig.  The difference is menuconfig is text-based for CLI, while guiconfig opens a new window and works with the mouse.  Both menuconfig and guiconfig are opened using command line.  With this VS Code extension, guiconfig works best, and will be shown in this lab.
-1.	In VS Code, return to the .config file already opened in the editor.
+1.	In VS Code, return to the **.config file** already opened in the editor.
 2.	Search for the word **OPTIMIZATIONS**.  You will find these symbols:
     ```c
     CONFIG_SIZE_OPTIMIZATIONS=y
@@ -389,9 +405,9 @@ Zephyr offers two similar tools for this, the other is called menuconfig.  The d
     # CONFIG_NO_OPTIMIZATIONS is not set
     ```
 
-    These Kconfig symbols are for the compiler optimizations.  When debugging an application and stepping through code, it is helpful to disable optimizations.  You can see Zephyr offers an optimization setting for debugging.  But we prefer to disable all optimizations when single-stepping or setting breakpoints.    
+These Kconfig symbols are for the compiler optimizations.  When debugging an application and stepping through code, it is helpful to disable optimizations.  You can see Zephyr offers an optimization setting for debugging.  But we prefer to disable all optimizations when single-stepping or setting breakpoints.    
 
-    But how does one find that these Kconfigs exist, or how to use them?  One option we will use for this is guiconfig.
+But how does one find that these Kconfigs exist, or how to use them?  One option we will use for this is guiconfig.
 
 3.	Find the **Terminal view** at the bottom.  This view defaults to a Powershell command prompt.
 
@@ -399,29 +415,36 @@ Zephyr offers two similar tools for this, the other is called menuconfig.  The d
 
     **cd c:\Users\NXP\zephyrproject\zephyr\samples\basic\blinky**
 
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-4.png)     
 
 5.	Copy this command below to the Terminal.  This may take several seconds, but then a new window should open.  This is the build command for CLI to build this application for the RT1060 EVKB.  But we are adding “-t guiconfig” to open the tool.
     ``` 
     west build -t guiconfig -b mimxrt1060_evkb .\
     ```
 
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-5.png)
+
 6.	Check the **“Show name” box**.  This adds a column on the right with the name of the Kconfig symbols.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-6.png)
 
 7.	To search for a Kconfig symbol, click the **Jump to button**.
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-7.png)
 
 8.	Search for the word **OPTIMIZATIONS**.  The results below are found.  
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-8.png)
 
 9.	To see a more intuitive view, **double-click on the “optimize for size”** result.  
-  
 
-    Guiconfig helps illustrate that Kconfigs are like a hierarchical menu.  You can use guiconfig (or menuconfig) to browse through the menu to find all the Kconfig settings, and make changes.  We also see here the OPTIMIZATIONS setting is a choice Kconfig.  Guiconfig uses a radio button for this choice, to pick 1 of the 4 options.  The text in the lower window shows details about each symbol, like a description, and the source where this Kconfig is defined.
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-9.png)
+
+Guiconfig helps illustrate that Kconfigs are like a hierarchical menu.  You can use guiconfig (or menuconfig) to browse through the menu to find all the Kconfig settings, and make changes.  We also see here the OPTIMIZATIONS setting is a choice Kconfig.  Guiconfig uses a radio button for this choice, to pick 1 of the 4 options.  The text in the lower window shows details about each symbol, like a description, and the source where this Kconfig is defined.
 
 10.	Click the setting **“Optimize nothing”** to disable compiler optimizations, then click the **Save button**, and close the guiconfig window. 
- 
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-2-10.png)
 
 11.	Back in VS Code, return to the **.config** file already open in the editor.  Notice guiconfig made changes to the OPTIMIZATIONS settings.  We saw in guiconfig, this OPTIMIZATIONS Kconfig is a choice of 4 options.  But to select a choice, we select the boolean CONFIG_NO_OPTIMIZATIONS=y, which also deselected CONFIG_SIZE_OPTIMIZATIONS.
     ```c  
@@ -431,7 +454,7 @@ Zephyr offers two similar tools for this, the other is called menuconfig.  The d
     CONFIG_NO_OPTIMIZATIONS=y
     ```
 
-    Guiconfig made this change in the .config file.  But remember, this is a generated file, and will not retain this change if it is rebuilt.  We could build the app with this change right now, and see the change’s effect on the app.  But to make this change permanent, we should add this Kconfig selection to our app’s prj.conf file.
+Guiconfig made this change in the .config file.  But remember, this is a generated file, and will not retain this change if it is rebuilt.  We could build the app with this change right now, and see the change’s effect on the app.  But to make this change permanent, we should add this Kconfig selection to our app’s prj.conf file.
 
 12.	Return to the **prj.conf** file already open in the editor.  Add the highlighted line below, and save the file.  
     ```
@@ -463,17 +486,19 @@ In the last section, the lab steps disabled compiler optimizations to ease debug
 -	Plus each thread has an individual stack size
 
 For the first steps, we will confirm the current CONFIG_MAIN_STACK_SIZE.  And then intentionally overflow this stack size.
-1.	In VS Code, return to the .config file already open in the editor.  Search for CONFIG_MAIN_STACK_SIZE, and take note of the current size.  This is an example of an integer Kconfig, setting the size in bytes:
+1.	In VS Code, return to the **.config file** already open in the editor.  Search for **CONFIG_MAIN_STACK_SIZE**, and take note of the current size.  This is an example of an integer Kconfig, setting the size in bytes:
     ```
     CONFIG_MAIN_STACK_SIZE=1024
     ```
 
-2.	In the Explorer view, open main.c, in the src folder.
- 
+2.	In the Explorer view, **open main.c**, in the src folder.
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-3-2.png)
 
 3.	To overflow the Main thread stack, copy the highlighted lines of code below, and add to the beginning of main() in main.c.  To overflow the stack, we are declaring an array that is size 1+CONFIG_MAIN_STACK_SIZE.  Save main.c (Ctrl-S).
-void main(void)
+
     ```c
+    void main(void)
     {
             int ret;
             /* Add an array that is too large for the Main thread stack */
@@ -487,22 +512,30 @@ void main(void)
     ```
 
 4.	Optional, if you build and debug the application now, you will find the app builds, but it no longer blinks the LED, and instead ends up in a fault when the stack overflows.
+
 The next steps will increase the size of CONFIG_MAIN_STACK_SIZE, using a board-specific Kconfig file.
-5.	In the Explorer view, right-click the blinky project folder, and select New Folder.
- 
 
-6.	Name the new folder boards.  Note, if this boards sub-directory already exists (from someone doing this lab previously), skip this step.
- 
+5.	In the Explorer view, right-click the blinky project folder, and **select New Folder**.
 
-7.	Right-click the boards folder, and select New File.
-8.	The new file must be named after the board we are building for: mimxrt1060_evkb.conf.
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-3-5.png)
 
-9.	Copy the line below, and add to the new file.  Save mimxrt1060_evkb.conf (Ctrl-S).
-CONFIG_MAIN_STACK_SIZE=2048
+6.	Name the new folder **boards**.  Note, if this boards sub-directory already exists (from someone doing this lab previously), skip this step.
 
-10.	Clean the project.  Note that asking VS Code to build the project right now will not work.  The build system will not detect that a new Kconfig file was added to the application, so it will think nothing has changed since the last build.  To force the build system to include the new file, go to the MCUXpresso view, right-click the blinky project, and select Clean Selected.
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-3-6.png)
+
+7.	Right-click the boards folder, and **select New File**.
+8.	The new file must be named after the board we are building for: **mimxrt1060_evkb.conf**.
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-3-8.png)
+
+9.	**Copy the line below**, and add to the new file.  Save mimxrt1060_evkb.conf (Ctrl-S).
+
+    ```c
+    CONFIG_MAIN_STACK_SIZE=2048
+    ```
+10.	Clean the project.  Note that asking VS Code to build the project right now will not work.  The build system will not detect that a new Kconfig file was added to the application, so it will think nothing has changed since the last build.  To force the build system to include the new file, go to the MCUXpresso view, right-click the blinky project, and **select Clean Selected**.
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-3-10.png)
 
 11.	Cleaning the project also processed all the Kconfigs, and re-generated the .config file.  If you return to .config already open in the Editor, CONFIG_MAIN_STACK_SIZE has been updated to 2048.
 12.	Debug the blinky project, and run on the board.  The LED blinks again, now with the larger Main thread stack size.
@@ -510,11 +543,13 @@ CONFIG_MAIN_STACK_SIZE=2048
 ##  2.4 Clean up after lab
 This Kconfig lab is completed.  But the following steps will clean up the VS Code workspace:
 1.	Stop the Debugger
- 
 
-2.	Close all Editor tabs.  Right-Click on a tab, and select Close All.
-3.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click Stop Monitoring.
- 
+    ![Import Blinky Example](./pictures/training-zephyr-2-4-1.png)
+
+2.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
+3.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
+
+    ![Import Blinky Example](./pictures/training-zephyr-2-4-3.png)
 
 4.	If you are done with this NXP laptop, or want to revert the workspace, see the first section “Revert lab workspace” in the lab guide Zephyr_VS_Code_hello_world_lab.  These steps cover deleting projects from the VS Code workspace, and reverting the Zephyr Git repo.
 
