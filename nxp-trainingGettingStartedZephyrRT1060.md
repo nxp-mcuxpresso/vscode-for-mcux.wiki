@@ -16,7 +16,10 @@ In this lab, you will learn to install/import the tools below.  This guide is wr
 1.   To install Visual Studio Code (VS Code), download the installer for Windows here: https://code.visualstudio.com/download	
     
 2.   For all the labs, we need to install Zephyr Developer to support CMake, Python, GCC, and other Zephyr dependencies. We also need to install the LinkServer software pack for NXP LinkServer debug probe. To install the Zephyr Developer and LinkServer, download the latest MCUXpresso Installer.  Refer to the Restricted Beta page for the latest installer link.  At the time of this guide, the latest is v2023.03 (b0.3.57) here: https://www.nxp.com/lgfiles/updates/mcuxpresso/MCUXpressoInstaller_0.3.57.exe
+
 Once the download is complete, run the installer and install the highlighted software kits and components. The status bar at the bottom displays the status of the installation. 
+
+![Installer for Zephyr](./pictures/training-zephyr-0-1-2.png)
 
 ##  0.2 Install Zephyr SDK
 This Zephyr SDK is a package of multiple toolchains used to build Zephyr applications.  When starting development, it is recommended to start with the latest release.  The beta release of the MCUXpresso Installer may not install the latest Zephyr SDK, but future releases of the Installer will.
@@ -39,38 +42,35 @@ This Zephyr SDK is a package of multiple toolchains used to build Zephyr applica
 
     Browse the location of the downloaded file and select the .vsix file to begin the installation. 
 
+    ![Install Extension](./pictures/training-zephyr-0-3-1.png)
+
     The MCUXpresso extension will be added to the Installed list after successful installation.
  
-
 2.	To import the Zephyr repository, open the MCUXpresso view in VS Code and click Import Repository. 
- 
+
+    ![Import Repository](./pictures/training-zephyr-0-3-2.png)
 
 3.	Confirm the latest Zephyr release.  It is recommended to start development from a Zephyr release Git tag.  By default, installing from the main branch will checkout the latest commit to the Zephyr repo, which has not been through the same level of testing and quality checks as a Zephyr release.  Note that the current Repository Importer defaults to the Main branch, but future releases of the VS Code extension will default to the latest release.  The latest release can be found at Zephyr Releases.  At the time of this guide, the latest release was v3.3.0.  
 
 4.	Select the folder location C:\Users\.....\zephyrproject and Zephyr Repository.  For revision, type the tag for the latest release, for example v3.3.0.  Note that future releases of the VS Code extension will have a pull-down menu to select a Zephyr release.  When finished, click Import. The repository should be added to the Installed Repository view once the import is successful.
 
+    ![Import Zephyr Repository](./pictures/training-zephyr-0-3-4.png)
 
-
-    **_Note:_** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 53!).  VS Code shows a pop-up with the status of the West tool as it clones all the repos. 
+    > **Note** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 53!).  VS Code shows a pop-up with the status of the West tool as it clones all the repos. 
 
 5.	Optionally, the MCUXpresso SDK repository can be imported the same way.  This is not required when working with Zephyr.  Select the folder location 
 
-    C:\Users\.....\mcux-sdk.
+    **C:\Users\.....\mcux-sdk.**
 
- 
+    ![Import MCUX Repository](./pictures/training-zephyr-0-3-5a.png)
 
     The repositories are successfully added to the Installed Repository view once the import is successful.
 
- 
-
-
-
+    ![Installed Repositories](./pictures/training-zephyr-0-3-5b.png)
 
 6.	To import any example application from the Zephyr Repository, click Import example from Repository in the Projects view. The Zephyr SDK installed is selected automatically as the default SDK (if no other SDK version is located in the same path).
 
- 
-
-
+    ![Import Zephyr Example](./pictures/training-zephyr-0-3-6.png)
 
 7.	To make sure the installation is done right, follow the steps in the Zephyr_VS_Code_hello_world_Lab guide to run the hello_world example from the Zephyr repo for the RT1060 EVKB.
 
@@ -162,8 +162,7 @@ It can be disconnected by clicking Stop Monitoring after debug.
 ##  1.5 Debug the application
 Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
-    :information_source: This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
-
+> **Note** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
 
 To update the launch file, switch to the Explorer view (Ctrl+Shift+E) and open the file
 
@@ -573,7 +572,7 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
 
 4.	Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
-    :information_source: This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
+    > **Note** This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
 
     To update the launch file, switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
