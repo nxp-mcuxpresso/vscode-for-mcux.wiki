@@ -121,29 +121,24 @@ Now the workspace has been reset to its starting point.  We can begin the lab in
  
 
 2.	Select the following board settings to import the example:
-
-•	For selecting the board, type RT1060 to find the board arm/mimxrt1060_evkb. 
+-	For selecting the board, type RT1060 to find the board arm/mimxrt1060_evkb. 
 Make sure that the board ends with ‘B’ for the EVKB.
-•	For selecting the example, type hello to find the application samples/hello_world
-•	For application type, select Repository Application.
-•	Click Create and the example should be added to the Projects view.
-
-     
-
-
+-   For selecting the example, type hello to find the application samples/hello_world
+-   For application type, select Repository Application.
+-   Click Create and the example should be added to the Projects view.
 
 ##  1.3 Build the application
 The hello_world project needs to build the application image. After the code builds without any errors, the application can be run on the EVK board. 
 1.	In the MCUXpresso view, right-click the project and select Clean selected (in case the project was previously built on an NXP laptop). 
  
 
-The output window during the Clean shows progress, and after the Clean shows the Build files:
+    The output window during the Clean shows progress, and after the Clean shows the Build files:
  
 
 2.	Build the project by clicking the Build Selected Gear icon. 
  
 
-After the build, the debug console window displays the memory usage (or compiler errors if any). 
+    After the build, the debug console window displays the memory usage (or compiler errors if any). 
  
 
 ##  1.4 Connect Serial Monitor to the board
@@ -167,9 +162,8 @@ It can be disconnected by clicking Stop Monitoring after debug.
 ##  1.5 Debug the application
 Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
 
-:::info
-This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
-:::
+    :information_source: This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
+
 
 To update the launch file, switch to the Explorer view (Ctrl+Shift+E) and open the file
 
@@ -578,9 +572,8 @@ Follow the steps to import the example, similar to the steps in the ***Zephyr_VS
 
 
 4.	Before debugging the application, the device name should be added to the debugger launch file.  And the GDB timeout needs to be extended for some PCs.  
-:::info
-This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
-:::
+
+    :information_source: This step will not be required in future versions of the MCUXpresso Extension of VS Code. 
 
     To update the launch file, switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
