@@ -1,6 +1,4 @@
-# Create and Import Project
-
-"Projects" view provides a suite of posibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to build, debug, remove existing ones.
+"Projects" view provides a suite of posibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
 
 ## Import a project from source repository
 
@@ -36,9 +34,30 @@ Import an existing MCUXpresso project by selecting one of the following options:
 
 ![Import Project](./pictures/nxp-import-project.png)
 
-From the wizard, select the existing project (choose from archived or folder project options).
+From the wizard, select the existing project (choose from archived, folder project options or executable; choosing an executable file will result in creating a new project that will allow debugging and accessing the available binary tools options for that executable).
 
 ![Import Project Wizard](./pictures/nxp-import-project-wizard.png)
+
+You have to fill the required fields:
+- **Import path** - select the project archive path
+- **Destination** - select the path where the project will be imported
+- **Choose a repository** - select one of the already installed repositories which are compatible with the imported project type. Pick a suitable one or use *Add repository path* option from the combobox
+- **Choose a toolchain** - select one of the already installed toolchains. Pick a suitable one or use *Add toolchain path* option from the combobox
+
+## Import a project based on an existing executable file 
+
+To import a project from an existing executable press the "Executable" button from the import project wizard, choose the executable file and fill in the required information ( destination, toolchain).
+
+![Import Executable Project](./pictures/nxp-import-executable-project.png)
+
+Since the newly created project won't contain any source files this project won't have the option to build/rebuild the project or to create any build configuration.
+However, the project can be debbuged once a device target is associated with the project. This can be done by either associating a repository with the project or by simply starting a debug session and providing the necessary information.
+
+For example, on LinkServer the extension will first present a list of all the supported devices.
+
+![LinkServer devices](./pictures/nxp-linkserver-devices.png)
+
+A project resulted from importing an executable file has the existing binary tools support: Image Info options and the tools from "Binary utilities" menu are avaiblable.
 
 ## Export a project
 
@@ -48,26 +67,19 @@ An existing project can be exported to an archive. This can be achieved by selec
 
 You'll be asked then to provide a path where the archive will be generated. The default is the path where the project is located.
 
+## Move a project from one machine to another
 
-## Import an MCUXpresso IDE (Eclipse based) project
+A project can be moved from one machine to another by using the export and import project features.
 
-This option allows to import an existing project from MCUXpresso IDE (Eclipse based). Select from one of the 2 options:
-1. From "Projects" view (in case it has no projects yet) press "Import Project" button (see the section above) or
-2. From "Projects" view toolbar select "Import Project" option.
+First you need to export the desired project using [Export MCUXpresso Project Archive](#export-a-project) option. After that, you need to copy the generated project archive to the other machine.
 
-Be sure your MCUXpresso IDE project was already compiled for the build configurations (debug, release, ...) you need to convert.
+Once the project archive is available on the second machine, you can use the [Import Project Wizard](#import-an-existing-project) feature to import the project.
 
->**Note**: At the time of writing this documentation, the redlib library type is not supported. So be sure your MCUXpresso IDE project is build using Newlib or Newlib_nano library types. Otherwise, the converter will report an error about this missing conversion option.
+After importing the project, the repository and toolchain paths are updated acording to the values selected in the Import Project Wizard. 
 
-When the import wizard will open and an MCUXpresso IDE project is selected, you'll be then asked to provide:
-- **Import path** - the root MCUXpresso IDE project path where .cproject and .project files are located. If the selected project is identified as a valid MCUXpresso IDE project, this will be reported with a label, right before this field selection (see on the picture below)
-- **Destination** - a folder where you want to have generated the MCUXpresso for VS Code project
-- **Choose a repository** - the software repository you want to associate with (for instance, if your MCUXpresso IDE was created based on MIMXRT1170-EVK SDK, select a MIMXRT1170-EVK SDK standalone or Github based software repository available in your MCUXpresso for VS Code installation)
-- **Choose a toolchain** - choose from available/installed ones a toolchain that will be used for further build process
+The extension reports all paths in project settings files (files in '.vscode' project directory) that could not be automatically resolved. In this case, the user needs to manually udpate them.
 
-![MCUXpresso IDE import project wizard](./pictures/nxp-import-project-ide-wizard.png)
-
-At the end, press Import and a full MCUXpresso for VS Code project will be generated.
+![Invalid Paths](./pictures/nxp-import-project-invalid-paths.png)
 
 ## Build configuration
 
@@ -97,32 +109,6 @@ Once the project created, the toolchain selection is preserved in project settin
 
 From this point, the toolchain can be manually updated in this json file or using the *MCUXpresso for VS Code: Add/update build tool* from the command palette.
 
-
-## Binary utilities
-
-Context menu on the object or executable files provides various operations that can be done using different binary utilities:
-- **Create binary** - generates the binary format file invoking *objcopy* utility
-- **Create hex** - generates the hex format file invoking *objcopy* utility
-- **Create S-Record** - generates the hex format file invoking *objcopy* utility
-- **Disassemble** - generates the disassemble file invoking *objdump* utility and opens it in the editor
-- **ELF Information** - generates some information about the elf using *readelf* utility
-- **Size** - generates size information on elf using *size* utility
-- **Image Info** - generates static callgraph and memory details with types, usage, sections and symbols of the selected binary files. Follow [Image Info](Image-Info) section for details.
-
-![Binary utilities](./pictures/nxp-build-binary-utilities.png)
-
-
-## Component management
-
-Each project has a "Manage Components" option for viewing and managing all SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects's context menu under the "Configure" group options.
-
-![Manage components](./pictures/nxp-manage-components.png)
-![Manage components menu](./pictures/nxp-manage-components-alt.png)
-
-A view with the list of all the available components will become open, just select the needed component(s) and press "Ok" to add them to your application.
-
-![Select components](./pictures/nxp-select-components.png)
-
-The component will be added in the component list inside CmakeList.
+>**Note:** In cmake-kits.json and mcuxpresso-tools.json you can define your paths (like: toolchainPath, sdk.path, etc.) by using the value of environment variables. Example: `"toolchainPath": "%HOMEPATH%/.mcuxpressotools/arm-gnu-toolchain-12.2.rel1-mingw-w64-i686-arm-none-eabi"`.
 
 [home](Home)

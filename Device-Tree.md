@@ -1,5 +1,3 @@
-# Devicetree
-
 A devicetree is a data structure that is used to *describe* and *configure* hardware. It is extensively used in Zephyr projects.
 
 

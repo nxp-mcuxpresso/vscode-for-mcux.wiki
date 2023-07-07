@@ -1,6 +1,4 @@
-# Debug Cortex M core
-
-Debug session relies on C/C++ extension from Microsoft and on Segger J-Link and LinkServer debug probes support.
+Debug session relies on C/C++ extension from Microsoft and on LinkServer, Segger J-Link and PEmicro debug probes support.
 
 Projects view provides a debug button for each project. This will trigger a debug session considering the executable built for current selected build configuration.
 
@@ -12,9 +10,25 @@ If selected first time for that particular project, the user will be asked to se
 
 ![Debug probe](./pictures/nxp-debug-select-probe.png)
 
+After starting a debug session, the "Terminate Debug" button can be used to terminate all debug sessions associated with that project.
+
+![Terminate Debug](./pictures/nxp-debug-terminate.png)
+
 ## Debug Probes view
 
-Also, Debug Probes view displays all available probes, sorted by their provider (i.e. Segger, NXP LinkServer). A refresh button will force re-reading the list of available probes.
+Debug Probes view displays all available probes, grouped by their provider (i.e. Segger, NXP LinkServer, PEmicro). Initially, if software for them is not installed, the Debug Probes view will visually indicate this information. Follow [dependencies installation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) chapter to find how to get MCUXpresso Installer and install the debug probes software. 
+
+![Software debug probes na](./pictures/nxp-debug-probes-na.png)
+
+Once installed, a tooltip on each debug probe type will indicate installation path. If multiple installations are found, the newest version will be considered.
+
+![Software debug probes installed](./pictures/nxp-debug-probes-installed.png)
+
+Each installed debug probe will display a documentation icon, linking to the available documentation for each type.
+
+![Software debug probes doc](./pictures/nxp-debug-probes-doc.png)
+
+The projects currently being debugged are shown under the corresponding probe. A refresh button will force re-reading the list of available probes.
 
 ![Debug refresh probe list](./pictures/nxp-debug-refresh-probes.png)
 
@@ -36,13 +50,15 @@ In case of flash operation, a dialog will ask to confirm (or to select in case o
 
 ## Attach to target
 
-In case only attach to running target is needed (so no download, reset or other "intrusive" debug operations to be performed), simply go to project Explorer view -> .vscode -> launch.json and modify mcuxAttach property to "true".
+In case only attach to running target is needed (so no download, reset or other "intrusive" debug operations to be performed), simply right click on the project and select "Attach" instead.
 
 ![Attach](./pictures/nxp-attach.png)
 
+>**Note:** The attach option can be set permanently by going to the project Explorer view -> .vscode -> launch.json and setting `"mcuxAttach": "true"` ("true" is a string). After this, both the "Debug" and "Attach" buttons perform an attach. Multicore secondary projects have attach enabled by default.
+
 ## Serial Console
 
-"Serial Monitor" from Microsoft, added by default by MCUXpresso extension, can be used to monitor UART traffic.
+[Serial Monitor](https://github.com/microsoft/vscode-serial-monitor) from Microsoft, added by default by MCUXpresso extension, can be used to monitor UART or Semihosting traffic.
 
 ![Serial Monitor](./pictures/nxp-serial-monitor.png)
 
@@ -58,15 +74,86 @@ Projects can be configured to support semihosting (IO operations using the debug
 
 ![Semihosting Configure 2](./pictures/nxp-debug-semihosting-cfg.png)
 
-The second step is to configure a console for semihost printing. Our recommendation is to use Serial Monitor view described in the previous section. This can be used as following:
-1. Select a TCP port for semihost to communicate with the debugger in mcuxTelnetPort field on launch.json file
-2. Debug project
-3. Configure the Serial Monitor
-4. Run the application and follow the console IO operations
+For an MCUXpresso SDK project, Serial Monitor will automatically connect to the semihosting port when the debug session is launched.
+
+The semihosting port can be configured for each individual probe type using `semihostPort` fields from the mcuxpresso-tools.json file. If the field is not provided, a suitable port will be chosen automatically before each debug session.
 
 ![Semihosting Flow](./pictures/nxp-debug-semihosting-flow.png)
 
->**NOTE:** If the mcuxTelnetPort field is not set, alternative method to configure the Serial Monitor is to identify the default semihost port set by the debugger connection (this can be detected in the Debug Console log) and to use that port for TCP port configuration. But this supposes that at each debug session, a new port is generated so Serial Monitor should be reconfigured. For this reason, we recommend setting mcuxTelnetPort field to preserve the same port between consecutive debug sessions.
->![Semihosting Port](./pictures/nxp-debug-semihosting-port.png)
+## Multicore debugging
+
+In a multicore scenario, a debug session must be started for each core individually.
+The primary core should be debugged first.
+The active debug session can be switched using the dropdown next to the debug bar, or directly from the callstack.
+
+For more details see [Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK](Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK).
+
+![Debug Sessions in Callstack](./pictures/nxp-debug-sessions-bar.png)
+
+![Debug Sessions in Callstack](./pictures/nxp-debug-sessions-callstack.png)
+
+>**Note:** For PEmicro, all the debug sessions on the same probe depend on the first debug session started on that probe.
+As a consequence, when the first debug session closes all the dependant sessions also get closed.
+
+## Remote GDB server
+
+Usually a new GDB server is automatically started for each debug session.
+The debugger can be configured instead to connect to a manually started GDB server via the `miDebuggerServerAddress` field in launch.json.
+
+Steps:
+1. Start the GDB server. For details regarding manually starting the GDB server, check the documentation specific for each probe type.
+2. In launch.json, fill in `miDebuggerServerAddress` with the address the server is listening on. The address needs to be formatted as `<host>:<port>`.
+3. Debug.
+4. Select the probe type you are debugging with. The selection is saved in `mcuxRemoteProbeType` and is reused for future remote debug sessions.
+
+>**Note:** Manually providing `debugServerPath` together with `miDebuggerServerAdrress` will still spawn a local server.
+
+![Remote GDB server Flow](./pictures/nxp-debug-remote-flow.png)
+
+## Custom debug options
+
+There are specific debug options available for each probe type, which can be accessed from the mcuxpresso-tools.json file, under the `debug` field.
+
+The options currently available are as follows:
+- `linkserver`:
+	- `device` : Device name
+	- `core` : Core name
+	- `gdbPort` : GDB server port
+	- `semihostPort` : Semihosting telnet port
+- `pemicro`:
+	- `device` : Device name
+	- `gdbPort` : GDB server port
+	- `semihostPort` : Semihosting telnet port
+- `segger`:
+	- `device` : Device name
+	- `interface` : Target interface. Default "SWD".
+	- `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'.
+	- `rtos` : RTOS plugin passed to -rtos option
+	- `scriptFile` : Selects a specific J-Link script file to use
+	- `gdbPort` : GDB server port
+	- `semihostPort` : Semihosting telnet port
+	- `swoPort` : SWO port
+
+## Debug without repository information
+
+Sometimes the project that will be debugged does not have an associated repository or, even if it has, the necessary information is not present in that repository.
+
+In this the case the extension allows starting the debug session, but will ask the user to provide the necessary information.
+
+For example, on LinkServer extension will first present a list of all the devices supported.
+
+![LinkServer devices](./pictures/nxp-linkserver-devices.png)
+
+Additionally, if you select a multicore device, a new list with the available cores will be displayed.
+
+![LinkServer cores](./pictures/nxp-linkserver-cores.png)
+
+## RTOS View
+
+"Embedded Tools" extension from Microsoft, added by default by MCUXpresso extension, provides an RTOS data viewer. The RTOS View becomes visible when going into debug mode. For more details please follow [RTOS Object View](https://learn.microsoft.com/en-us/cpp/embedded/rtos-view) documentation.
+
+![RTOS View](./pictures/nxp-rtos-view.png)
+
+>**Note:** Zephyr applications require some additional configurations, see [RTOS View - Zephyr](https://learn.microsoft.com/en-us/cpp/embedded/rtos-view#zephyr) documentation. For more details about setting Kconfig symbols please follow [Kconfig graphical interface](Working-with-Zephyr.md#kconfig-graphical-interface-for-zephyr-kernel-configuration) and [Zephyr KConfig](https://docs.zephyrproject.org/latest/build/kconfig/setting.html) documentation.
 
 [home](Home)

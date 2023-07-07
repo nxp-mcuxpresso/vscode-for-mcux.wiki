@@ -1,10 +1,8 @@
-# Heap and Stack
-
-A debug utility used to display the Stack and Heap allocation for baremetal applications. 
+A debug utility used to display the Stack and Heap allocation for baremetal applications.
 
 This is represented as a view, located in NXP MCUXpresso extension. In order to have it populated with data, an active debug session is required.
 
->**NOTE:** At the time of writing this documentation, the feature is working for pure baremetal application or for MCUXpresso SDK based projects using FreeRTOS or Azure RTOS ThreadX. The Zephyr based application are not providing Heap and Stack usage information yet.
+>**Note:** At the time of writing this documentation, the feature is working for pure baremetal application or for MCUXpresso SDK based projects using FreeRTOS or Azure RTOS ThreadX. The Zephyr based application are not providing Heap and Stack usage information yet.
 
 ![Heap Stack Detailed](./pictures/nxp-debug-heap-stack.png)
 
@@ -25,7 +23,7 @@ While advancing through application at debug time, level of memory block usage w
 
 ![Heap Stack Colors](./pictures/nxp-debug-heap-stack-colors.png)
 
->**NOTE:** At the time of writing this documentation, the Overflow status for heap memory is not yet implemented. Also, if the heap is trying to allocate more than the available space, the allocation pointer will not increase anymore so the percentage of used memory will remain stuck at the last successful operation.
+>**Note:** At the time of writing this documentation, the Overflow status for heap memory is not yet implemented. Also, if the heap is trying to allocate more than the available space, the allocation pointer will not increase anymore so the percentage of used memory will remain stuck at the last successful operation.
 
 ## Disabling the feature
 

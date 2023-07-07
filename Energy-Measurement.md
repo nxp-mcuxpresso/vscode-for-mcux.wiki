@@ -1,5 +1,5 @@
-# Offline Energy Measurement Analysis
-
+The Energy Measurement view enables the measurement of energy consumption using MCU-Link Pro debug probe
+or boards that incorporate the power measurement circuit.
 
 ## Import Energy Measurement Archive
 
