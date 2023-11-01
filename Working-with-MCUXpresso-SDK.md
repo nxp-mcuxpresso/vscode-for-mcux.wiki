@@ -47,6 +47,7 @@ For creating, building and debugging the project, the standard steps described i
 Each project has a "Manage Components" option for viewing and managing all MCUXpresso SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects's context menu under the "Configure" group options.
 
 ![Manage components](./pictures/nxp-manage-components.png)
+
 ![Manage components menu](./pictures/nxp-manage-components-alt.png)
 
 A view with the list of all the available components will become open, just select the needed component(s) and press "OK" to add them to your application.
@@ -69,7 +70,7 @@ If one of the selected components is not compatible with the other used componen
 
 ![Dependencies error](./pictures/nxp-dependencies-error.png)
 
-When this happens, the user can investigate the issue by checking the dependencies of the selected components in the manifest file. The manifest file is located in the SDK repository.
+When this happens, the user can investigate the issue by checking the dependencies of the selected components in the manifest file. The manifest file is located in the MCUXpresso SDK repository.
 
 Example: project "lpcxpresso55s69_hello_world", component "middleware_sdmmc_host_sdif_interrupt" and component "middleware_sdmmc_host_sdif_freertos".
 
@@ -93,5 +94,11 @@ Configuration options provide option to switch C/C++ library type. Select Config
 ![Library type](./pictures/nxp-library-type.png)
 
 This change will be saved in the ./.vscode/cmake-kits.json file as LIBRARY_TYPE cmakeSettings. If needed to identify details on how the library type option is used, follow set_library function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file.
+
+## Changing toolchain for an existing project
+
+When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project, but you may also change the toolchain for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Toolchain", you should now see the available toolchain options and select the desired value.
+
+![Associate toolchain](./pictures/nxp-associate-toolchain.png)
 
 [home](Home)

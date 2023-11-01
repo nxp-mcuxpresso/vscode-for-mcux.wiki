@@ -6,6 +6,10 @@ The Installer checks for component and application updates upon starting up the 
 
 If the network request fails, the Installer falls back to using **wget**. This utility is installed along some components, but if the Installer cannot connect before wget is installed, it is necessary to install it manually and add it to the system path.
 
+Also, in case of running behind a proxy server, the Installer requires the proxy settings to be manually set in the **configuration file** (located in *MCUXpressoInstaller layout*/config/config.ini).
+All three fields under the **[proxy]** category (protocol, host, port) have to be completed in order for the proxy configuration to take effect, otherwise, the download mechanism will ignore the uncomplete configuration and proceed using the default settings (no proxy).
+If user authentication is required by the proxy server, the username and password can be set under the **[proxy.auth]** category. Also, the browser used by the server can be modified by setting the User Agent in the **[network]** category.
+
 If the fallback fails as well, the installer reverts to [offline mode](#offline-mode).
 
 ## Offline mode

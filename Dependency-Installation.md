@@ -9,12 +9,13 @@ Alternatively, you can download MCUXpresso Installer tool from the following lin
 - [macOS](https://www.nxp.com/lgfiles/updates/mcuxpresso/MCUXpressoInstaller.dmg)
 
 This will provide options to install: 
-- [Python](https://www.python.org)/[west](https://docs.zephyrproject.org/latest/develop/west/index.html) to run scripts and understand complex repositories
-- [git](https://git-scm.com) for the ability to clone source repositories and add version control 
-- [ninja](https://ninja-build.org), [cmake](https://cmake.org) for build process infrastructure
-- [Zephyr SDK](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html) if you want to develop applications based on Zephyr. Also, some additional [libraries and tools](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) are required for build process
-- [GNU Arm Toolchain](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) if you want to develop applications based on [MCUXpresso SDK](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-software-development-kit-sdk:MCUXpresso-SDK); a set of libraries and headers are provided by NXP on top of this toolchain to facilitate various extra features like semihosting stubs, macros to create MTB support (for Cortex M0+), macros to allow code/data to be placed into alternate memory banks, [LinkServer](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER), [Segger J-Link](https://www.segger.com/) and [PEmicro](https://www.pemicro.com) debug probes software support.
-- [CMSIS-Toolbox](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) to work with an Open-CMSIS-Pack environment
+- [Python](https://www.python.org)/[west](https://docs.zephyrproject.org/latest/develop/west/index.html) to run scripts and understand complex repositories;
+- [git](https://git-scm.com) for the ability to clone source repositories and add version control;
+- [ninja](https://ninja-build.org), [cmake](https://cmake.org) for build process infrastructure;
+- [Zephyr SDK](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html) if you want to develop applications based on Zephyr. Also, some additional [libraries and tools](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) are required for build process;
+- [GNU Arm Toolchain](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) if you want to develop applications based on [MCUXpresso SDK](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-software-development-kit-sdk:MCUXpresso-SDK); on top of the toolchain, additional NXP libraries and headers are provided to facilitate various extra features like semihosting stubs, macros to create MTB support (for Cortex M0+), macros to allow code/data to be placed into alternate memory banks, etc;
+- [LinkServer](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER), [Segger J-Link](https://www.segger.com/) and [PEmicro](https://www.pemicro.com) debug probes software support;
+- [CMSIS-Toolbox](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) to work with an Open-CMSIS-Pack environment.
 
 MCUXpresso Installer involves a few steps, aiming to install (or upgrade to a minimal required version) the dependencies from above:
 
@@ -32,23 +33,46 @@ You can select one or multiple items from the available list. Clicking the "Inst
 - [**PEmicro**](https://www.pemicro.com) - GDB server for PEmicro debug probes.
 
 ## Additional individual components:
-
 - [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
 - **Arm GNU Toolchain add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
+- [**CMSIS-Toolbox**](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) to work with an Open-CMSIS-Pack environment
 
-Once the installation process starts, a console with a progress bar will display the status and execution details.
+# Component status, version and updates
+
+Each component indicates with a colored badge its update status as following:
+
+- ![greenbadge](./pictures/nxp-installer-badge-green.png) **(green badge)**: component equal with or newer than minimum required version. Tooltip indicates each sub-component and its installed version.
+![MCUXpresso Installer Component Updated](./pictures/nxp-installer-comp-updated.png)
+- ![graybadge](./pictures/nxp-installer-badge-gray.png) **(gray badge)**: component or sub-component missing. Tooltip indicates each sub-component and its status and installed version. If this component is needed, select it and install it.
+![MCUXpresso Installer Component Missing](./pictures/nxp-installer-comp-missing.png)
+- ![yellowbadge](./pictures/nxp-installer-badge-yellow.png) **(yellow badge)**: component or sub-component does not meet minimum required version. Tooltip indicates sub-component installed version and required version. If this component is intended to be used, it is highly recommended to update it.
+![MCUXpresso Installer Component Outdated](./pictures/nxp-installer-comp-outdated.png)
+
+Once the installation process starts, a console with a progress bar will display the status and execution details. The colored badge status will also be updated at the end of installation process.
 
 ![MCUXpresso Installer Console](./pictures/nxp-installer-console.png)
 
-In case of a successful installation, the previously selected components will become unselected.
+The console output displays details of where a tool is downloaded from and also where it is installed.
+
+![MCUXpresso Installer Console Destination Path](./pictures/nxp-installer-console-destination-path.png)
+
+A check for component updates is available on toolbar, forcing a rescan of installed tools.
+
+![MCUXpresso Installer Version Check](./pictures/nxp-installer-comp-check-updates.png)
+
+In case of a successful installation, the previously selected components will become unselected. If the Installer has updated the environment variables, then a warning message will be displayed.
+
+![MCUXpresso Installer Warning Env Variables](./pictures/nxp-installer-warn-env-variables.png)
 
 In case of errors, the component selection remains active and the console will report the encountered issues. If the cause of error can be fixed by user, pressing again the "Install" button will restart the previous component selection.
 
-For new installation operations, the different component selections can be made.  The installer will skip previously installed components after finding the minimal version exists.
+The installer will skip previously installed components after finding the minimal version exists.
 
 A context menu is available within the console area, to allow Select All / Copy and Clear operations over the generated log.
 
 ![MCUXpresso Installer Console Menu](./pictures/nxp-installer-console-menu.png)
+
+# Dark/light theme
 
 From the top toolbar, user can switch between dark and light themes.
 

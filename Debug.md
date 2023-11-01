@@ -16,7 +16,7 @@ After starting a debug session, the "Terminate Debug" button can be used to term
 
 ## Debug Probes view
 
-Debug Probes view displays all available probes, grouped by their provider (i.e. Segger, NXP LinkServer, PEmicro). Initially, if software for them is not installed, the Debug Probes view will visually indicate this information. Follow [dependencies installation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) chapter to find how to get MCUXpresso Installer and install the debug probes software. 
+Debug Probes view displays all available probes, grouped by their provider (i.e. Segger, NXP LinkServer, PEmicro). Initially, if software for them is not installed, the Debug Probes view will visually indicate this information. Follow [dependencies installation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) chapter to find how to get MCUXpresso Installer and install the debug probes software.
 
 ![Software debug probes na](./pictures/nxp-debug-probes-na.png)
 
@@ -116,23 +116,25 @@ There are specific debug options available for each probe type, which can be acc
 
 The options currently available are as follows:
 - `linkserver`:
-	- `device` : Device name
-	- `core` : Core name
-	- `gdbPort` : GDB server port
-	- `semihostPort` : Semihosting telnet port
+	- `device` : Device name.
+	- `core` : Core name.
+	- `gdbPort` : GDB server port.
+	- `semihostPort` : Semihosting telnet port.
 - `pemicro`:
-	- `device` : Device name
-	- `gdbPort` : GDB server port
-	- `semihostPort` : Semihosting telnet port
+	- `device` : Device name.
+	- `core` : Core index.
+	- `gdbPort` : GDB server port.
+	- `semihostPort` : Semihosting telnet port.
 - `segger`:
-	- `device` : Device name
+	- `device` : Device name.
 	- `interface` : Target interface. Default "SWD".
 	- `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'.
-	- `rtos` : RTOS plugin passed to -rtos option
-	- `scriptFile` : Selects a specific J-Link script file to use
-	- `gdbPort` : GDB server port
-	- `semihostPort` : Semihosting telnet port
-	- `swoPort` : SWO port
+	- `rtos` : RTOS plugin passed to -rtos option.
+	- `scriptFile` : Selects a specific J-Link script file to use.
+	- `resetAfterLoad` : Issue a reset command after load. If given a number, it indicates the J-Link reset strategy to be used. Ignored in attach mode.
+	- `gdbPort` : GDB server port.
+	- `semihostPort` : Semihosting telnet port.
+	- `swoPort` : SWO port.
 
 ## Debug without repository information
 

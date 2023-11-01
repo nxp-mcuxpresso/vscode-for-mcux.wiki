@@ -54,6 +54,12 @@ To open Kconfig graphical interface go to the project's context menu and select 
 
 ![Zephyr KConfig interface](./pictures/nxp-zephyr-kconfig.png)
 
+## Changing the associated Zephyr SDK for an existing project
+
+When importing a project or an example from the repository you are required to choose a Zephyr SDK to be associated to the project, but you may also change the Zephyr SDK for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Zephyr SDK", you should now see the available Zephyr SDKs options and select the desired value.
+
+![Zephyr Associate SDK](./pictures/nxp-zephyr-associate-sdk.png)
+
 ## Debug the project
 
 For debugging the project, the standard steps described in [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation section should be followed.

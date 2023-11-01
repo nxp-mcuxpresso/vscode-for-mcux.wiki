@@ -109,6 +109,34 @@ Once the project created, the toolchain selection is preserved in project settin
 
 From this point, the toolchain can be manually updated in this json file or using the *MCUXpresso for VS Code: Add/update build tool* from the command palette.
 
->**Note:** In cmake-kits.json and mcuxpresso-tools.json you can define your paths (like: toolchainPath, sdk.path, etc.) by using the value of environment variables. Example: `"toolchainPath": "%HOMEPATH%/.mcuxpressotools/arm-gnu-toolchain-12.2.rel1-mingw-w64-i686-arm-none-eabi"`.
+## Variables Reference
+
+Variable substitution is supported in mcuxpresso-tools.json for defining paths (like: toolchainPath, sdk.path).
+
+You can use environment variables, like:
+`"toolchainPath": "%HOMEPATH%/.mcuxpressotools/arm-gnu-toolchain-12.2.rel1-mingw-w64-i686-arm-none-eabi"`.
+
+The following predefined variables are supported:
+- `${userHome}` - the path of the user's home folder
+- `${workspaceFolder}` - the path of the current project
+- `${workspaceFolderBasename}` - the name of the current project
+- `${pathSeparator}` - the path separator used by the operating system
+
+MCUXpresso Tools for VS Code extension also provides some additional variables that can be used in other configuration files like cmake-kits.json:
+- `${command:mcuxpresso.repoPath}` - the path of the repository for the current project. Should not be used in mcuxpresso-tools.json.
+- `${command:mcuxpresso.postProcessPath}` - the path to post processing utility.
+
+ Example:
+ ```
+    "cmakeSettings": {
+      "LIBRARY_TYPE": "NEWLIB",
+      "LANGUAGE": "C",
+      "DEBUG_CONSOLE": "UART",
+      "POSTPROCESS_UTILITY": "${command:mcuxpresso.postProcessPath}",
+      "SdkRootDirPath": "${command:mcuxpresso.repoPath}"
+    },
+    "keep": true,
+    "toolchainFile": "${command:mcuxpresso.repoPath}/core/tools/cmake_toolchain_files/armgcc.cmake"
+ ```
 
 [home](Home)

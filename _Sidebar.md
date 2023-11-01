@@ -20,6 +20,7 @@
 * [[Debug]]
   * [[Heap and Stack]]
   * [[Energy Measurement]]
+  * [[Offline Peripherals]]
 * [[Linked Projects]]
 * [[Application Code Hub]]
 
