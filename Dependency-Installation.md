@@ -8,6 +8,13 @@ Alternatively, you can download MCUXpresso Installer tool from the following lin
 - [Ubuntu](https://www.nxp.com/lgfiles/updates/mcuxpresso/MCUXpressoInstaller.deb.bin)
 - [macOS](https://www.nxp.com/lgfiles/updates/mcuxpresso/MCUXpressoInstaller.dmg)
 
+After installation, the Installer layout can be found in the following locations:
+- Windows: **%userprofile%\AppData\Local\Programs\MCUXpressoInstaller**
+- Linux: **$HOME/MCUXpressoInstaller**
+- macOS: The Installer is **a disk image file** (.dmg) and can be easily mounted in **/Applications** by dragging and dropping the Installer icon
+
+>**Note:** The Installer does not require admin rights on any platform. Additionally, the installation with admin rights is prevented by default on Linux.
+
 This will provide options to install: 
 - [Python](https://www.python.org)/[west](https://docs.zephyrproject.org/latest/develop/west/index.html) to run scripts and understand complex repositories;
 - [git](https://git-scm.com) for the ability to clone source repositories and add version control;
@@ -45,7 +52,9 @@ Each component indicates with a colored badge its update status as following:
 ![MCUXpresso Installer Component Updated](./pictures/nxp-installer-comp-updated.png)
 - ![graybadge](./pictures/nxp-installer-badge-gray.png) **(gray badge)**: component or sub-component missing. Tooltip indicates each sub-component and its status and installed version. If this component is needed, select it and install it.
 ![MCUXpresso Installer Component Missing](./pictures/nxp-installer-comp-missing.png)
-- ![yellowbadge](./pictures/nxp-installer-badge-yellow.png) **(yellow badge)**: component or sub-component does not meet minimum required version. Tooltip indicates sub-component installed version and required version. If this component is intended to be used, it is highly recommended to update it.
+- ![yellowbadge](./pictures/nxp-installer-badge-yellow.png) **(yellow badge)**: component or subcomponent with an older version than the latest one available. Tooltip indicates sub-component installed version and newer available version. If this component is intended to be used, it is recommended to update it.
+![MCUXpresso Installer Component Lower](./pictures/nxp-installer-comp-lower.png)
+- ![redbadge](./pictures/nxp-installer-badge-red.png) **(red badge)**: component or sub-component does not meet minimum required version. Tooltip indicates sub-component installed version and required version. If this component is intended to be used, it is highly recommended to update it.
 ![MCUXpresso Installer Component Outdated](./pictures/nxp-installer-comp-outdated.png)
 
 Once the installation process starts, a console with a progress bar will display the status and execution details. The colored badge status will also be updated at the end of installation process.

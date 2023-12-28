@@ -38,6 +38,26 @@ Archive SDKs also have an update branch which will be created after these steps.
 
 Having a Git repository that contains the SDK source code allows the users to keep track of the changes they made in the SDK source code and to switch between SDK versions, however the option of handling the git repository on their own is also available.
 
+## Import MCUXpresso SDK using SDK Builder
+
+It is also possible to import an MCUXpresso SDK archive directly from the extension, using the SDK Builder.
+
+![SDK Builder](./pictures/nxp-import-sdk-builder.png)
+
+After selecting a package (which can be either a board or a device) and a version, information regarding the SDK package will be displayed.
+
+![SDK Builder Package Information](./pictures/nxp-import-sdk-package-info.png)
+
+The view will display the related boards and devices of the selected package, along with a description and an image, if available. Additional information can be obtained by visiting the *"View on NXP.com"* hyperlink, present under the package description.
+
+Similar to a local MCUXpresso SDK archive, the option to create a Git repository is also available.
+
+The license of the package can be inspected by clicking on the *license* hyperlink. A new window with a preview will be opened on the side.
+
+![SDK Builder License Preview](./pictures/nxp-import-sdk-license.png)
+
+After agreeing to the license, the selected package will be downloaded and will undergo the same import process as the local archive.
+
 ## Create, build and debug the project
 
 For creating, building and debugging the project, the standard steps described in [create project](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project), [build](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#build-project) and [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation sections should be followed.

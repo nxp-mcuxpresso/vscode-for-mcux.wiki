@@ -8,7 +8,7 @@ The ACH (Application Code Hub) view can be accessed by clicking on its entry in 
 
 ## Searching and filtering results
 
-When opening the view, the middle section of the window will be populated with all of the available software repositories. The total amount is displayed in the right of the toolbar, alongside the **Search** and **Filter** field.
+When opening the view, the middle section of the window will be populated with all of the available software repositories for MCUXpresso IDE and VS Code. The total amount is displayed in the right of the toolbar, alongside the **Search** and **Filter** field.
 
 ![Application Code Hub](./pictures/nxp-ach-main-view.png)
 
@@ -16,7 +16,7 @@ It is possible to search by typing into the Search field, and the results will n
 
 ![The results of searching 'camera'](./pictures/nxp-ach-search.png)
 
-It is also possible to filter applications and projects by device family, categories, used peripherals and application types. Multiple can be selected at the same time, and the result of the filter operation will be the projects that match all of the given criteria.
+It is also possible to filter applications and projects by device family, categories, toolchains, used peripherals and application types. Multiple can be selected at the same time, and the result of the filter operation will be the projects that match all of the given criteria.
 
 ![Filtering by multiple criteria](./pictures/nxp-ach-filter.png)
 
@@ -28,6 +28,22 @@ After searching for a suitable repository to clone, you can click on it to selec
 
 The description is a Markdown file and contains relevant information regarding the selected repository.
 
-After choosing a destination and clicking **Clone**, a progress bar will appear to keep track of the status. When the cloning has finished, a notification will appear, along with a prompt to open the folder of the repository.
+After choosing a destination and clicking **Import Repository**, a progress bar will appear to keep track of the status. When the cloning has finished, a notification will appear, along with a prompt to open the folder of the repository.
 
 ![Import success message, along with a prompt to open the cloned project](./pictures/nxp-ach-imported-message.png)
+
+## Application Code Hub repository
+
+Once the application was successfully cloned you can see it under the **INSTALLED REPOSITORIES** view. From there you can use the contextual menu to all the repository handling options. **Import multiple projects** option allows importing projects from the repository into your workspace.
+
+![Application Code Hub repository visible in installed repository and its contextual menu](./pictures/nxp-ach-installed-repositories.png)
+
+## Cloning and importing an application
+
+After selecting the desired application and its destination clicking on **Import Project(s)** performs both cloning and importing of the application. Once the repository is cloned then additional information is required: first selection of the project(s) to be imported:
+
+![Selection of Application Code Hub project(s) to import](./pictures/nxp-ach-select-projects.png)
+
+and then the toolchain to be associated with the project(s):
+
+![Selection of toolchain for the imported Application Code Hub project(s)](./pictures/nxp-ach-select-toolchain.png)

@@ -23,7 +23,7 @@ For Open-CMSIS-Pack repository installation, please follow Open-CMSIS-Pack relat
 
 ## Import local Git repository
 
-If a user already has a software repository in a local directory, they can directly import the folder by using *"LOCAL GIT"* option.
+If a user already has a software repository in a local directory, they can directly import the folder by using the *"LOCAL"* option.
 
 ![Install local GIT](./pictures/nxp-import-sdk-local.png)
 

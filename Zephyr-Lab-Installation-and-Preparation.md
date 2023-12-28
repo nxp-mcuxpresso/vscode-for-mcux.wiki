@@ -3,7 +3,7 @@
 ### <center> August 15, 2023 </center>
 
 # Objectives
-In this lab, you will learn to install/import the tools below.  This guide is written for Windows10.  But Linux or MacOS can also be used following similar steps.  
+In this lab, you will learn to install/import the tools below.  This guide is written for Windows10.  But Linux or macOS can also be used following similar steps.  
 -	Visual Studio Code
 -	MCUXpresso Extension for VS Code
 -	Dependencies for Zephyr development, including the Zephyr SDK

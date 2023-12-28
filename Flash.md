@@ -80,6 +80,7 @@ The preview can be accessed by pressing the **Preview** button next to **Run** b
 	- RESURRECT
 - **PEmicro**
 	- Common
+		- `Interface`: SWD or JTAG.
 		- `Speed`: Interface speed. You can input custom values to add them to the dropdown.
 	- PROGRAM
 		- `Reset Target on Execution`: Reset target after programming.

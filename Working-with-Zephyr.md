@@ -36,6 +36,16 @@ Fulfill the fields considering Zephyr specific elements:
 
 Once the project is created, you can simply press *Build* button as described on [Create and build project](Create-Project) section.
 
+For *debug* configuration the compiler optimizations are now disabled by default.
+Also each build type (example: *debug*, *release*... ) can use a different configuration file thus allowing different configuration options.
+In order to modify those configuration options you can either go to the [Kconfig graphical interface for Zephyr kernel configuration](#kconfig-graphical-interface-for-zephyr-kernel-configuration) or you can go the **Projects** view, and under the **Build Configurations** press the edit button to view the build configuration definition.
+
+![Zephyr edit build configuration](./pictures/nxp-zephyr-debug-type-edit.png)
+
+You can then identify the configuration file used for each build type.
+
+![Zephyr locate configuration files](./pictures/nxp-zephyr-buildtype-config-files.png)
+
 ## Devicetree View
 
 Once a project is built, simply select *DEVICE TREE* from main's MCUXpresso extension view and press *Refresh*. This will create a full tree of nodes, with the ability to open the source once a node is selected.

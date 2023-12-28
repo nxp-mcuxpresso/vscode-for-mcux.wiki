@@ -123,12 +123,14 @@ The options currently available are as follows:
 - `pemicro`:
 	- `device` : Device name.
 	- `core` : Core index.
+	- `speed` : Shift frequency in KHz. Default 5000.
+	- `usejtag` : Sets the communication style to JTAG. Default false.
 	- `gdbPort` : GDB server port.
 	- `semihostPort` : Semihosting telnet port.
 - `segger`:
 	- `device` : Device name.
 	- `interface` : Target interface. Default "SWD".
-	- `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'.
+	- `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'. Default 4000.
 	- `rtos` : RTOS plugin passed to -rtos option.
 	- `scriptFile` : Selects a specific J-Link script file to use.
 	- `resetAfterLoad` : Issue a reset command after load. If given a number, it indicates the J-Link reset strategy to be used. Ignored in attach mode.
