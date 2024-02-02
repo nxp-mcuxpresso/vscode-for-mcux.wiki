@@ -48,7 +48,7 @@ You can select one or multiple items from the available list. Clicking the "Inst
 
 Each component indicates with a colored badge its update status as following:
 
-- ![greenbadge](./pictures/nxp-installer-badge-green.png) **(green badge)**: component equal with or newer than minimum required version. Tooltip indicates each sub-component and its installed version.
+- ![greenbadge](./pictures/nxp-installer-badge-green.png) **(green badge)**: component is up to date. Tooltip indicates each sub-component and its installed version.
 ![MCUXpresso Installer Component Updated](./pictures/nxp-installer-comp-updated.png)
 - ![graybadge](./pictures/nxp-installer-badge-gray.png) **(gray badge)**: component or sub-component missing. Tooltip indicates each sub-component and its status and installed version. If this component is needed, select it and install it.
 ![MCUXpresso Installer Component Missing](./pictures/nxp-installer-comp-missing.png)
