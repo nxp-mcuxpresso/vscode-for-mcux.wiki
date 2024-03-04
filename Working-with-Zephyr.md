@@ -2,6 +2,9 @@ Zephyr is a small real-time operating system for connected, resource-constrained
 
 The purpose of this extension is to provide a full development flow experience, starting from installing tools, source repository, capability to create and manage projects, source configuration management, build and debug applications.
 
+Starting with the release of version 3.7.0, Zephyr is adopting a new hardware model (Hardware Model v2) to resolve the limitation that a single board or SoC that has CPUs with different architectures could not be defined. The limitation was due to the existing file system hierarchy.
+As a result we are now supporting both the new hardware model and the old model and user experience is intended to be similar for any of the models.
+
 ## Install dependencies
 
 Some dependencies are needed to install in order to work with Zephyr environment. The instructions to get all needed tools are described in *Install* sections in the [Zephyr official documentation]( https://docs.zephyrproject.org/latest/develop/getting_started/index.html).
@@ -35,6 +38,28 @@ Fulfill the fields considering Zephyr specific elements:
 ![Zephyr import example](./pictures/nxp-zephyr-import-example.png)
 
 Once the project is created, you can simply press *Build* button as described on [Create and build project](Create-Project) section.
+
+## Sysbuild (System build)
+
+Sysbuild is a higher-level build system that can be used to combine multiple other build systems together. For more details please follow [Zephyr Sysbuild (System build)](https://docs.zephyrproject.org/latest/build/sysbuild/index.html) documentation.
+
+To enable or disable Sysbuild, go to the context menu of the project, select "Set Sysbuild" under the "Configure" group and select the desired option.
+
+![Zephyr Set Sysbuild command](./pictures/nxp-zephyr-set-sysbuild.png)
+
+![Zephyr Set Sysbuild options](./pictures/nxp-zephyr-set-sysbuild-options.png)
+
+To change the Sysbuild domain, go to the context menu of the project and select "Set Sysbuild Domain" under the "Configure" group. This command can be used only when Sysbuild is enabled.
+
+![Zephyr Set Sysbuild Domain](./pictures/nxp-zephyr-set-sysbuild-domain.png)
+
+If the project is newly created and was not built, the command opens "mcuxpresso-tools.json" file and highlights the domain setting. You can manually edit the file and set the desired Sysbuild domain.
+
+If the project is built and "domains.yaml" file exists, the command suggests a list of available Sysbuild domains. You can select the desired value from the displayed options.
+
+![Zephyr Set Sysbuild Domain options](./pictures/nxp-zephyr-set-sysbuild-domain-options.png)
+
+If the Sysbuild domain is not set, the extension selects the default Sysbuild domain from "domains.yaml" file.
 
 ## Devicetree View
 

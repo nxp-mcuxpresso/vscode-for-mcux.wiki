@@ -70,23 +70,19 @@ This section uses the GDB debugger to connect to the MCU, and program the flash.
      ![Debug project](./pictures/training-zephyr-1-5-1.png)
 <br/>
 
-8.	If the target selection pops up at the top of the window, select the generated **zephyr_final, zephyr.elf** file to download and debug.
 
-     ![Select application image](./pictures/training-zephyr-1-5-2.png)
-<br/>
-
-9. When first connecting to a device and using the LinkServer debug probe, VS Code will use a pop-up to ask for the device part number.  In the search field, enter **MIMXRT1062xxxxx:MIMXRT1060-EVKB**.  You can search with part of the device or board part number.
+8. When first connecting to a device and using the LinkServer debug probe, VS Code will use a pop-up to ask for the device part number.  In the search field, enter **MIMXRT1062xxxxx:MIMXRT1060-EVKB**.  You can search with part of the device or board part number.
 
      ![Select device](./pictures/training-zephyr-1-4-9.png)
 
 > **Note:** In future revisions of the tool, this step will go away, and the extension will select the device automatically.
 
-10.	The execution will pause.  To continue execution click **Continue** on the debug options.
+9.	The execution will pause.  To continue execution click **Continue** on the debug options.
 
      ![Continue debugging](./pictures/training-zephyr-1-5-4.png)
 <br/>
 
-11.	In the Serial Monitor view, the application prints the boot banner during the startup code and halts at main().  The boot banner also includes the version of Zephyr used in the build.  Click the **Continue** button again to continue execution, and the application prints `hello world`.
+10.	In the Serial Monitor view, the application prints the boot banner during the startup code and halts at main().  The boot banner also includes the version of Zephyr used in the build.  Click the **Continue** button again to continue execution, and the application prints `hello world`.
 
      ![Hello_World printed to Console](./pictures/training-zephyr-1-5-5.png)
 <br/>
@@ -94,13 +90,13 @@ This section uses the GDB debugger to connect to the MCU, and program the flash.
 ##  5. Clean up after lab
 This lab is completed.  But the following steps will clean up the VS Code workspace:
 
-12.	 Click **Stop** to end the debug session.
+11.	 Click **Stop** to end the debug session.
 
      ![Stop Debugger](./pictures/training-zephyr-1-5-6.png)
 
-13.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
+12.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
 
-14.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
+13.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
 
     ![Stop Serial Monitor](./pictures/training-zephyr-2-4-3.png)
 

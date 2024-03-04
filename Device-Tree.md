@@ -44,4 +44,20 @@ If there are multiple overlay files, the one used during the build process will 
 
 After modifying an overlay file, it is necessary to rebuild the project and refresh the view for it to update.
 
+## Working with devicetree overlay files using CMake
+
+Additional overlay files can be specified by using CMake variables.
+
+In order to set CMake variables, you need to navigate to the `cmake-kits.json` file, located under `.vscode` folder in the root of the project. CMake variables can be specified under the `cmakeSettings` field of the JSON file. 
+
+In the case of overlays, they can be specified under 2 variables: `DTC_OVERLAY_FILE` and `EXTRA_DTC_OVERLAY_FILE`. Each entry can contain more than one file, by separating the paths using either a semicolon or a space.
+
+![Overlay files using CMake variables](pictures/nxp-device-tree-cmake-variables.png)
+
+After setting the variables, it is necessary to **rebuild** the Zephyr project and refresh the device tree view for the changes to take effect. 
+
+![Overlay files included in build will be checked](pictures/nxp-cmake-overlay-files.png)
+
+The overlay files specified under CMake variables will take precedence over the project ones defined. Each entry will also specify where it has been declared, either `DTC_OVERLAY_FILE` or `EXTRA_DTC_OVERLAY_FILE`.
+
 For more information on how to use overlay files, refer to [Devicetree HOWTOs](https://docs.zephyrproject.org/latest/build/dts/howtos.html#use-devicetree-overlays).

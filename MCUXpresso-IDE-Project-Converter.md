@@ -4,8 +4,6 @@ This option allows to import an existing project from MCUXpresso IDE (Eclipse ba
 
 Be sure your MCUXpresso IDE project was already compiled for the build configurations (debug, release, ...) you need to convert.
 
->**Note:** At the time of writing this documentation, the redlib library type is not supported. So be sure your MCUXpresso IDE project is build using Newlib or Newlib_nano library types. Otherwise, the converter will report an error about this missing conversion option.
-
 When the import wizard will open and an MCUXpresso IDE project is selected, you'll be then asked to provide:
 - **Import path** - the root MCUXpresso IDE project path where .cproject and .project files are located. If the selected project is identified as a valid MCUXpresso IDE project, this will be reported with a label, right before this field selection (see on the picture below)
 - **Destination** - a folder where you want to have generated the MCUXpresso for VS Code project

@@ -64,7 +64,7 @@ For creating, building and debugging the project, the standard steps described i
 
 ## Component management
 
-Each project has a "Manage Components" option for viewing and managing all MCUXpresso SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects's context menu under the "Configure" group options.
+Each project has a "Manage Components" option for viewing and managing all MCUXpresso SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects context menu under the "Configure" group options.
 
 ![Manage components](./pictures/nxp-manage-components.png)
 
@@ -109,11 +109,68 @@ This change will be saved in the ./.vscode/cmake-kits.json file as FPU_TYPE and 
 
 ## Changing library type
 
-Configuration options provide option to switch C/C++ library type. Select Configure -> Set Library Type from project context menu. This will allow selecting from the available library types (Newlib and Newlib-nano at the type of writing this).
+Configuration options provide option to switch C/C++ library type. Select Configure -> Set Library Type from project context menu. This will allow selecting from the available library types.
+
+Newlib and Newlib-nano are available by default as they are embedded into the Arm GNU Toolchain distribution.
+
+Redlib is NXP variant of (non-GNU) ISO C90 standard C library, with some C99 extensions. If you need a smaller application size and don't need the additional functionality of the C99 or C++ libraries, we recommend the use of Redlib, which can often produce much smaller applications.
 
 ![Library type](./pictures/nxp-library-type.png)
 
 This change will be saved in the ./.vscode/cmake-kits.json file as LIBRARY_TYPE cmakeSettings. If needed to identify details on how the library type option is used, follow set_library function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file.
+
+## Redlib extensions to C90
+
+>**Note:** Redlib is provided by the NXP Toolchain Add-on pack distributed by the MCUXpresso Installer and it comes installed on top of an Arm GNU Toolchain distribution. Be sure you have 12.3.2 or newer version of NXP Toolchain Add-on in order to have Redlib support added. Alternatively, the toolchain provided by MCUXpresso IDE (in case there is already an existing installation on the machine) can be used, which already contains Redlib support. Also, MCUXpresso SDK 2.15 or newer has to be used in order to provide integration support of Redlib.
+
+Although Redlib is basically a C90 standard C library, it does implement a number of extensions, including some from the C99 specification. These include:
+- Single precision math functions
+  - Single precision implementations of some of the math.h functions such as sinf() and cosf() are provided.
+- stdbool.h
+  - An implementation of the C99 stdbool.h header is provided.
+- inttypes.h
+  - An implementation of the C99 inttypes.h header is provided.
+- itoa
+  - itoa() is a non-standard library function which is provided in many other toolchains to convert an integer to a string. To ease porting, an implementation of this function is provided, accessible via stdlib.h. More details can be found later in this chapter.
+
+## Library variants
+
+Each C library family is provided in a number of different variants: None, Nohost and Semihost. These variants each provide a different set of 'stubs' that form the very bottom of the C library and include certain low-level functions used by other functions in the library.
+
+Each variant has a differing set of these stubs, and hence provides differing levels of functionality:
+- Semihost(-mb)
+  - This library variant provides an implementation of all functions, including file I/O. The file I/O is directed through the debugger and is performed on the host system (semihosting). For example, printf/scanf uses the debugger console window and fread/fwrite operates on files on the host system. Note: emulated I/O is relatively slow and can only be used when debugging. Note that mb library variants may optionally be selected for enhanced semihost performance with the penalty of slightly larger RAM usage.
+- Semihost(-mb)-nf (no files)
+  - Redlib only. Similar to Semihost, but only provides support for the 3 standard built-in streams: stdin, stdout, stderr. This reduces the memory overhead required for the data structures used by streams, but means that the user application cannot open and use files, though generally this is not a problem for embedded applications.
+- Nohost and Nohost-nf
+  - This library variant provides the string and memory handling functions and some file-based I/O functions. However, it assumes that you have no debugging host system, thus any file I/O does nothing. However, it is possible for the user to provide their own implementations of some of these I/O functions, for example, to redirect output to the UART.
+- None
+  - This has literally no stub and has the smallest memory footprint. It excludes low-level functions for all file-based I/O and some string and memory handling functions.
+
+In many embedded microcontroller applications it is possible to use the None variant by careful use of the C library, for instance avoiding calls to printf().
+
+If you are using the wrong library variant, then you will see build errors in the form:
+
+```
+Linker error "Undefined reference to ‘xxx’ "
+```
+
+For example for a project linking against Redlib(None) but using printf() :
+
+```
+… libcr_c.a(fpprintf.o): In function `printf':
+fpprintf.c:(.text.printf+0x38): undefined reference to `__sys_write'
+fpprintf.c:(.text.printf+0x4c): undefined reference to `__Ciob'
+```
+
+Or if linking against NewlibNano(None):
+
+```
+… libc_nano.a(lib_a-writer.o): In function `_write_r':
+writer.c:(.text._write_r+0x10): undefined reference to `_write'
+```
+
+In such cases, simply change the library hosting being used (as described below), or remove the call to the triggering C library function.
 
 ## Changing toolchain for an existing project
 

@@ -76,17 +76,13 @@ After building the application and enabling thread awareness, let’s explore th
 
     ![Debug Project](./pictures/training-zephyr-3-3-2.png)
 
-8.	If this target selection pops up at the top of the window, select the **zephyr_final (zephyr.elf)** in the pop-up for selecting the launch target.
-
-    ![Zephyr Target Selection](./pictures/training-zephyr-3-3-3.png)
-
-9. When first connecting to a device and using the LinkServer debug probe, VS Code will use a pop-up to ask for the device part number.  In the search field, enter **MIMXRT1062xxxxx:MIMXRT1060-EVKB**.  You can search with part of the device or board part number.
+8. When first connecting to a device and using the LinkServer debug probe, VS Code will use a pop-up to ask for the device part number.  In the search field, enter **MIMXRT1062xxxxx:MIMXRT1060-EVKB**.  You can search with part of the device or board part number.
 
      ![Select device](./pictures/training-zephyr-1-4-9.png)
 
 > **Note:** In future revisions of the tool, this step will go away, and the extension will select the device automatically.
 
-10.	The following debug tools/controls are enabled in the Run and Debug view:
+9.	The following debug tools/controls are enabled in the Run and Debug view:
     1.	**Debug controls**: Resume/Pause, Step over, Step into, Restart, Stop
     2.	**Variables**: Locals and Registers 
     3.	**Watch**: Add expressions to monitor
@@ -96,7 +92,7 @@ After building the application and enabling thread awareness, let’s explore th
 
         ![Debug Perspective](./pictures/training-zephyr-3-3-4.png)
 
-11.	To continue with the debug execution click **Resume**. The application prints hello world (both threads) in the Serial Monitor view.
+10.	To continue with the debug execution click **Resume**. The application prints hello world (both threads) in the Serial Monitor view.
 
     ![Serial Monitor Output](./pictures/training-zephyr-3-3-5.png)
 
