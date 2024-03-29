@@ -30,6 +30,7 @@
 * [[Training Zephyr Getting Started RT1060]]
 * [[Trustzone Examples on LPC55S6x and MCUXpresso SDK]]
 * [[Multicore Examples on LPC55S6x and MCUXpresso SDK]]
+* [[Getting Started with MCX using Application Code Hub]]
 
 **Useful links**
 * [MCUXpresso for Visual Studio Code](https://www.nxp.com/design/microcontrollers-developer-resources/mcuxpresso-for-visual-studio-code:MCUXPRESSO-VSC?tid=vanMCUXPRESSO-VSC)
