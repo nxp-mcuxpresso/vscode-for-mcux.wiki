@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Zephyr Lab Guide: Devicetree </center>
-### <center> August 16, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Zephyr Lab Guide: Devicetree
+### August 16, 2023
 
 #   Objectives
 In this lab, you will learn:

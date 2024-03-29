@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Zephyr Lab Guide: Reverting the Workspace </center>
-### <center> August 10, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Zephyr Lab Guide: Reverting the Workspace
+### August 10, 2023
 
 #   Introduction
 Following all the lab guides at [[Training Zephyr Getting Started RT1060]] will make changes to the local Zephyr repo, and the VS Code workspace.  This guide provides the steps to revert the repo and workspace to a clean starting point.

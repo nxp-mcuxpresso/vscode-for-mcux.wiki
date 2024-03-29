@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Getting Started with Zephyr & i.MX RT1060 </center>
-### <center> August 9, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Getting Started with Zephyr & i.MX RT1060
+### August 9, 2023
 
 # Zephyr Lab Guides with VS Code
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code:

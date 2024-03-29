@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> MCX Lab Guide : Facial Recognition </center>
-### <center> March 5, 2024</center>
+# MCUXpresso for Visual Studio Code
+# MCX Lab Guide : Facial Recognition
+### March 5, 2024
 
 #   Objectives
 In this lab, you will learn:

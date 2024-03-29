@@ -1,7 +1,6 @@
-
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Getting Started i.MX RT1060 </center>
-### <center> June 29, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Getting Started i.MX RT1060
+### June 29, 2023
 
 
 # 1	Objectives

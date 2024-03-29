@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Zephyr Lab Guide: Kconfig </center>
-### <center> August 16, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Zephyr Lab Guide: Kconfig
+### August 16, 2023
 
 #   Objectives
 In this lab, you will learn:

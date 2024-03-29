@@ -1,6 +1,6 @@
-# <center> Flexible and Rapid Development with MCUXpresso </center>
-# <center> FreeMASTER Heart Rate Lab </center>
-### <center> March 5, 2024 </center>
+# Flexible and Rapid Development with MCUXpresso
+# FreeMASTER Heart Rate Lab
+### March 5, 2024
 
 #   Objectives
 In this lab, you will learn:

@@ -1,6 +1,6 @@
-# <center> MCUXpresso for Visual Studio Code </center>
-# <center> Zephyr Lab Guide: Installation and Preparation </center>
-### <center> August 15, 2023 </center>
+# MCUXpresso for Visual Studio Code
+# Zephyr Lab Guide: Installation and Preparation
+### August 15, 2023
 
 # Objectives
 In this lab, you will learn to install/import the tools below.  This guide is written for Windows10.  But Linux or macOS can also be used following similar steps.  
