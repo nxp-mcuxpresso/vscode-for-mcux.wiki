@@ -1,8 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# Getting Started i.MX RT1060
-### June 29, 2023
-
-
 # 1	Objectives
 In this lab, you will learn
 - NXP development steps within Visual Studio Code

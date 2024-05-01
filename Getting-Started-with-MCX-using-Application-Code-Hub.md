@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# Getting Started with MCX using the Application Code Hub
-### March 5, 2024
-
 # Objectives
 NXP customers can design the MCX microcontroller family into many different applications.  NXP provides the Application Code Hub to help customers access example solutions created by NXP Engineers.  The examples solve common requirements in applications using the NXP MCUXpresso SDK components.  The examples expand on the base examples included in the SDK.  
 

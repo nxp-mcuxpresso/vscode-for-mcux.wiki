@@ -1,7 +1,3 @@
-# Flexible and Rapid Development with MCUXpresso
-# FreeMASTER Heart Rate Lab
-### March 5, 2024
-
 #   Objectives
 In this lab, you will learn:
 - How to use Application Code Hub to import an example into the VS Code workspace

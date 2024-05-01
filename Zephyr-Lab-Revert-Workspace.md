@@ -1,9 +1,5 @@
-# MCUXpresso for Visual Studio Code
-# Zephyr Lab Guide: Reverting the Workspace
-### August 10, 2023
-
 #   Introduction
-Following all the lab guides at [[Training Zephyr Getting Started RT1060]] will make changes to the local Zephyr repo, and the VS Code workspace.  This guide provides the steps to revert the repo and workspace to a clean starting point.
+Following all the lab guides at [[Training Zephyr Getting Started]] will make changes to the local Zephyr repo, and the VS Code workspace.  This guide provides the steps to revert the repo and workspace to a clean starting point.
 
 ##  1. Revert lab workspace
 
@@ -34,4 +30,4 @@ If files have been modified in the local repo, VS Code can revert these using th
 
 Now the workspace has been reset to its starting point.
 
-> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]
+> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started]]

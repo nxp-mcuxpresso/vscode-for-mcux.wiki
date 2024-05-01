@@ -19,10 +19,12 @@ This will provide options to install:
 - [Python](https://www.python.org)/[west](https://docs.zephyrproject.org/latest/develop/west/index.html) to run scripts and understand complex repositories;
 - [git](https://git-scm.com) for the ability to clone source repositories and add version control;
 - [ninja](https://ninja-build.org), [cmake](https://cmake.org) for build process infrastructure;
-- [Zephyr SDK](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html) if you want to develop applications based on Zephyr. Also, some additional [libraries and tools](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) are required for build process;
+- [Zephyr SDK](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html) minimal bundle if you want to develop applications based on Zephyr. Also, some additional [libraries and tools](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) are required for build process;
 - [GNU Arm Toolchain](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) if you want to develop applications based on [MCUXpresso SDK](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-software-development-kit-sdk:MCUXpresso-SDK); on top of the toolchain, additional NXP libraries and headers are provided to facilitate various extra features like semihosting stubs, macros to create MTB support (for Cortex M0+), macros to allow code/data to be placed into alternate memory banks, etc;
 - [LinkServer](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER), [Segger J-Link](https://www.segger.com/) and [PEmicro](https://www.pemicro.com) debug probes software support;
 - [CMSIS-Toolbox](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) to work with an Open-CMSIS-Pack environment.
+- [MCUXpresso Configuration Tools](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-config-tools-pins-clocks-and-peripherals:MCUXpresso-Config-Tools) to allow developers to quickly build a custom SDK and leverage pins, clocks and peripherals to generate initialization C code or register values for custom board support.
+- [MCUXpresso SEC Secure Provisioning Tool](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING) to simplify generation and provisioning of bootable executables on NXP MCU devices.
 
 MCUXpresso Installer involves a few steps, aiming to install (or upgrade to a minimal required version) the dependencies from above:
 
@@ -32,7 +34,16 @@ You can select one or multiple items from the available list. Clicking the "Inst
 
 ## Software kits environments:
 - **MCUXpresso SDK Developer** - it contains necessary dependencies for users targeting to develop applications based on [MCUXpresso SDK](https://mcuxpresso.nxp.com).
-- **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications.
+- **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications. Pip, west and other Python requirements are installed in a Python virtual environment located on:
+    - Windows: %userprofile%/.mcuxpressotools/.venv
+    - Linux and macOS: $HOME/.mcuxpressotools/.venv
+
+## Additional individual components:
+- [**MCUXpresso Configuration Tools**](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-config-tools-pins-clocks-and-peripherals:MCUXpresso-Config-Tools) - optimized for designing with Arm® Cortex®-M-based devices from NXP to allow developers to quickly build a custom SDK and leverage pins, clocks and peripherals to generate initialization C code or register values for custom board support
+- [**MCUXpresso SEC Secure Provisioning Tool**](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING) - simplify generation and provisioning of bootable executables on NXP MCU devices.
+- [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
+- **Arm GNU Toolchain add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
+- [**CMSIS-Toolbox**](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) - aims to work with an Open-CMSIS-Pack environment.
 
 ## Debug probes software
 - [**LinkServer**](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER) - NXP software for LinkServer based NXP debug probes (LPC-Link2, MCU-Link, ...).
@@ -40,8 +51,8 @@ You can select one or multiple items from the available list. Clicking the "Inst
 - [**PEmicro**](https://www.pemicro.com) - GDB server for PEmicro debug probes.
 
 ## Additional individual components:
-- [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
-- **Arm GNU Toolchain add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
+- [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.) installed on both standalone Toolchain add-ons location and on top Arm GNU Toolchain installation.
+- **Standalone Arm GNU Toolchain add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
 - [**CMSIS-Toolbox**](https://github.com/Open-CMSIS-Pack/cmsis-toolbox) to work with an Open-CMSIS-Pack environment
 
 # Component status, version and updates

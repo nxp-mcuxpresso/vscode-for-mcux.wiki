@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# Zephyr Lab Guide: Hello World
-### August 16, 2023
-
 #   Objectives
 In this lab, you will learn:
 - How to import an example from the Zephyr Repo in the VS Code workspace
@@ -101,4 +97,4 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
     ![Stop Serial Monitor](./pictures/training-zephyr-2-4-3.png)
 
 ---
-> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]

@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# MCX Lab Guide : Facial Recognition
-### March 5, 2024
-
 #   Objectives
 In this lab, you will learn:
 - How to import an example in the VS Code workspace using Application Code Hub

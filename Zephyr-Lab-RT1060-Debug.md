@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# Zephyr Lab Guide: Debugging Zephyr applications
-### August 16, 2023
-
 #   Objectives
 In this lab, you will learn:
 - How to build and debug a Zephyr application in VS Code
@@ -14,7 +10,7 @@ In this lab, you will learn:
 In this lab, we will go through detailed steps to run the Zephyr *Synchronization* sample application on the RT1060 EVKB. The Debug lab includes steps to build/debug the application and details on debug tools/controls in VS Code. It also includes steps to enable thread awareness by setting up Kconfig symbols for the application example. We will take a closer look at key features like Thread status, Stack usage, Call Stack, Thread structure, and more.
 
 ## 1.  Import *Synchronization* application example 
-Follow the steps to import the example, similar to the steps in the [[Zephyr Lab Hello World]].
+Follow the steps to import the example, similar to the steps in the [[Zephyr Lab RT1060 Hello World]].
 
 1.	To import the *synchronization* application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel.  
 
@@ -31,7 +27,7 @@ Follow the steps to import the example, similar to the steps in the [[Zephyr Lab
         ![Synchronization Zephyr](./pictures/training-zephyr-3-1-2.png)
  
 ##  2. Enable thread awareness and build the example
-To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [[Zephyr Lab Kconfig]] guide.
+To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [[Zephyr Lab RT1060 Kconfig]] guide.
 
 3.	Add the following Kconfig symbols to the **prj.conf** file and save the file (Ctrl+S):
 
@@ -113,18 +109,18 @@ The synchronization application has two threads (threadA and threadB) taking tur
  
       ![RTOS VIEWER 2](./pictures/training-zephyr-3-4-2b.png)
 
-14.	Along with the RTOS viewer, the **Call Stack** window provides more information about the threads in the application:
-    -	Thread 1: **threadA**
+14.	Along with the Embedded Tools view, the **Call Stack** window provides more information about the threads in the application:
+    -	Running thread:
 
-         ![Thread A](./pictures/training-zephyr-3-4-3a.png)    
+         ![Running Thread](./pictures/Training-zephyr-debug-sync-running-thread.png)    
 
-    -	Thread 2: **idle** 
+    -	Pending thread: 
 
-         ![Idle Thread](./pictures/training-zephyr-3-4-3b.png)    
+         ![Pending Thread](./pictures/Training-zephyr-debug-sync-pending-thread.png)    
 
-    -	Thread 3: **threadB**
+    -	Idle Thread:
 
-         ![Thread B](./pictures/training-zephyr-3-4-3c.png)    
+         ![Idle Thread](./pictures/Training-zephyr-debug-sync-idle-thread.png)    
 
 15.	The **Watch** window and the **Variables** window can be used to add local variables and CPU registers that need to be monitored.
 
@@ -155,4 +151,4 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
 -	[Embedded Tooling Peripheral View](https://learn.microsoft.com/en-us/cpp/embedded/peripheral-view?view=msvc-170)
 
 ---
-> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]

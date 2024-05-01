@@ -1,14 +1,13 @@
-# MCUXpresso for Visual Studio Code
-# Getting Started with Zephyr & i.MX RT1060
-### August 9, 2023
+# Recommended Zephyr Revision
+Importing the Zephyr repository during the Installation steps requires a Zephyr revision.  For the MIMXRT1060-EVK boards, we generally recommend starting with the latest Zephyr release.  The Repository Importer tool will default to the latest Zephyr release.  For more details, see [Zephyr Revision](Zephyr-Lab-Installation-and-Preparation#Zephyr-Revision).
 
 # Zephyr Lab Guides with VS Code
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code:
 * Lab 0: [[Zephyr Lab Installation and Preparation]]
-* Lab 1: [[Zephyr Lab Hello World]]
-* Lab 2: [[Zephyr Lab Kconfig]]
-* Lab 3: [[Zephyr Lab Debug]]
-* Lab 4: [[Zephyr-Lab-Devicetree]]
+* Lab 1: [[Zephyr Lab RT1060 Hello World]]
+* Lab 2: [[Zephyr Lab RT1060 Kconfig]]
+* Lab 3: [[Zephyr Lab RT1060 Debug]]
+* Lab 4: [[Zephyr Lab RT1060 Devicetree]]
 * Lab Appendix: [[Zephyr Lab Revert Workspace]]
 
 # Hardware Requirements
@@ -20,4 +19,5 @@ These labs are written for the evaluation board listed below.  However, these la
 ![MIMXRT1060-EVKB](./pictures/training-zephyr-MIMXRT1060-EVKB.png)
 
 # Lab Notes
-- File Paths - The lab steps are written for Windows 10.  The file paths used in these steps follow the guidelines in the [Zephyr Getting Started](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) documentation, to place the *zephyrproject* folder in the user path `c:\Users\<USER_NAME>\zephyrproject`.  These steps reference the user name **NXP**, so the path provided in the steps is `c:\Users\NXP\zephyrproject`.  Be sure to change this path to match your installation.
+- The lab steps are written for Windows 10.  But Zephyr and NXP's tools, including the [MCUXpresso extension for VS Code](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki), are also supported on Ubuntu and macOS.  All the labs will work on each supported OS with minimal changes needed.
+- File Paths - The file paths used in these steps follow the Windows guidelines in the [Zephyr Getting Started](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) documentation, to place the *zephyrproject* folder in the user path `c:\Users\<USER_NAME>\zephyrproject`.  These steps reference the user name **NXP**, so the path provided in the steps is `c:\Users\NXP\zephyrproject`.  Be sure to change this path to match your installation.

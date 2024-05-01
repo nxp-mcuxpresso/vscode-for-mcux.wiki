@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# MCX Lab Guide: Installation and Preparation
-### March 5, 2024
-
 # Objectives
 In this lab, you will learn to install/import the tools below.  This guide is written for Windows10.  But Linux or MacOS can also be used following similar steps.  
 -	Visual Studio Code

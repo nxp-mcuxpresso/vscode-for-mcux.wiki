@@ -1,7 +1,3 @@
-# MCUXpresso for Visual Studio Code
-# Zephyr Lab Guide: Devicetree
-### August 16, 2023
-
 #   Objectives
 In this lab, you will learn:
 - How to use the MCUXpresso Device Tree viewer for VS Code
@@ -52,7 +48,7 @@ Devicetrees can also include chosen nodes.  Chosen nodes are similar to aliases,
 ##  2. Explore with the MCUXpresso Device Tree viewer
 First we will import the Zephyr *button* sample application into VS Code, build it, and explore the devicetree.  
 
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [[Zephyr Lab Hello World]].
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [[Zephyr Lab RT1060 Hello World]].
 
     ![Import Repository](./pictures/training-zephyr-4-1-1.png)
 
@@ -308,4 +304,4 @@ This Devicetree lab has completed.  But the following steps will clean up the VS
 -	Webinar with more Devicetree training: [Application Portability Made Easy With Zephyr OS and NXP](https://www.nxp.com/design/training/application-portability-made-easy-with-zephyr-os-and-nxp:TIP-APPLICATION-PORTABILITY-MADE-EASY-WITH-ZEPHYR)   
 
 ---
-> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [[Training Zephyr Getting Started RT1060]]

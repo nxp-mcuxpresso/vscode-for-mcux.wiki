@@ -1,5 +1,3 @@
-## Application Code Hub
-
 The [Application Code Hub](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/application-code-hub:APP-CODE-HUB) is a collection of applications, demos and examples developed by NXP that allows developers to rapidly prototype or familiarize with different microcontroller applications.
 
 The ACH (Application Code Hub) view can be accessed by clicking on its entry in the Quickstart Panel.
