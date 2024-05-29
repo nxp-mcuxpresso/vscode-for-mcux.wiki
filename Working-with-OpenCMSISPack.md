@@ -62,7 +62,7 @@ Go to *Import Example* viewer as explained on [Create and build project](Create-
 
 Imported project now maintains the origin (ID and version) of the source pack. The information is visible in *Projects* view under *Repository information*.
 
-![Orign Pack](./pictures/nxp-opencmsis-origin.png)
+![Origin Pack](./pictures/nxp-opencmsis-origin.png)
 
 ## Build and debug the project
 
