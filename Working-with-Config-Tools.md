@@ -1,4 +1,4 @@
-VSCode extension works with ConfigTools standalone version
+VS Code extension works with ConfigTools standalone version
 
 ## Download and install Config Tools
 

@@ -1,3 +1,23 @@
+# MCUXpresso for VS Code
+
+VS Code already handles most networking issues automatically within its settings. For a more comprehensive guide, please refer to the official [Visual Studio Code Network Guide](https://code.visualstudio.com/docs/setup/network).
+
+However, VS Code does not handle its dependencies network configurations, and these must be handled manually.
+
+## Git
+
+Git is used by the MCUXpresso for VS Code extension in order to clone various repositories or examples. Since git falls back to the global configuration in this case, it must be configured correctly. Therefore, any proxy settings or certificates have to be manually applied to the global configuration of Git.
+
+A comprehensive guide to Git network configuration is available in [this gist](https://gist.github.com/evantoli/f8c23a37eb3558ab8765). For more information, you may refer to the official [git-config documentation](https://git-scm.com/docs/git-config).
+
+## West
+
+West internally uses Git for fetching or updating repositories. Therefore, if Git is configured correctly, West should work as well.
+
+For more information, refer to the official [West Troubleshooting Guide](https://docs.zephyrproject.org/latest/develop/west/troubleshooting.html).
+
+# MCUXpresso Installer
+
 The Installer application requires, in most instances, Internet connectivity. There are multiple mechanisms in place to ensure that the Installer works on different network configurations.
 
 ## Download mechanism

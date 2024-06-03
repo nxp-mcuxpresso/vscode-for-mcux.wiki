@@ -71,11 +71,11 @@ In-depth usage of the devicetree view is described in the [Devicetree view](Devi
 
 ## Kconfig graphical interface for Zephyr kernel configuration
 
-Zephyr kernel configuration configuration can be changed by editing zephyr/.config in the application build directory or via UI by using Kconfig graphical interface.
+Zephyr kernel configuration can be changed by editing zephyr/.config in the application build directory or via UI by using Kconfig graphical interface.
 
 ![Zephyr open kernel configuration](./pictures/nxp-zephyr-open-kernel_configuration.png)
 
-To open Kconfig graphical interface go to the project's context menu and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the KConfig interface.
+To open Kconfig graphical interface go to the context menu of the project and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the KConfig interface.
 
 ![Zephyr KConfig interface](./pictures/nxp-zephyr-kconfig.png)
 
@@ -88,5 +88,25 @@ When importing a project or an example from the repository you are required to c
 ## Debug the project
 
 For debugging the project, the standard steps described in [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation section should be followed.
+
+
+## Change build optimization level
+
+To change the build optimization level go `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
+From the `Optimization Level` option select the desired optimization. Press `Save` to finish.
+
+![Zephyr Change Optimization Level](./pictures/nxp-zephyr-change-optimization-lvl.png)
+
+## Change build directory
+
+The build directory can also be changed via the `Edit Build Configuration` view. Just type in the desired build directory under the `Build Directory` option and press `Save` to finish.
+
+![Zephyr Change Build Directory](./pictures/nxp-zephyr-change-build-dir.png)
+
+## Add CMake extra arguments
+
+Additional CMake arguments not present in the Build Configuration options can be specified in the CMake Extra Args field. Press Save to finish.
+
+![Zephyr Change Add Extra CMake Args](./pictures/nxp-zephyr-cmake-extra-args.png)
 
 [home](Home)

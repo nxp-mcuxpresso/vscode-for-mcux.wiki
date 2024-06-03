@@ -65,12 +65,12 @@ In case only attach to running target is needed (so no download, reset or other 
 ## Semihosting support
 
 Projects can be configured to support semihosting (IO operations using the debug probe). In order to achieve this, first step is to build the project for semihosting (default is for UART):
-- right click on the project, select Configure -> Set Debug Console Type then choose "Semihost" type
+- go to the used Build Configuration of the project, select the "Edit" icon, select "Semihost" for Debug Console Type. Finish by pressing the "Save" button to save your changes.
 
 ![Semihosting Configure](./pictures/nxp-debug-semihosting.png)
 
  or
-- directly modify DEBUG_CONSOLE property in project, .vscode/cmake-kits.json file.
+- directly modify DEBUG_CONSOLE property in the CMakePresets.json file of the project. Keep in mind that each build configuration can have its own settings. When modifying the CMakePresets.json file make sure you modify the build configuration you are using.
 
 ![Semihosting Configure 2](./pictures/nxp-debug-semihosting-cfg.png)
 

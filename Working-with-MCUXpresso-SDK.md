@@ -101,11 +101,11 @@ If "middleware_sdmmc_host_sdif_interrupt" component was already added, then "mid
 
 ## Changing floating point type
 
-Project configuration options offers possibility to change the floating point ABI for MCUXpresso SDK based projects. If needed to do so, go to project's context menu, select Configure -> Set Floating Point Type and select from the available list displayed.
+Project configuration options offers possibility to change the floating point ABI for MCUXpresso SDK based projects. If needed to do so, go to the build configuration used by the project, select Edit -> Go to the Floating Point option and select from the available list displayed. Press the Save button to finish.
 
 ![Floating point](./pictures/nxp-floating-point.png)
 
-This change will be saved in the ./.vscode/cmake-kits.json file as FPU_TYPE and FPU_ABI cmakeSettings. Simply remove these to settings in order to revert to the default project options (if needed to identify this, search for set_floating_point function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file).
+This change will be saved in the CMakePresets.json file as FPU_TYPE and FPU_ABI cacheVariables. Simply remove these settings in order to revert to the default project options (if needed to identify this, search for set_floating_point function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file).
 
 ## Changing library type
 
@@ -117,7 +117,7 @@ Redlib is NXP variant of (non-GNU) ISO C90 standard C library, with some C99 ext
 
 ![Library type](./pictures/nxp-library-type.png)
 
-This change will be saved in the ./.vscode/cmake-kits.json file as LIBRARY_TYPE cmakeSettings. If needed to identify details on how the library type option is used, follow set_library function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file.
+This change will be saved in the CMakePresets.json file as LIBRARY_TYPE cacheVariables. If needed to identify details on how the library type option is used, follow set_library function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file.
 
 ## Redlib extensions to C90
 

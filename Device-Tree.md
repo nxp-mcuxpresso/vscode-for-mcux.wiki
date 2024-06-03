@@ -44,11 +44,11 @@ If there are multiple overlay files, the one used during the build process will 
 
 After modifying an overlay file, it is necessary to rebuild the project and refresh the view for it to update.
 
-## Working with devicetree overlay files using CMake
+## Working with devicetree overlay files using CMakePresets
 
 Additional overlay files can be specified by using CMake variables.
 
-In order to set CMake variables, you need to navigate to the `cmake-kits.json` file, located under `.vscode` folder in the root of the project. CMake variables can be specified under the `cmakeSettings` field of the JSON file. 
+In order to set CMake variables, you need to navigate to the `CMakePresets.json` file, located source directory folder of the project (same folder as `CMakeLists.txt`). CMake variables are specified under the `cacheVariables` property of the used build configuration.
 
 In the case of overlays, they can be specified under 2 variables: `DTC_OVERLAY_FILE` and `EXTRA_DTC_OVERLAY_FILE`. Each entry can contain more than one file, by separating the paths using either a semicolon or a space.
 

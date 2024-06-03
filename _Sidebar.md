@@ -2,7 +2,6 @@
 * [[Dependency Installation]]
   * [[Offline Installation]]
   * [[Installer Update]]
-  * [[Installer Network Troubleshooting]]
 * [[Explore Extension]]
   * [[Settings]]
 * [[Install Repository]]
@@ -36,7 +35,8 @@
 * [[Getting Started with MCX using Application Code Hub]]
 
 **Troubleshooting**
-* [Windows Long Paths Limitation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)
+* [[Network Troubleshooting]]
+* [[General Troubleshooting]]
 
 **Useful links**
 * [MCUXpresso for Visual Studio Code](https://www.nxp.com/design/microcontrollers-developer-resources/mcuxpresso-for-visual-studio-code:MCUXPRESSO-VSC?tid=vanMCUXPRESSO-VSC)

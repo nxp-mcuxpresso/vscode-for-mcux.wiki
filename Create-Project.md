@@ -103,7 +103,7 @@ One important aspect is the toolchain management. This extension is able to iden
 
 ![Toolchain selection](./pictures/nxp-import-toolchain.png)
 
-Once the project created, the toolchain selection is preserved in project settings, in json format.
+Once the project is created, the toolchain selection is preserved in project settings, in JSON format in the file `mcux_include.json`. This file contains all variables for the `CMakePresets.json` file.
 
 ![Toolchain settings](./pictures/nxp-import-toolchain-settings.png)
 
