@@ -17,6 +17,7 @@
 * [[Working with OpenCMSISPack]]
 * [[Working with Pure CMake Projects]]
 * [[Flash]]
+* [[Working with SEC]]
 * [[Debug]]
   * [[Heap and Stack]]
   * [[Energy Measurement]]
