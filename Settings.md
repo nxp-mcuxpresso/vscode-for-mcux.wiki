@@ -24,7 +24,7 @@ This setting allows to user to provide the path to the Python virtual environmen
 
 ### West Path setting
 
-This setting allows the user to set the path to the 'west' tool. This setting is taken into consideration only when the virtual environment is disabled.
+This setting allows the user to set the path to the 'west' tool. This setting is considered first, before any other Python related settings.
 
 
 >**Note**: The __Virtual Environment__ and __Vitual Environment Path__ settings are also available as Workspace settings.

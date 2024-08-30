@@ -122,21 +122,4 @@ The following predefined variables are supported:
 - `${workspaceFolderBasename}` - the name of the current project
 - `${pathSeparator}` - the path separator used by the operating system
 
-MCUXpresso Tools for VS Code extension also provides some additional variables that can be used in other configuration files like cmake-kits.json:
-- `${command:mcuxpresso.repoPath}` - the path of the repository for the current project. Should not be used in mcuxpresso-tools.json.
-- `${command:mcuxpresso.postProcessPath}` - the path to post processing utility.
-
- Example:
- ```
-    "cmakeSettings": {
-      "LIBRARY_TYPE": "NEWLIB",
-      "LANGUAGE": "C",
-      "DEBUG_CONSOLE": "UART",
-      "POSTPROCESS_UTILITY": "${command:mcuxpresso.postProcessPath}",
-      "SdkRootDirPath": "${command:mcuxpresso.repoPath}"
-    },
-    "keep": true,
-    "toolchainFile": "${command:mcuxpresso.repoPath}/core/tools/cmake_toolchain_files/armgcc.cmake"
- ```
-
 [home](Home)

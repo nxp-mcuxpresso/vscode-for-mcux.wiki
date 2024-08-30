@@ -178,4 +178,10 @@ When importing a project or an example from the repository you are required to c
 
 ![Associate toolchain](./pictures/nxp-associate-toolchain.png)
 
+## Changing the associated repository for an existing project
+
+You can also change the repository associated to an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Repository", you should now see all the available MCUXpresso SDK repositories and select the desired value. 
+
+![Associate repository](./pictures/nxp-associate-repository.png)
+
 [home](Home)

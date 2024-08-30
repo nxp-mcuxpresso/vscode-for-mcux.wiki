@@ -85,6 +85,12 @@ When importing a project or an example from the repository you are required to c
 
 ![Zephyr Associate SDK](./pictures/nxp-zephyr-associate-sdk.png)
 
+## Changing the associated repository for an existing project
+
+You can also change the repository associated to an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Repository", you should now see all the available Zephyr repositories and select the desired value. 
+
+![Zephyr Associate Repository](./pictures/nxp-zephyr-associate-repository.png)
+
 ## Debug the project
 
 For debugging the project, the standard steps described in [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation section should be followed.
