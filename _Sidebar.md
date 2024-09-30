@@ -34,6 +34,7 @@
 * [[Training Zephyr Getting Started]]
 * [[Trustzone Examples on LPC55S6x and MCUXpresso SDK]]
 * [[Multicore Examples on LPC55S6x and MCUXpresso SDK]]
+* [[SDRAM Examples on RT1060 and MCUXpresso SDK]]
 * [[Getting Started with MCX using Application Code Hub]]
 
 **Troubleshooting**

@@ -184,4 +184,15 @@ You can also change the repository associated to an existing project. To do this
 
 ![Associate repository](./pictures/nxp-associate-repository.png)
 
+## Changing the associated package for an existing project
+
+MCUs are commonly available in a range of package types. Different packages may impact the options available on the MCU external pins, for example, the number of GPIO lines. MCUXpresso for VS Code makes no use of this package type however it is significant to MCUXpresso Config Tools.
+From the Projects view, for "MCU" virtual node, select "Change Package".
+
+![Change package](./pictures/nxp-change-package.png)
+
+A quick pick will open with the list of packages for the current device.
+
+![Select package](./pictures/nxp-select-package.png)
+
 [home](Home)

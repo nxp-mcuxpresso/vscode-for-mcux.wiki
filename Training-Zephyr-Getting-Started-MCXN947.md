@@ -1,5 +1,5 @@
 # Recommended Zephyr Revision
-Importing the Zephyr repository during the Installation steps requires a Zephyr revision.  NXP's FRDM-MCXN947 board was upstreamed after Zephyr's v3.6.0 release.  Until v3.7.0 is released in July 2024, the `main` branch should be imported for this this board.  For more details, see [Zephyr Revision](Zephyr-Lab-Installation-and-Preparation#Zephyr-Revision).
+Importing the Zephyr repository during the Installation steps requires a Zephyr revision.  For the FRDM-MCXN947 board, we generally recommend starting with the latest Zephyr release.  The Repository Importer tool will default to the latest Zephyr release.  For more details, see [Zephyr Revision](Zephyr-Lab-Installation-and-Preparation#Zephyr-Revision).
 
 # Zephyr Lab Guides with VS Code
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code using the FRDM-MCXN947 board:
