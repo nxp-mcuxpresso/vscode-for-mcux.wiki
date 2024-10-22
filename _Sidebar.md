@@ -1,6 +1,6 @@
 **Table of contents**
 
-<details>
+<details open>
   <summary>Dependency Installation</summary>
 
 * [MCUXpresso Installer](Dependency-Installation)
@@ -8,7 +8,7 @@
 * [[Installer Update]]
 </details>
 
-<details>
+<details open>
   <summary>General</summary>
 
 * [[Explore Extension]]
@@ -26,7 +26,7 @@
 * [[Git Authentication]]
 </details>
 
-<details>
+<details open>
   <summary>Project Management</summary>
 
 * [[Create Project]]
@@ -42,7 +42,7 @@
 * [[Collaborative Work On Projects]]
 </details>
 
-<details>
+<details open>
   <summary>Flash and Debug</summary>
 
 * [[Flash]]
@@ -55,7 +55,7 @@
 
 </details>
 
-<details>
+<details open>
   <summary>Reference Guides</summary>
 
 * [Getting Started with MIMXRT1060-EVK](Training-Getting-Started-RT1060)
@@ -66,7 +66,7 @@
 * [[Getting Started with MCX using Application Code Hub]]
 </details>
 
-<details>
+<details open>
   <summary>Troubleshooting</summary>
 
 * [[Network Troubleshooting]]
