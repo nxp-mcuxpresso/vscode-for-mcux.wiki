@@ -45,7 +45,7 @@ When you try to debug a project, MCUXpresso for VS Code performs a Debug Probe D
 >**Note:** The extension creates a launch configuration only for the currently selected build configuration. For many debug operations, these files do not require any attention and can essentially be ignored. However, if changes are required, you can edit the launch connection settings.
 The simplest way to do this is to click to expand the project within the PROJECTS view, then simply open and edit `launch.json` configuration file or the `mcuxpresso-tools.json` settings file.
 
->**Note:** For details about managing current debug probe selection, please check [DEBUG PROBES view](Debug#Debug-Probes-view).
+>**Note:** For details about managing current debug probe selection, please check [DEBUG PROBES view](Debug-Common-Operations#Debug-Probes-view).
 
 Debug solutions support advanced operations. In the next sections, details about general debug settings and each debug probe options will be presented.
 
