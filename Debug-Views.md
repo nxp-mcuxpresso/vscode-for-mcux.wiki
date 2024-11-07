@@ -40,6 +40,20 @@ Any variable can be added to Watch View and any global and static variables can 
 
 ## Breakpoints
 
+When the debugger starts, it automatically sets an initial breakpoint on the first statement in `main()` if the default launch configuration is used.
+
+![Main Breakpoint](./pictures/nxp-main-breakpoint.png)
+
+If desired, you can change where this initial breakpoint is set by changing `stopAtSymbol` in the launch configuration. To disable the initial breakpoint, remove `stopAtSymbol` in the launch configuration.
+
+When viewing the source during a debug session, you can toggle breakpoints by simply clicking in the leftmost side of the source view. You can do this when the target is paused or running.
+
+![Setting Breakpoints](./pictures/nxp-setting-breakpoint.png)
+
+Breakpoints are displayed in the BREAKPOINTS view. You can use this view to add, delete or disable the breakpoints, for more details follow [Breakpoints documentation](https://code.visualstudio.com/docs/editor/debugging#_breakpoints) provided by Visual Studio Code.
+
+![Breakpoints view](./pictures/nxp-breakpoints-view.png)
+
 ## Watch
 
 Variables and expressions can also be evaluated and watched in the Run and Debug perspective, in the WATCH view. Expressions added inside the WATCH view, are evaluated once the target is suspended in a breakpoint or watchpoint, or the Pause button from the Debug toolbar is pressed.
