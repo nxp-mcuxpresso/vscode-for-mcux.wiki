@@ -48,7 +48,7 @@
 
 * [[Flash]]
 * [[Debug]]
-  * [DEBUG POBES view](Debug-Common-Operations#debug-probes-view)
+  * [Debug Probes](Debug-Common-Operations#debug-probes-view)
   * [Run Control](Debug-Views#run-control)
   * [RTOS Awareness](Debug-Views#rtos-awareness)
   * [Variables](Debug-Views#variables)
