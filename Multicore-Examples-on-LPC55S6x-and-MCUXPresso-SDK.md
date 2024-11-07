@@ -22,7 +22,7 @@ From the Quickstart view, select the 'Import Example from Repository', then sele
 
 On "Choose a template" section, type "trustzone", the filter will display only the examples containing the word "trustzone" and select either of the Hello World projects.
 
-![Trustzone Import Projects](./pictures/nxp-mc-importproject.png)
+![TrustZone Import Projects](./pictures/nxp-mc-importproject.png)
 
 Since these projects are linked, both the Secure (_s) and Non Secure (_ns) examples will be imported once the Create button is pressed.
 
@@ -30,7 +30,7 @@ Since these projects are linked, both the Secure (_s) and Non Secure (_ns) examp
 ![Multicore Import Projects](./pictures/nxp-mc-linkedprojects.png)
 
 
-Once imported, the Projects view contains the projects as expected.
+Once imported, the PROJECTS view contains the projects as expected.
 
  ![Multicore Project View](./pictures/nxp-mc-projectview.png)
 
@@ -54,7 +54,7 @@ The Secondary core image is loaded as binary file:
 
 ![Multicore Secondary Use Image Bin](./pictures/nxp-mc-use-core1bin.png)
 
->**Note:** The memory configuration for the two cores application can be visualized using the Memory nodes of each project in the Projects view.
+>**Note:** The memory configuration for the two cores application can be visualized using the Memory nodes of each project in the PROJECTS view.
 ![Multicore Memory Configuration](./pictures/nxp-mc-memoryconfiguration.png)
 
 ## Building a multicore application
@@ -90,7 +90,7 @@ Now, it is expected that core #1 is initialized.
 
 ![Multicore Debug Core1 Initialized](./pictures/nxp-mc-debug-core1-initialized.png)
 
-At this point, select the Secondary project in the Projects view, then use Debug option to start the Secondary debug session.
+At this point, select the Secondary project in the PROJECTS view, then use Debug option to start the Secondary debug session.
 
 >**Note:** For multicore imported projects, the debug for the Secondary core will only attach to the second core, since it is supposed no additional download is needed.
 ![Multicore Debug Attach Json](./pictures/nxp-mc-attach-json.png)

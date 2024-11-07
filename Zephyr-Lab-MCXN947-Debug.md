@@ -46,13 +46,13 @@ To enable thread awareness for debugging, we need to add specific Kconfig symbol
 
     ![Build Output Results](./pictures/Training-zephyr-mcxn947-debug-sync-built.png)
 
-To enable the Peripheral view in VS Code for debugging, we need to edit the debugger *launch.json* file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [[Zephyr Lab Installation and Preparation]] guide and follow the steps to import the MCUXpresso SDK repository.
+To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [[Zephyr Lab Installation and Preparation]] guide and follow the steps to import the MCUXpresso SDK repository.
 
 5.	Switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
     **synchronization > .vscode > launch.json**
 
-    Add this line to the **launch.json** file.  Note, be sure to change the path to your SVD file, and save the file (Ctrl+S):
+    Add this line to the `launch.json` file.  Note, be sure to change the path to your SVD file, and save the file (Ctrl+S):
 
     ```json
     "svdPath": "C:/Users/NXP/mcux-sdk/svd/MCXN947/MCXN947_cm33_core0.xml",
@@ -119,7 +119,7 @@ The synchronization application has two threads (threadA and threadB) taking tur
 
     ![Watch and Variables](./pictures/training-zephyr-3-4-4.png)       
 
-14.	The Peripheral View will be added to the Debug view when the debugger is connected and the `svdPath` is added to the *launch.json* file. Registers and bits can be viewed for the different peripherals (eg. LPUART4).
+14.	The Peripheral View will be added to the Debug view when the debugger is connected and the `svdPath` is added to the `launch.json` file. Registers and bitfields can be viewed for the different peripherals (eg. LPUART4).
 
     ![Peripheral View](./pictures/Training-zephyr-mcxn947-debug-peripheral-view-default.png)    
 

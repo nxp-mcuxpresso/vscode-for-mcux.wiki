@@ -1,4 +1,4 @@
-"Projects" view provides a suite of posibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
+PROJECTS view provides a suite of posibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
 
 ## Import a project from source repository
 
@@ -6,8 +6,8 @@ Once a [source repository](Install-Repository) is available in MCUXpresso for VS
 
 You have several options to open the wizard to create a project:
 1. Select the desired available repository within "Installed Repositories" view, right-click on it and select "Import Example Application from an Installed Repository" or
-2. From "Projects" view (in case it has no projects yet) press "Import Example from Repository" button or
-3. From "Projects" view toolbar select "Import Example Application from an Installed Repository" option.
+2. From PROJECTS view (in case it has no projects yet) press "Import Example from Repository" button or
+3. From PROJECTS view toolbar select "Import Example Application from an Installed Repository" option.
 
 ![Import Example](./pictures/nxp-import-example-application.png)
 
@@ -29,8 +29,8 @@ You then have to fulfill some required fields:
 ## Import an existing project
 
 Import an existing MCUXpresso project by selecting one of the following options:
-1. From "Projects" view (in case it has no projects yet) press "Import MCUXpresso for VS Code Project" button or
-2. From "Projects" view toolbar select "Import MCUXpresso for VS Code Project" option.
+1. From PROJECTS view (in case it has no projects yet) press "Import MCUXpresso for VS Code Project" button or
+2. From PROJECTS view toolbar select "Import MCUXpresso for VS Code Project" option.
 
 ![Import Project](./pictures/nxp-import-project.png)
 
@@ -77,17 +77,17 @@ Once the project archive is available on the second machine, you can use the [Im
 
 After importing the project, the repository and toolchain paths are updated acording to the values selected in the Import Project Wizard. 
 
-The extension reports all paths in project settings files (files in '.vscode' project directory) that could not be automatically resolved. In this case, the user needs to manually udpate them.
+The extension reports all paths in project settings files (files in `.vscode` project directory) that could not be automatically resolved. In this case, the user needs to manually udpate them.
 
 ![Invalid Paths](./pictures/nxp-import-project-invalid-paths.png)
 
 ## Build configuration
 
-The Projects view displays all available build configurations for each project. One is selected by default, any other can be selected using "Set as Default" option.
+The PROJECTS view displays all available build configurations for each project. One is selected by default, any other can be selected using "Set as Default" option.
 
 ![Build configurations](./pictures/nxp-build-configurations.png)
 
-Additionally, you can add, edit or delete a build configuration.
+Additionally, you can add, duplicate, edit or delete a build configuration.
 
 ![Build configurations options](./pictures/nxp-build-configuration-operations.png)
 

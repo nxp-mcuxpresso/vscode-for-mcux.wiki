@@ -22,7 +22,7 @@ Follow the steps to import the example, similar to the steps in the [[Zephyr Lab
     Make sure that the board ends with ‘B’ for the EVK**B**.
     -	For selecting the example, type **synchronization** to find the application **samples/synchronization**
     -	For application type, select **Repository Application**.
-    -	Click **Create** and the example should be added to the Projects view.
+    -	Click **Create** and the example should be added to the PROJECTS view.
 
         ![Synchronization Zephyr](./pictures/training-zephyr-3-1-2.png)
  
@@ -47,13 +47,13 @@ To enable thread awareness for debugging, we need to add specific Kconfig symbol
 
     ![Build Output Results](./pictures/training-zephyr-3-2-3b.png)
 
-To enable the Peripheral view in VS Code for debugging, we need to edit the debugger *launch.json* file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [[Zephyr Lab Installation and Preparation]] guide and follow the steps to import the MCUXpresso SDK repository.
+To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [[Zephyr Lab Installation and Preparation]] guide and follow the steps to import the MCUXpresso SDK repository.
 
 5.	Switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
     **synchronization > .vscode > launch.json**
 
-    Add this line to the **launch.json** file.  Note, be sure to change the path to your SVD file, and save the file (Ctrl+S):
+    Add this line to the `launch.json` file.  Note, be sure to change the path to your SVD file, and save the file (Ctrl+S):
 
     ```json
     "svdPath": "C:/Users/NXP/mcux-sdk/svd/MIMXRT1062/MIMXRT1062.xml",
@@ -126,7 +126,7 @@ The synchronization application has two threads (threadA and threadB) taking tur
 
     ![Watch and Variables](./pictures/training-zephyr-3-4-4.png)       
 
-16.	The Peripheral View will be added to the Debug view when the debugger is connected and the `svdPath` is added to the *launch.json* file. To search for a specific peripheral, type the name in the text box (eg. LPUART).
+16.	The Peripheral View will be added to the Debug view when the debugger is connected and the `svdPath` is added to the `launch.json` file. To search for a specific peripheral, type the name in the text box (eg. LPUART).
 
     ![Peripheral View](./pictures/training-zephyr-3-4-5a.png)    
 

@@ -1,8 +1,136 @@
-Debug session relies on C/C++ extension from Microsoft and on LinkServer, Segger J-Link and PEmicro debug probes support.
+## Debug solutions overview
 
-Projects view provides a debug button for each project. This will trigger a debug session considering the executable built for current selected build configuration.
+MCUXpresso for VS Code installs with built-in support for 3 debug (hardware) solutions, comprising the native LinkServer (including CMSIS-DAP), plus support for PEmicro and SEGGER J-Link. This support includes the installation of all necessary drivers and supporting software using [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation).
 
-The debugger features consist of standard debug views (call stack, watchpoints, breakpoints, stepping, run control, etc.) as offered by [Microsoft C/C++ extension](https://code.visualstudio.com/docs/cpp/cpp-debug).
+## Starting a debug session
+
+With a suitable board and debug probe connected (usually via USB), to start a debug session:
+
+1. Select a project to debug within the PROJECTS view;
+2. Click Debug button from the project toolbar options. A debug probe discovery operation is automatically performed to display (in a Quick Pick) the available debug connections (that is, the detected debug probes), including LinkServer, PEmicro, and J-Link compatible probes;
+3. Select the required debug probe
+    - At this stage, the launch configuration complete with
+debug-specific configurations;
+    - If the debug connection is successful, a Debug view appears typically showing the project has stopped on main()
+    >**Note:** After debugging a project, the launch configuration contains details of the debug probe used. Subsequent debug sessions automatically select this probe if it is available.
+
+From this point onwards, one of the debug solutions mentioned above controls the low-level debug operations. However, from the user's point of view, most of the common debug operations within the IDE appear the same (or broadly similar), for example:
+
+ - Automatic inheritance of part knowledge.
+ - Automatic downloading (programming) of generated image to target Flash memory.
+ - Automatic halt on `main()`.
+ - Setting breakpoints and watchpoints.
+ - Stepping (single, step in, step out, and so on).
+ - Viewing and editing local variables, registers, peripherals, memory.
+ - Viewing and editing global variables.
+ - Live global and static variables.
+ - Viewing disassembly.
+ - Semihosted I/O.
+ - GUI Flash Programmer.
+
+>**Note:** In addition, MCUXpresso for VS Code dynamically manages each debug solution's connection requirements allowing multiple sessions to be started without conflict. For debug of multicore MCUs, refer to the section
+[Debugging a multicore application](Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK#debugging-a-multicore-application). It is important to note that certain operations such as the handling of features via Launch configurations may be different for each debug solution. Furthermore, advanced debug features and capabilities may vary between solutions and even similar features may appear different within the MCUXpresso for VS Code extension. PEmicro and SEGGER debug solutions also provide several advanced features. Find details at their respective web sites.
+
+## An introduction to launch configuration files
+
+Each project in MCUXpresso for VS Code stores its debug properties locally in `launch.json` file (in Settings, or phisically, in `.vscode` directory in the project root folder) known as launch configuration files.
+
+Additionally, debug probe specific options are located in the `mcuxpresso-tools.json` file (also in Settings, or phisically, in `.vscode` directory in the project root folder).
+Debug probe settings are different for each debug solution (LinkServer, PEmicro, SEGGER) and contain the properties of the debug connection (for example SWD/JTAG, RTOS thread awareness enablement and various other configurations) and can also include a
+debug probe identifier for automatic debug probe matching and selection.
+
+If a project has not yet been debugged, for example, a newly imported or created project, then the project has no debug probe associated with it.
+When you try to debug a project, MCUXpresso for VS Code performs a Debug Probe Discovery operation and presents the list of debug probes found. If only one debug probe is identified then this is automatically associated to the project, and it also used for starting the actual debug session.
+
+>**Note:** The extension creates a launch configuration only for the currently selected build configuration. For many debug operations, these files do not require any attention and can essentially be ignored. However, if changes are required, you can edit the launch connection settings.
+The simplest way to do this is to click to expand the project within the PROJECTS view, then simply open and edit `launch.json` configuration file or the `mcuxpresso-tools.json` settings file.
+
+>**Note:** For details about managing current debug probe selection, please check [DEBUG PROBES view](Debug#Debug-Probes-view).
+
+Debug solutions support advanced operations. In the next sections, details about general debug settings and each debug probe options will be presented.
+
+## Debug launch configuration
+
+Debugger options are available in `.vscode/launch.json` file located in project's root folder.
+| Attribute | Type | Description |
+| --------- | ---- | ----------- |
+| cwd | string | Current working directory for commands executed during launch |
+| debugServerLogFile | string | Path to log file used by the GDB server. |
+| executable | string | Path to executable, used for debug symbols and program information. See also 'extraLoadFiles' 'extraSymbolFiles' |
+| extraLoadFiles | string[] | List of additional files (hex/bin/elf) to load/program. Symbols are not loaded (see 'extraSymbolFiles'). |
+| extraSymbolFiles | object[] | List of additional files to load symbols from. Each item in the array can be a string or an object. |
+| gdbClientExtraArgs | array | Additional arguments to passed to GDB command line client |
+| gdbClientPath | string | Property used to override the GDB client path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your PATH). Note that other toolchain executables with the configured prefix must still be available. |
+| gdbInitCommands | string[] | Additional GDB commands to be executed at the start of the main launch sequence (right before attaching to target). |
+| gdbServerArgs | string[] | Initial arguments to pass to the GDB server. |
+| gdbServerCwd | string | Current working directory for GDB server. |
+| gdbServerExtraArgs | string[] | Additional arguments to pass to the GDB server. |
+| gdbServerLaunchTimeout | number | Launch timeout to be used by the GDB client when connecting to the GDB server. |
+| gdbServerPath | string | Property used to override the GDB server path for a particular launch configuration. It is the full path to the executable or name of executable if it is in your PATH. |
+| gdbServerTargetRemote | string | This can either be a 'hostname:port' combination or path to a serial port. The appropriate GDB server type is not started in this case and the GDB client will connect to the remote target pointed by this attribute. |
+| isAttach | boolean | Whether to attach to target, instead of launch. |
+| liveWatch | object | Parameters for configuration of LIVE WATCH view. It is currently supported only with J-Link debug probes. |
+| liveWatch<br>.enabled | boolean | Enable/disable continuous variables update in LIVE WATCH view. |
+| liveWatch<br>.samplesPerSecond | number | Maximum number of samples per second. Different from GUI refresh-rate, which is a user/workspace setting. |
+| name | string | Name of launch configuration. |
+| objdumpPath | string | Property used to override the objdump (used to find globals/statics) path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your PATH). Note that other toolchain executables with the configured prefix must still be available. The program 'nm' is also expected alongside. |
+| overrideLaunchCommands | string[] | Property used to override the commands that are normally executed as part of flashing and launching the target. In most cases it is preferable to use preLaunchCommands and postLaunchCommands to customize the GDB launch sequence. |
+| overrideResetCommands | string[] | Property used to override the commands that are normally executed as part of the target reset sequence. |
+| postLaunchCommands | string[] | Additional GDB commands to be executed after the main launch sequence has finished. |
+| postResetCommands | string[] | Additional GDB commands to be executed at the end of the reset sequence. |
+| postResetSessionCommands | string[] | Additional GDB commands to be executed at the end of a reset/restart sequence, after a debug session has already started and stopAtSymbol is not specified. |
+| postStartSessionCommands | string[] | Additional GDB commands to be executed at the end of the start debug sequence, after a debug session has already started and stopAtSymbol is not specified. |
+| preLaunchCommands | string[] | Additional GDB commands to be executed at the start of the main launch sequence (immediately after attaching to target). |
+| preResetCommands | string[] | Additional GDB commands to be executed at the beginning of the reset sequence (after interrupt execution). |
+| probeSerialNumber | string | Probe serial number. |
+| probeType | string | Probe type |
+| registerUseNaturalFormat | boolean | If true, display registers in their natural format as specified by ARM. Hex otherwise. |
+| request | string | Launch type. |
+| showDevDebugOutput | string | Used to debug MCUXpresso debug adapter and also activate logging associated to active debug sessions. Prints all GDB responses to the console. 'raw' prints gdb responses, 'parsed' prints results after parsing, 'both' prints both. 'vscode' shows raw and VS Code interactions. |
+| showDevDebugTimestamps | boolean | Show timestamps when 'showDevDebugOutput' is enabled. |
+| skipBuildBeforeDebug | boolean | Whether to skip automatic build before initiating a debug session. |
+| skipPreFlashActions | boolean | Whether pre-flash actions should be skipped. |
+| stopAfterReset | boolean | Applies to launch/restart/reset, halt debugger after a reset. Ignored if 'stopAtSymbol' is used. |
+| stopAtSymbol | string | Applies to launch/restart/reset. If enabled, the debugger will run until the start of the given symbol. |
+| svdPath | string | Path to SVD file containing registers/peripherals definition. |
+| toolchainPath | string | Property used to override the toolchain path for a particular launch configuration. It must be the path where 'arm-none-eabi-gdb', 'arm-none-eabi-objdump' and 'arm-none-eabi-nm' are located. |
+| toolchainPrefix | string | Property used to override the toolchain prefix for a particular launch configuration. Default is 'arm-none-eabi-' |
+| type | string | MCUXpresso debug type. Hard-coded. |
+| variableUseNaturalFormat | boolean | If 'true', display variables in their natural format as specified by ARM. Hex otherwise. |
+
+## Debug probe settings
+
+On top of common debugger settings, debug probe specific properties are available in `.vscode/mcuxpresso-tools.json` file, located in project's root folder. Properties for each probe type can be customized by using the dedicated node, under `debug`.
+
+The options currently available are as follows:
+- `linkserver`:
+    - `device` : Device name.
+    - `core` : Core name.
+    - `gdbPort` : GDB server port.
+    - `semihostPort` : Semihosting telnet port.
+- `pemicro`:
+    - `device` : Device name.
+    - `core` : Core index.
+    - `speed` : Shift frequency in KHz. Default 5000.
+    - `usejtag` : Sets the communication style to JTAG. Default false.
+    - `gdbPort` : GDB server port.
+    - `semihostPort` : Semihosting telnet port.
+- `segger`:
+    - `device` : Device name.
+    - `interface` : Target interface. Default "SWD".
+    - `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'. Default 4000.
+    - `rtos` : RTOS plugin passed to `-rtos` option. If the file extension is missing, it is automatically added based on the current OS.
+    - `scriptFile` : Selects a specific J-Link script file to use.
+    - `resetAfterLoad` : Issue a reset command after load. If given a number, it indicates the J-Link reset strategy to be used. Ignored in attach mode.
+    - `gdbPort` : GDB server port.
+    - `semihostPort` : Semihosting telnet port.
+    - `swoPort` : SWO port.
+
+## Debug a project
+
+PROJECTS view provides a debug button for each project. This will trigger a debug session considering the executable built for current selected build configuration.
+
+While having an active debug session, the "Run and Debug" perspective offers various debug-specific views to help interact with the underlying target and effectively run and debug the application. For more information, see the dedicated [Debug views](Debug-Views) section.
 
 ![Debug](./pictures/nxp-debug.png)
 
@@ -13,173 +141,5 @@ If selected first time for that particular project, the user will be asked to se
 After starting a debug session, the "Terminate Debug" button can be used to terminate all debug sessions associated with that project.
 
 ![Terminate Debug](./pictures/nxp-debug-terminate.png)
-
-## Debug Probes view
-
-Debug Probes view displays all available probes, grouped by their provider (i.e. Segger, NXP LinkServer, PEmicro). Initially, if software for them is not installed, the Debug Probes view will visually indicate this information. Follow [dependencies installation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) chapter to find how to get MCUXpresso Installer and install the debug probes software.
-
-![Software debug probes na](./pictures/nxp-debug-probes-na.png)
-
-Once installed, a tooltip on each debug probe type will indicate installation path. If multiple installations are found, the newest version will be considered.
-
-![Software debug probes installed](./pictures/nxp-debug-probes-installed.png)
-
-Each installed debug probe will display a documentation icon, linking to the available documentation for each type.
-
-![Software debug probes doc](./pictures/nxp-debug-probes-doc.png)
-
-The projects currently being debugged are shown under the corresponding probe. A refresh button will force re-reading the list of available probes.
-
-![Debug refresh probe list](./pictures/nxp-debug-refresh-probes.png)
-
-## Reset debug probe selection
-
-Once a debug probe is selected for a project, that probe will be selected by default for further debug sessions. If the user needs to select another probe, a "Reset probe selection" option is available for each project. If selected, then the probe selection dialog will be displayed again at next debug session.
-
-![Debug refresh probe list](./pictures/nxp-debug-reset-probe-selection.png)
-
-## Flash operations
-
-Quick access links to program the flash or to fully erase the flash are available on the project context menu.
-
-![Flash erase quick access options](./pictures/nxp-debug-program-erase.png)
-
-In case of flash operation, a dialog will ask to confirm (or to select in case of multiple binary files are found) the image file you want to program.
-
-![Flash options](./pictures/nxp-flash-quick.png)
-
-## Attach to target
-
-In case only attach to running target is needed (so no download, reset or other "intrusive" debug operations to be performed), simply right click on the project and select "Attach" instead.
-
-![Attach](./pictures/nxp-attach.png)
-
->**Note:** The attach option can be set permanently by going to the project Explorer view -> .vscode -> launch.json and setting `"mcuxAttach": "true"` ("true" is a string). After this, both the "Debug" and "Attach" buttons perform an attach. Multicore secondary projects have attach enabled by default.
-
-## Serial Console
-
-[Serial Monitor](https://github.com/microsoft/vscode-serial-monitor) from Microsoft, added by default by MCUXpresso extension, can be used to monitor UART or Semihosting traffic.
-
-![Serial Monitor](./pictures/nxp-serial-monitor.png)
-
-## Semihosting support
-
-Projects can be configured to support semihosting (IO operations using the debug probe). In order to achieve this, first step is to build the project for semihosting (default is for UART):
-- go to the used Build Configuration of the project, select the "Edit" icon, select "Semihost" for Debug Console Type. Finish by pressing the "Save" button to save your changes.
-
-![Semihosting Configure](./pictures/nxp-debug-semihosting.png)
-
- or
-- directly modify DEBUG_CONSOLE property in the CMakePresets.json file of the project. Keep in mind that each build configuration can have its own settings. When modifying the CMakePresets.json file make sure you modify the build configuration you are using.
-
-![Semihosting Configure 2](./pictures/nxp-debug-semihosting-cfg.png)
-
-For an MCUXpresso SDK project, Serial Monitor will automatically connect to the semihosting port when the debug session is launched.
-
-The semihosting port can be configured for each individual probe type using `semihostPort` fields from the mcuxpresso-tools.json file. If the field is not provided, a suitable port will be chosen automatically before each debug session.
-
-![Semihosting Flow](./pictures/nxp-debug-semihosting-flow.png)
-
-## Multicore debugging
-
-In a multicore scenario, a debug session must be started for each core individually.
-The primary core should be debugged first.
-The active debug session can be switched using the dropdown next to the debug bar, or directly from the callstack.
-
-For more details see [Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK](Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK).
-
-![Debug Sessions in Callstack](./pictures/nxp-debug-sessions-bar.png)
-
-![Debug Sessions in Callstack](./pictures/nxp-debug-sessions-callstack.png)
-
->**Note:** For PEmicro, all the debug sessions on the same probe depend on the first debug session started on that probe.
-As a consequence, when the first debug session closes all the dependant sessions also get closed.
-
-## Remote GDB server
-
-Usually a new GDB server is automatically started for each debug session.
-The debugger can be configured instead to connect to a manually started GDB server via the `miDebuggerServerAddress` field in launch.json.
-
-Steps:
-1. Start the GDB server. For details regarding manually starting the GDB server, check the documentation specific for each probe type.
-2. In launch.json, fill in `miDebuggerServerAddress` with the address the server is listening on. The address needs to be formatted as `<host>:<port>`.
-3. Debug.
-4. Select the probe type you are debugging with. The selection is saved in `mcuxRemoteProbeType` and is reused for future remote debug sessions.
-
->**Note:** Manually providing `debugServerPath` together with `miDebuggerServerAdrress` will still spawn a local server.
-
-![Remote GDB server Flow](./pictures/nxp-debug-remote-flow.png)
-
-## Additional symbol files
-
-In a typical debug scenario, a project is built, programmed into flash and debugged. However, a common requirement may be to debug via a bootloader, or debug additional code preloaded (into flash) generated by another project(s).
-For a good debug experience, symbolic information (and source) for additional project code must be made available to the debug environment.
-Symbolic information from additional projects can be added directly to the `setupCommands` section in the `launch.json` file as shown below:
-
-```json
-"setupCommands": [
-	{"text": "add-symbol-file ~/symbols/app1.elf"}
-	{"text": "add-symbol-file ~/symbols/app2.elf"}
-],
-```
-
-## Custom debug options
-
-There are specific debug options available for each probe type, which can be accessed from the mcuxpresso-tools.json file, under the `debug` field.
-
-The options currently available are as follows:
-- `linkserver`:
-	- `device` : Device name.
-	- `core` : Core name.
-	- `gdbPort` : GDB server port.
-	- `semihostPort` : Semihosting telnet port.
-- `pemicro`:
-	- `device` : Device name.
-	- `core` : Core index.
-	- `speed` : Shift frequency in KHz. Default 5000.
-	- `usejtag` : Sets the communication style to JTAG. Default false.
-	- `gdbPort` : GDB server port.
-	- `semihostPort` : Semihosting telnet port.
-- `segger`:
-	- `device` : Device name.
-	- `interface` : Target interface. Default "SWD".
-	- `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'. Default 4000.
-	- `rtos` : RTOS plugin passed to -rtos option. If the file extension is missing, it is automatically added based on the current OS.
-	- `scriptFile` : Selects a specific J-Link script file to use.
-	- `resetAfterLoad` : Issue a reset command after load. If given a number, it indicates the J-Link reset strategy to be used. Ignored in attach mode.
-	- `gdbPort` : GDB server port.
-	- `semihostPort` : Semihosting telnet port.
-	- `swoPort` : SWO port.
-
-## Debug without repository information
-
-Sometimes the project that will be debugged does not have an associated repository or, even if it has, the necessary information is not present in that repository.
-
-In this the case the extension allows starting the debug session, but will ask the user to provide the necessary information.
-
-For example, on LinkServer extension will first present a list of all the devices supported.
-
-![LinkServer devices](./pictures/nxp-linkserver-devices.png)
-
-Additionally, if you select a multicore device, a new list with the available cores will be displayed.
-
-![LinkServer cores](./pictures/nxp-linkserver-cores.png)
-
-## Debug without building the project
-
-Sometimes you might need to debug without building the application.
-In this case you just need to change the variable `mcuxSkipBuildWhenDebug` value from the default "false" value to "true" in the launch.json file of your project.
-
-![skip build when debuggging](./pictures/nxp-debug-without-rebuild.png)
-
-If the project was built before then a incremental build will not be performed, and the existing executable will be used to debug otherwise the debug session will fail since in this case a build is required.
-
-## RTOS View
-
-"Embedded Tools" extension from Microsoft, added by default by MCUXpresso extension, provides an RTOS data viewer. The RTOS View becomes visible when going into debug mode. For more details please follow [RTOS Object View](https://learn.microsoft.com/en-us/cpp/embedded/rtos-view) documentation.
-
-![RTOS View](./pictures/nxp-rtos-view.png)
-
->**Note:** Zephyr applications require some additional configurations, see [RTOS View - Zephyr](https://learn.microsoft.com/en-us/cpp/embedded/rtos-view#zephyr) documentation. For more details about setting Kconfig symbols please follow [Kconfig graphical interface](Working-with-Zephyr.md#kconfig-graphical-interface-for-zephyr-kernel-configuration) and [Zephyr KConfig](https://docs.zephyrproject.org/latest/build/kconfig/setting.html) documentation.
 
 [home](Home)

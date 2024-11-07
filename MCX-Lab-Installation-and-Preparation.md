@@ -61,7 +61,7 @@ After selecting the install options, click the Install button. The status bar at
     The repositories are successfully added to the Installed Repository view once the import is successful.  
     ![Installed Repositories](./pictures/mcx-gs-install-5.png)  
 
-8.	OPTIONAL INFORMATION:  To import any example application from an MCUXpresso SDK, click **Import example from Repository** in the Projects view.  
+8.	OPTIONAL INFORMATION:  To import any example application from an MCUXpresso SDK, click **Import example from Repository** in the PROJECTS view.  
 You also need to select the toolchain, the board and the project.
 
     ![Import MCX Example](./pictures/mcx-gs-install-6.png)

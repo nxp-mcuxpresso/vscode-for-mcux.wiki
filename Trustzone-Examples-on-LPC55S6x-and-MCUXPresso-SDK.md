@@ -4,15 +4,15 @@ The following are required to follow this chapter:
 - LPCXpresso 55S69 EVK development board
 - LPCXpresso 55S69 EVK version 2.13 SDK or later
 
-A conceptual understanding of [Arm Trustzone](https://www.arm.com/technologies/trustzone-for-cortex-m) will also help with understanding the features shown in this article. Please also see the community article on [Trustzone on the LPC55S6x](https://community.nxp.com/t5/LPC-Microcontrollers-Knowledge/TrustZone-on-the-LPC55S6x/ta-p/1107708).
+A conceptual understanding of [Arm TrustZone](https://www.arm.com/technologies/trustzone-for-cortex-m) will also help with understanding the features shown in this article. Please also see the community article on [TrustZone on the LPC55S6x](https://community.nxp.com/t5/LPC-Microcontrollers-Knowledge/TrustZone-on-the-LPC55S6x/ta-p/1107708).
 
 Finally, familiarity with the use of MCUXpresso for VS Code and MCUXpresso SDK installation is assumed.
 
 ## Overview
 
-In essence, MCUs incorporating Arm Trustzone technology are able to provide system wide isolation between Secure (S) and Non Secure (NS) worlds. Within the Non Secure environment, access to certain operations, peripherals etc. are controlled from the Secure world. This behaviour is delivered by a single CPU with execution time being shared between these two worlds.
+In essence, MCUs incorporating Arm TrustZone technology are able to provide system wide isolation between Secure (S) and Non Secure (NS) worlds. Within the Non Secure environment, access to certain operations, peripherals etc. are controlled from the Secure world. This behaviour is delivered by a single CPU with execution time being shared between these two worlds.
 
-Developing for systems using Trustzone features presents a number of challenges in particular providing Secure World services for Non Secure application developers, debugging of both Secure and Non Secure code (projects) and delivering a usage model within the IDE that can be easily used and understood.
+Developing for systems using TrustZone features presents a number of challenges in particular providing Secure World services for Non Secure application developers, debugging of both Secure and Non Secure code (projects) and delivering a usage model within the IDE that can be easily used and understood.
 
 The examples supplied with the SDK contain both Secure and Non Secure linked projects and are configured within the IDE to demonstrate development from the point of view of both Secure and Non Secure development.
 
@@ -24,7 +24,7 @@ However, a more typical 'real world' situation may be for developers working on 
 
 First, ensure you have installed SDK version (at least) 2.13 for the LPCXpresso55S69 EVK board into MCUXpresso for VS Code. Once installed it will be visible within the Installed SDKs view and its version shown as below (either as GitHub repo or as a standalone SDK):
 
-![Trustzone Installed Repo](./pictures/nxp-tz-installedrepo.png)
+![TrustZone Installed Repo](./pictures/nxp-tz-installedrepo.png)
 
 Also, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) to install at least ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
 
@@ -32,19 +32,19 @@ From the Quickstart view, select the 'Import Example from Repository', then sele
 
 On "Choose a template" section, type "trustzone", the filter will display only the examples containing the word "trustzone" and select either of the Hello World projects.
 
-![Trustzone Import Projects](./pictures/nxp-tz-importproject.png)
+![TrustZone Import Projects](./pictures/nxp-tz-importproject.png)
 
 Since these projects are linked, both the Secure (_s) and Non Secure (_ns) examples will be imported once the Create button is pressed.
 
 
 
 >**Note**: Linked projects are decorated with blue double-ring icon. Also, the tooltip indicates the linked projects as a list, marked by "Linked projects" label. This project linkage is set because the Non Secure project relies on Secure project for access to allowed Secure operations (calls). Where as the Secure project references the Non Secure (and vice-versa) project for debug operations (flash programming).
-![Trustzone Installed Repo](./pictures/nxp-tz-linkedprojects.png)
+![TrustZone Installed Repo](./pictures/nxp-tz-linkedprojects.png)
 
 
 Once imported, the PROJECT view contains the projects as expected.
 
- ![Trustzone Project View](./pictures/nxp-tz-projectview.png)
+ ![TrustZone PROJECTS View](./pictures/nxp-tz-projectview.png)
 
 ## Project Settings Exploration
  
@@ -54,7 +54,7 @@ Once imported, the PROJECT view contains the projects as expected.
 
 The memory allocation of each project can be seen in the Memory node of each project in the PROJECTS view. From here you can see the input memory ranges set (for each project):
 
-![Trustzone Project View](./pictures/nxp-tz-memoryconfiguration.png) 
+![TrustZone Project View](./pictures/nxp-tz-memoryconfiguration.png) 
 
 Apart from the veneer table, these projects can be considered as separate entities and must have non overlapping memory regions.
 
@@ -66,25 +66,25 @@ The SG_veneer_table block at 0x1000FE00 is used for code to provide a gateway to
 
 ### Project Properties
 
-Trustzone capable MCUs have a number of dedicated Project Properties primarily addressing linkage and debug.
+TrustZone capable MCUs have a number of dedicated Project Properties primarily addressing linkage and debug.
 
 A project set to be Secure will generate an additional Secure Gateway Import Library (in project directory -> armgcc/flags.cmake).
 
-![Trustzone Implib](./pictures/nxp-tz-implib.png)
+![TrustZone Implib](./pictures/nxp-tz-implib.png)
 
-Also observe the project directory -> .vscode/mcuxpresso-tools.json files. They describe linkedProjects and trustZoneType options which define the link between secure/non-secure projects and their types used for build and debug options.
+Also observe the project directory -> `.vscode/mcuxpresso-tools.json` files. They describe `linkedProjects` and` trustZoneType` options which define the link between secure/non-secure projects and their types used for build and debug options.
 
-![Trustzone ProjProp](./pictures/nxp-tz-projprop.png)
+![TrustZone ProjProp](./pictures/nxp-tz-projprop.png)
 
 **Non Secure**: Below is shown the Secure Gateway Import Library references the Secure projects generated library location.
 
-![Trustzone Secure Gateway Import](./pictures/nxp-tz-secgatewaylib.png)
+![TrustZone Secure Gateway Import](./pictures/nxp-tz-secgatewaylib.png)
 
 ## Building the Example Projects
 
 Building the examples is as simple as selecting the project and clicking Build icon. Be aware that building the Non Secure project will force the Secure project to build first to provide linkage to the Secure Gateway library and also, building Secure project will force Non Secure project to build at the end. This ensure that single Build operation will trigger full application generation in one step.
 
-![Trustzone Build](./pictures/nxp-tz-build.png)
+![TrustZone Build](./pictures/nxp-tz-build.png)
 
 Assuming neither project has been built before, building the Non Secure Hello World project will result in the generation of both Secure and Non Secure .elf(s) and generate the output as below:
 
@@ -111,15 +111,15 @@ Assuming neither project has been built before, building the Non Secure Hello Wo
 [build]       m_usb_sram:          0 GB        16 KB      0.00%
 ``` 
 
->**Note**: In this version of the extension, it is not possible to see both compile logs in the same build session. If you want to see the first building project log in particular, temporary remove the linkedProjects option from project directory -> .vscode/mcuxpresso-tools.json then build it individually. This capability of inspecting multiple project logs will be implemented in a future release.
+>**Note**: In this version of the extension, it is not possible to see both compile logs in the same build session. If you want to see the first building project log in particular, temporary remove the linkedProjects option from project directory -> `.vscode/mcuxpresso-tools.json` then build it individually. This capability of inspecting multiple project logs will be implemented in a future release.
 
 ## Debugging the Example Projects
  
 As already mentioned, these examples demonstrate development from the point of view of both Secure and Non Secure projects. Hence the initial flow is intended to show startup within the Secure world and then migrate to the Non Secure world.
 
-Therefore, begin by selecting the Secure Project in the Projects view and select Debug option.
+Therefore, begin by selecting the Secure Project in the PROJECTS view and select Debug option.
 
-![Trustzone Debug](./pictures/nxp-tz-debug.png)
+![TrustZone Debug](./pictures/nxp-tz-debug.png)
 
 >**Note**: If this is the first time this project has been debugged, you will be presented with the option to select a debug probe. If there is a single available debug probe connected, then this will be automatically selected with no further confirmation.
 
@@ -129,22 +129,22 @@ Secondly, the Secure project will then be programmed in the normal way.
 
 Once programming is complete, you should arrive at the default Breakpoint on main within the Secure world as below:
 
-![Trustzone DebugMode](./pictures/nxp-tz-debugmode.png)
+![TrustZone DebugMode](./pictures/nxp-tz-debugmode.png)
 
 Put a breakpoint on line 68, where the call TZM_JumpToNormalWorld to normal world is. This project will first perform some board/MCU initialisation and print a greeting (as below).
 
-![Trustzone Print](./pictures/nxp-tz-print.png)
+![TrustZone Print](./pictures/nxp-tz-print.png)
 
 Next, TZM_JumpToNormalWorld function will setup the environment for the Non Secure project .
 
 >**Note**: this step is necessary because the non secure project is not run from reset, so it cannot rely on the default hardware behaviour for initialisation of Stack, Interrupt handlers etc. This is essentially the same operation that a bootloader would perform.
 
 >**Note**: since the non secure project is not debugged directly, it will have no default breakpoint on its main function. To explore the execution, it is recommended to open the Non Secure projects Source -> hello_world_ns.c and manually set a breakpoint, then execute to it, as shown below:
-![Trustzone NonSecure](./pictures/nxp-tz-nonsecure.png)
+![TrustZone NonSecure](./pictures/nxp-tz-nonsecure.png)
 
 Finally, click Continue button to run this example.
 
-![Trustzone PrintFull](./pictures/nxp-tz-printfull.png)
+![TrustZone PrintFull](./pictures/nxp-tz-printfull.png)
 
 >**Note**: the significance of this example is that the String Compare operation was supplied to the Non Secure project by the Secure project and accessed securely via the Non Secure Entry (NSE).
 

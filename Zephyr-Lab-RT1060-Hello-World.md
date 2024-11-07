@@ -9,7 +9,7 @@ In this lab, you will learn:
 After successfully installing Zephyr and setting up the VS Code extension for MCUXpresso, let’s go through the detailed steps to run the Zephyr *hello_world* application on the RT1060 EVKB.
 
 ##  1. Import *hello_world* sample 
-1.	To import the *hello_world* application from the Zephyr Repository, click **Import example from Repository** in the Projects view.
+1.	To import the *hello_world* application from the Zephyr Repository, click **Import example from Repository** in the PROJECTS view.
 
     ![Import example from repo](./pictures/training-zephyr-1-2-1.png)
 <br/>
@@ -19,7 +19,7 @@ After successfully installing Zephyr and setting up the VS Code extension for MC
 Make sure that the board ends with ‘B’ for the EVK**B**.
 -   For selecting the example, type **hello** to find the application **samples/hello_world**
 -   For application type, select **Repository Application**.
--   Click **Create** and the example should be added to the Projects view.
+-   Click **Create** and the example should be added to the PROJECTS view.
 
     ![Import example project](./pictures/training-zephyr-1-2-2.png)
 

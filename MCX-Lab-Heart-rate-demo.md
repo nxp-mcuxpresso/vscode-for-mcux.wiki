@@ -103,7 +103,7 @@ Sometimes, Projects imported/converted from the Application Code Hub do not auto
 
 
 3. Working with Source Files  
-The MCUXpresso extension Projects view does not include the source files.  Visual Studio Code leverages a dedicated Explorer view to work with files associated with projects found in the workspace.  
+The MCUXpresso extension PROJECTS view does not include the source files.  Visual Studio Code leverages a dedicated Explorer view to work with files associated with projects found in the workspace.  
 To view the project files:
      -  Click on the Explorer Icon at the top of the VS Code left navigation pane. (Highlighted in image below)  
      - Click on **mcuxpresso** and you will find the Source files like main.cpp etc in the Dropdown  

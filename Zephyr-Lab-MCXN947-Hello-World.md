@@ -19,7 +19,7 @@ After successfully installing Zephyr and setting up the VS Code extension for MC
 Make sure that the board ends with `cpu0`.
 -   For selecting the example, type **hello** to find the application **zephyr/samples/hello_world**
 -   For application type, select **Repository Application**.
--   Click **Create** and the example should be added to the Projects view.
+-   Click **Create** and the example should be added to the PROJECTS view.
 
     ![Import example project](./pictures/training-zephyr-mcxn947-hello-import.png)
 

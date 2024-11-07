@@ -27,7 +27,7 @@ This file can be added in the gitignore file to be intentionally ignored by the 
 
 Two main methods are recommended to move a project between different machines:
 - Using a SCM software - Git is the typical one, natively integrated within VS Code
-- Using Project Options -> Export MCUXpresso Project Archive then, on the target machine: Projects View -> Import Project -> Archive
+- Using Project Options -> Export MCUXpresso Project Archive then, on the target machine: PROJECTS View -> Import Project -> Archive
 
 Regardless the used method, once a project is on a new machine, two main settings should be updated:
 - the toolchain used to build the application. This can be achieved by selecting an existing one using Project Options -> Configure -> Associate Toolchain (for MCUXpresso SDK) or Project Options -> Configure -> Associate Zephyr SDK (for Zephyr project)

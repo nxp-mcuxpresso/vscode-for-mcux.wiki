@@ -1,6 +1,6 @@
 This option allows to import an existing project from MCUXpresso IDE (Eclipse based). Select from one of the 2 options:
-1. From "Projects" view (in case it has no projects yet) press "Import Project" button (see the section above) or
-2. From "Projects" view toolbar select "Import Project" option.
+1. From PROJECTS view (in case it has no projects yet) press "Import Project" button (see the section above) or
+2. From PROJECTS view toolbar select "Import Project" option.
 
 Be sure your MCUXpresso IDE project was already compiled for the build configurations (debug, release, ...) you need to convert.
 

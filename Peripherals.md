@@ -14,6 +14,9 @@ In this view each peripheral is listed along with its value, base address, acces
 
 ## Custom SVD File
 
-MCUXpresso for VS Code tries to automatically detect the appropriate SVD from the information provided in the SDK. However, the path to the SVD can also be manually provided by setting the `svdPath` property in the launch configuration present in *.vscode/launch.json* (e.g. `"svdPath": "C:\\sdks\\mcux-sdk\\svd\\MIMXRT1176\\MIMXRT1176_cm7.xml"`).
+MCUXpresso for VS Code tries to automatically detect the appropriate SVD from the information provided in the SDK. However, the path to the SVD can also be manually provided by setting the `svdPath` property in the launch configuration present in `.vscode/launch.json`:
+```json
+"svdPath": "C:/sdks/mcux-sdk/svd/MIMXRT1176/MIMXRT1176_cm7.xml"
+```
 
 [home](Home)

@@ -120,10 +120,14 @@ The build process should complete with an exit code of 0… Success!
 Before debugging the application, the GDB timeout needs to be extended for some PCs. The CMSIS-DAP probe configuration as a USB storage device requires this increased timeout.  J-Link and LPC-Link probe firmware does not have the same requirement.
 >**Note:** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
 1.	To update the launch file, switch to the **Explorer view** (Ctrl+Shift+E) and open the file **hello_world > .vscode > launch.json**
-2.	Make changes to the configuration by adding this line below “program” and save the file (Ctrl+S):
+2.	Make changes to the configuration by updating the `gdbInitCommands` attribute and save the file (Ctrl+S):
+    ```json
+    "gdbInitCommands": [
+        "set remotetimeout 60000",
+        ...
+    ]
     ```
-    "setupCommands": [{"text":"set remotetimeout 60000"}],
-    ```
+
     ![remote timeout](./pictures/training-getstarted-5-5-2.png)
 
 ## 5.6	Flash and Debug Project
@@ -131,7 +135,7 @@ MCUXpresso for Visual Studio Code allows users to program and debug projects for
 
 The built project output binary is flashed to the target board before launching a debug session.  The Debug session provides controls and views to help the developer analyze the operation of the project.  The following steps will show how to successfully flash and program the i.MX RT1060 evaluation kit.
 1.	Confirm that the on board debug probe is connected to the PC USB port.
-2.	Click the Refresh arrow in the DEBUG PROBES pane to detect connected Debug Probes
+2.	Click the Refresh arrow in the DEBUG PROBES pane to detect connected debug probes.
 
     ![DebugProbes](./pictures/training-getstarted-5-6-2.png)
 
@@ -222,7 +226,13 @@ You must follow same modification to the project degub configuration file. The G
 
 >**Note:** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
 1.	To update the launch file, switch to the Explorer view (Ctrl+Shift+E) and open the file freertos_sem > .vscode > launch.json
-2.	Make changes to the configuration by adding this line below “program” and save the file (Ctrl+S): "setupCommands": [{"text":"set remotetimeout 60000"}],
+2.	Make changes to the configuration by updating the `gdbInitCommands` attribute and save the file (Ctrl+S):
+    ```json
+    "gdbInitCommands": [
+        "set remotetimeout 60000",
+        ...
+    ]
+    ```
 
     ![Remote Timeout](./pictures/training-getstarted-6-3-2.png)
 
@@ -457,41 +467,35 @@ The project settings must be updated before the project can be properly debugged
 
 Second, the project settings must be updated to identify the location for the devices System View Description (SVD) file.  The SVD file for the i.MX RT1060 cross-over microcontroller is included in the installed SDK.  The file is located in the devices folder.  The typical file name is DEVICE_CORETYPE_CORENUMBER.xml.  For this RT1060 project you will provide the path to MIMXRT1062.xml.
 
-This information must be added to the launch.JSON file, this allows the tool to properly include these settings when the debug tool is “launched”.
+This information must be added to the `launch.json` file, this allows the tool to properly include these settings when the debug tool is “launched”.
 
 >**Note:** These steps will not be required in future versions of the MCUXpresso Extension of VS Code.
 
-1.	Go to the Explorer file view to open launch.JSON for gpio project.
+1.	Go to the Explorer file view to open `launch.json` for gpio project.
 
     ![Periperal View Explorer](./pictures/training-getstarted-10-2-1.png)
 
-2.	Open the .vscode folder to access the configuration files for VS Code.
+2.	Open the `.vscode` folder to access the configuration files for VS Code.
 
-    Click-to-open the launch.JSON file
+    Click-to-open the `launch.json` file
 
     ![SVD File Config](./pictures/training-getstarted-10-2-2.png)
 
 
-3.	Add this line below “program”:
-    ```
-    "setupCommands": [{"text":"set remotetimeout 60000"}],
+3.	Update the `gdbInitCommands` attribute and save the file (Ctrl+S):
+    ```json
+    "gdbInitCommands": [
+        "set remotetimeout 60000",
+        ...
+    ]
     ```
     ![SVD File Config](./pictures/training-getstarted-10-2-3.png)
 
-4.  Add the svd Path to the end of the existing launch.JSON
+4.  Add the SVD path to the end of the existing `launch.json`
 
     The exact path will depend on the folder you selected when you extracted the SDK.
 
-    >**Note:** Be sure to add the comma between the bracket and the new svdPath as shown below
-    ```
-        "logging": {
-            "engineLogging": false
-        },
-        "svdPath": "c:/users/NXP/VS-Code-Projects/SDK_2_13_1_MIMXRT1060_EVKB/devices/MIMXRT1062/MIMXRT1062.xml"
-        }
-      ]
-    }
-    ```
+    >**Note:** Be sure to add the comma between the previous JSON node and the new `svdPath`.
 
 ##  10.3    Setup Peripheral View
 1.	Build and Debug Project clicking on the Debug icon.

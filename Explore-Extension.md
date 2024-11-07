@@ -28,7 +28,7 @@ This area shows the user all [installed source repositories](Install-Repository)
 ## Projects
 
 This is the equivalent of a workspace area, containing settings and details about all MCUXpresso projects that the user has loaded or created. Each project entry will contain project details:
-- **Settings** - list of configuration files present under .vscode folder.
+- **Settings** - list of configuration files present under `.vscode` folder.
     - `mcuxpresso-tools.json` - settings for MCUXpresso for VS Code extension.
     - `launch.json` - debug configurations for the current project.
     - `cmake-kits.json` - description of the [CMake kits](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/kits.md).

@@ -36,6 +36,7 @@
 * [[Working with SEC]]
 * [[Device Tree]]
 * [[CMake]]
+* [[Offline Peripherals]]
 * [[Linked Projects]]
 * [[Binary Utilities]]
 * [[Image Info]]
@@ -47,11 +48,33 @@
 
 * [[Flash]]
 * [[Debug]]
-  * [[Heap and Stack]]
-  * [[Energy Measurement]]
+  * [DEBUG POBES view](Debug-Common-Operations#debug-probes-view)
+  * [Run Control](Debug-Views#run-control)
+  * [RTOS Awareness](Debug-Views#rtos-awareness)
+  * [Variables](Debug-Views#variables)
   * [[Peripherals]]
-  * [[Offline Peripherals]]
-  * [[SWO Trace]]
+  * [Breakpoints](Debug-Views#breakpoints)
+  * [Watch](Debug-Views#watch)
+  * [Live Watch](Debug-Views#live-watch)
+  * [Disassembly](Debug-Views#disassembly)
+  * [Memory Viewer](Debug-Views#memory-view-and-editor)
+  * [[Heap and Stack]]
+  * [[SWO]]
+
+  <details open>
+    <summary>Additional Debug Features</summary>
+
+  * [Attach to target](Debug-Common-Operations#attach-to-target)
+  * [Serial console](Debug-Common-Operations#serial-console)
+  * [GDB server terminal](Debug-Common-Operations#gdb-server-terminal)
+  * [Semihosting support](Debug-Common-Operations#semihosting-support)
+  * [Multicore Debugging](Debug-Common-Operations#multicore-debugging)
+  * [Remote GDB server](Debug-Common-Operations#remote-gdb-server)
+  * [Additional symbol files](Debug-Common-Operations#additional-symbol-files)
+  * [Debug without repository information](Debug-Common-Operations#debug-without-repository-information)
+  * [Debug without building the project](Debug-Common-Operations#debug-without-building-operations)
+  * [[Energy Measurement]]
+  </details>
 
 </details>
 
@@ -60,7 +83,7 @@
 
 * [Getting Started with MIMXRT1060-EVK](Training-Getting-Started-RT1060)
 * [[Training Zephyr Getting Started]]
-* [[Trustzone Examples on LPC55S6x and MCUXpresso SDK]]
+* [[TrustZone Examples on LPC55S6x and MCUXpresso SDK]]
 * [[Multicore Examples on LPC55S6x and MCUXpresso SDK]]
 * [[SDRAM Examples on RT1060 and MCUXpresso SDK]]
 * [[Getting Started with MCX using Application Code Hub]]

@@ -1,6 +1,10 @@
-Shortcuts for Flash and (Mass) Erase are available on the executable context menu:
+Quick access links to program the flash or to fully erase the flash are available on the project context menu.
 
 ![Flash erase quick access options](./pictures/nxp-debug-program-erase.png)
+
+In case of flash operation, a dialog will ask to confirm (or to select in case of multiple binary files are found) the image file you want to program.
+
+![Flash options](./pictures/nxp-flash-quick.png)
 
 In addition, there is a customized (by debug probe type) view providing an extended set of options for flashing, erasing and various other actions depending on the probe type.
 
