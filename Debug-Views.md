@@ -159,7 +159,13 @@ MCUXpresso for VS Code extension integrates Memory Inspector, a memory viewer ex
 
 ![Memory View](./pictures/nxp-memory-view.png)
 
-For details about how to use this view, please visit:
+Once a debug session is started, this view is available by simply typing "Memory Inspector" in the command palette (Ctrl-Shift-P) and selecting "Memory: Show Memory Inspector" option.
+
+Check the _Advanced Display Options_ to customize the display format for the memory content.
+
+![Memory View Settings](./pictures/nxp-memory-view-settings.png)
+
+For more details about how to use this view, please visit:
 https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/blob/main/README.md
 
 [home](Home)

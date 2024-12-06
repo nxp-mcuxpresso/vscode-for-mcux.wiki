@@ -19,6 +19,6 @@ The command used for invoking and generating the bootable image will appear in M
 
 The generated executable can be found in the .secureprovisioning folder inside the project.
 
-Flash Programmer can be used to write the executable image built for flash memory on the target. By default, the SEC generated image will be flashed. For another image to be flashed, user must specify its location. After flashing the image and resetting the target, user can attach to the target to properly debug the project.
+After successful build, debug or flash the application.
 
 [home](Home)

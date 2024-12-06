@@ -31,6 +31,7 @@
 
 * [[Create Project]]
 * [[MCUXpresso IDE Project Converter]]
+* [[New Project Wizard]]
 * [[Working with Pure CMake Projects]]
 * [[Working with Config Tools]]
 * [[Working with SEC]]
@@ -48,7 +49,7 @@
 
 * [[Flash]]
 * [[Debug]]
-  * [Debug Probes](Debug-Common-Operations#debug-probes-view)
+  * [DEBUG POBES view](Debug-Common-Operations#debug-probes-view)
   * [Run Control](Debug-Views#run-control)
   * [RTOS Awareness](Debug-Views#rtos-awareness)
   * [Variables](Debug-Views#variables)
@@ -87,6 +88,8 @@
 * [[Multicore Examples on LPC55S6x and MCUXpresso SDK]]
 * [[SDRAM Examples on RT1060 and MCUXpresso SDK]]
 * [[Getting Started with MCX using Application Code Hub]]
+* [AN14120: Debugging Cortex-M on i.MX 8M, i.MX 8ULP, and i.MX 93](https://docs.nxp.com/bundle/AN14120/page/topics/introduction.html)
+
 </details>
 
 <details open>
@@ -94,6 +97,7 @@
 
 * [[Network Troubleshooting]]
 * [[General Troubleshooting]]
+* [[Windows Long Path Support]]
 
 </details>
 

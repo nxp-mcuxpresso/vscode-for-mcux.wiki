@@ -108,6 +108,7 @@ The options currently available are as follows:
     - `core` : Core name.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
+    - `overrides`: Override device config properties. See LinkServer `--override` option.
 - `pemicro`:
     - `device` : Device name.
     - `core` : Core index.

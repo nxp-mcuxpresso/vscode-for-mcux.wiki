@@ -10,7 +10,7 @@ In this lab, you will learn
 # 2	Pre-Requisites
 This sample project lab is written for Windows10, but MCUXpresso for Visual Studio Code can also be easily installed on macOS and Linux.
 *	Follow software installation for MCUXpresso for VS Code extension
-*	Download or receive MCUXpresso SDK for i.MX RT1060 EVKB. (SDK_2_13_1_MIMXRT1060-EVKB.zip)
+*	Download or receive MCUXpresso SDK for i.MX RT1060 EVKB. (SDK_2_16_100_MIMXRT1060-EVKB.zip)
 
 # 3	Hardware Requirements
 *   i.MX RT1060 Evaluation Kit (MIMXRT1060-EVKB)
@@ -40,7 +40,7 @@ The NXP extension adds tools to help add software repositories into the Visual S
 
 
 4.	Browse to a folder to be a common “Destination” to store SDKs.  (i.e. C:\Users\NXP\VS-Code-Projects\)
-Enter a name for the new SDK, in this case \SDK_2_13_1_MIMXRT1060
+Enter a name for the new SDK, in this case \SDK_2_16_100_MIMXRT1060
 
     ![RepositoryDetails](./pictures/training-getstarted-5-1-2-5.png)
 
@@ -58,7 +58,7 @@ The NXP extension provides a PROJECTS pane to help developers import projects in
 
 2.	Fill out the appropriate information in the “Import Example from Repository” window.
 Click “Choose a repository” to select from a list of available/installed repositories.
-Select SDK_2_13_0_MIMXRT1060.
+Select SDK_2_16_100_MIMXRT1060.
 3.	Click “Choose a toolchain” to select from a list of available build tools.  The MCUXpresso Installer provides a default option of “gcc-arm-none-eabi-10.3”.  The tool also looks in other default locations for MCUXpresso IDE installations.  These may be listed as alternative options for GNU Arm toolchains. Select the “gxx-arm-non-eabi-10.3” option.
 4.	Click “Choose a board” to view the boards supported in the selected repository.  Longer list of boards can be filtered by typing in the available selection area. (i.e. type 1060 to filter only RT1060 boards)
 Select EVK-MIMXRT1060.
@@ -78,13 +78,13 @@ The NXP MCUXpresso extension provides useful information for each project with a
 1.	View Project information in NXP Project pane
 Expand the different elements under the Projects pane.
 >**Note:** Collapse the other panes to maximize the area for the Project information.
-    * a. Repository information
+    * a. Settings
     * b. MCU
-    * c. Memory
-    * d. Build Configurations
-    * e. Components
+    * c. Build Configurations
+    * d. Repository
+    * e. Project Files
 
-    ![ProjectPane](./pictures/training-getstarted-5-3-a-e.png)
+![ProjectPane](./pictures/training-getstarted-5-3-a-e.png)
 
 2.	To view the files included in a project, click on an Explorer icon ![explorer icon](./pictures/training-getstarted-explorer-icon.png).  There are two icons available to go to the Explorer perspective.  Selecting the project name in the list will display project icons.  The 2-page icon represents Explorer.  The same 2-page icon is provided at the top of the Left pane navigation.
 Click on the 2-page icon ![explorer icon](./pictures/training-getstarted-explorer-icon.png) that appears to the right of the project name.
@@ -162,9 +162,8 @@ The built project output binary is flashed to the target board before launching 
     * b.	Debug Controls:  Pause; Step Over; Step Into; Step Over; Restart; Stop
     * c.	Variables: Locals and Registers
     * d.	Watch: Add expressions to continue to monitor
-    * e.	Breakpoints: Add, Toggle and View targeted code
-    * f.	Call Stack: List of active subroutines in the program
-    * g.	Status Ribbon: Bottom of screen changes status text and/or color to orange
+    * e.	Call Stack: List of active subroutines in the program
+    * f.	Breakpoints: Add, Toggle and View targeted code
 
     ![DebugPerspective](./pictures/training-getstarted-5-6-5-a-g.png)
 
@@ -338,10 +337,11 @@ You have the following options to load a file into the Image Info view:
 
     ![Refresh Image](./pictures/training-getstarted-8-2.png)
 
-Once loaded, the view will display two trees. Callgraph and Memory:
+Once loaded, the view will display three trees. Callgraph, Memory and File:
 
 ![Refresh Image](./pictures/training-getstarted-8-a.png)
 ![Refresh Image](./pictures/training-getstarted-8-b.png)
+![Refresh Image](./pictures/training-getstarted-8-c.png)
 
 ##   8.1 Callgraph
 Callgraph displays all the function calls in a tree. It also displays this additional information:
@@ -384,9 +384,14 @@ Once an image is loaded into this view, you have several view options:
 
      ![Refresh Image](./pictures/training-getstarted-8-3-mangled.png)
 
+-   Enable/Disable ASM Symbols Stripping when -fstack-usage option is active
+    
+    ![Refresh Image](./pictures/training-getstarted-8-3-symbols.png) 
+
 -	Collapse all the expanded nodes
 
     ![Refresh Image](./pictures/training-getstarted-8-3-nodes.png)
+     
 
 #   9   Heap & Stack
 MCUXpresso for Visual Studio Code provides a utility to view and track Heap and Stack consumption.  The tool currently supports Baremetal projects.  (Support is planned for RTOS)
