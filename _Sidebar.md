@@ -4,6 +4,7 @@
   <summary>Dependency Installation</summary>
 
 * [MCUXpresso Installer](Dependency-Installation)
+* [Command line for MCUXpresso Installer](Dependency-Installation-CLI)
 * [[Offline Installation]]
 * [[Installer Update]]
 </details>
@@ -23,6 +24,7 @@
 * [[Working with Zephyr]]
 * [[Working with OpenCMSISPack]]
 * [Working with Application Code Hub](Application-Code-Hub)
+* [[Working with Matter]]
 * [[Git Authentication]]
 </details>
 
@@ -98,6 +100,7 @@
 * [[Network Troubleshooting]]
 * [[General Troubleshooting]]
 * [[Windows Long Path Support]]
+* [[Matter Troubleshooting]]
 
 </details>
 

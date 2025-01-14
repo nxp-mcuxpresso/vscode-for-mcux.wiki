@@ -57,7 +57,7 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | cwd | string | Current working directory for commands executed during launch |
 | debugServerLogFile | string | Path to log file used by the GDB server. |
 | executable | string | Path to executable, used for debug symbols and program information. See also 'extraLoadFiles' 'extraSymbolFiles' |
-| extraLoadFiles | string[] | List of additional files (hex/bin/elf) to load/program. Symbols are not loaded (see 'extraSymbolFiles'). |
+| extraLoadFiles | object[] | List of additional files (ELF/BIN/HEX) to load/program. Symbols are not loaded (see `extraSymbolFiles`). |
 | extraSymbolFiles | object[] | List of additional files to load symbols from. Each item in the array can be a string or an object. |
 | gdbClientExtraArgs | array | Additional arguments to passed to GDB command line client |
 | gdbClientPath | string | Property used to override the GDB client path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your PATH). Note that other toolchain executables with the configured prefix must still be available. |
@@ -67,10 +67,10 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | gdbServerExtraArgs | string[] | Additional arguments to pass to the GDB server. |
 | gdbServerLaunchTimeout | number | Launch timeout to be used by the GDB client when connecting to the GDB server. |
 | gdbServerPath | string | Property used to override the GDB server path for a particular launch configuration. It is the full path to the executable or name of executable if it is in your PATH. |
-| gdbServerTargetRemote | string | This can either be a 'hostname:port' combination or path to a serial port. The appropriate GDB server type is not started in this case and the GDB client will connect to the remote target pointed by this attribute. |
+| gdbServerTargetRemote | string | This can either be a "hostname:port" combination or path to a serial port. The appropriate GDB server type is not started in this case and the GDB client will connect to the remote target pointed by this attribute. |
 | isAttach | boolean | Whether to attach to target, instead of launch. |
-| liveWatch | object | Parameters for configuration of LIVE WATCH view. It is currently supported only with J-Link debug probes. |
-| liveWatch<br>.enabled | boolean | Enable/disable continuous variables update in LIVE WATCH view. |
+| liveWatch | object | Parameters for LIVE WATCH view configuration. It is currently supported only with J-Link debug probes. |
+| liveWatch<br>.enabled | boolean | Enable/disable LIVE WATCH view functionality. |
 | liveWatch<br>.samplesPerSecond | number | Maximum number of samples per second. Different from GUI refresh-rate, which is a user/workspace setting. |
 | name | string | Name of launch configuration. |
 | objdumpPath | string | Property used to override the objdump (used to find globals/statics) path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your PATH). Note that other toolchain executables with the configured prefix must still be available. The program 'nm' is also expected alongside. |
@@ -86,17 +86,17 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | probeType | string | Probe type |
 | registerUseNaturalFormat | boolean | If true, display registers in their natural format as specified by ARM. Hex otherwise. |
 | request | string | Launch type. |
-| showDevDebugOutput | string | Used to debug MCUXpresso debug adapter and also activate logging associated to active debug sessions. Prints all GDB responses to the console. 'raw' prints gdb responses, 'parsed' prints results after parsing, 'both' prints both. 'vscode' shows raw and VS Code interactions. |
+| showDevDebugOutput | string | Used to debug MCUXpresso debug adapter and also activate logging associated to active debug sessions. Prints all GDB responses to the DEBUG CONSOLE. 'raw' prints GDB responses, 'parsed' prints results after parsing, 'both' prints both. 'vscode' shows raw and VS Code interactions. |
 | showDevDebugTimestamps | boolean | Show timestamps when 'showDevDebugOutput' is enabled. |
 | skipBuildBeforeDebug | boolean | Whether to skip automatic build before initiating a debug session. |
 | skipPreFlashActions | boolean | Whether pre-flash actions should be skipped. |
-| stopAfterReset | boolean | Applies to launch/restart/reset, halt debugger after a reset. Ignored if 'stopAtSymbol' is used. |
+| stopAfterReset | boolean | Applies to launch/restart/reset, halt debugger after a reset. Ignored if stopAtSymbol is used. |
 | stopAtSymbol | string | Applies to launch/restart/reset. If enabled, the debugger will run until the start of the given symbol. |
 | svdPath | string | Path to SVD file containing registers/peripherals definition. |
-| toolchainPath | string | Property used to override the toolchain path for a particular launch configuration. It must be the path where 'arm-none-eabi-gdb', 'arm-none-eabi-objdump' and 'arm-none-eabi-nm' are located. |
-| toolchainPrefix | string | Property used to override the toolchain prefix for a particular launch configuration. Default is 'arm-none-eabi-' |
-| type | string | MCUXpresso debug type. Hard-coded. |
-| variableUseNaturalFormat | boolean | If 'true', display variables in their natural format as specified by ARM. Hex otherwise. |
+| toolchainPath | string | Property used to override the toolchain path for a particular launch configuration. It must be the path where arm-none-eabi-gdb, arm-none-eabi-objdump and arm-none-eabi-nm are located. |
+| toolchainPrefix | string | Property used to override the toolchain prefix for a particular launch configuration. Default is "arm-none-eabi-" |
+| type | string | MCUXpresso debug type. |
+| variableUseNaturalFormat | boolean | If true, display variables in their natural format as specified by ARM. Hex otherwise. |
 
 ## Debug probe settings
 
@@ -142,5 +142,15 @@ If selected first time for that particular project, the user will be asked to se
 After starting a debug session, the "Terminate Debug" button can be used to terminate all debug sessions associated with that project.
 
 ![Terminate Debug](./pictures/nxp-debug-terminate.png)
+
+## Automatic device detection and check
+
+When using CMSIS-DAP probes with target information available, launching a debug session causes the probe selection dialog to order with higher position the entry that matches the board and device description of your project. When available, target information is added for discovered probes in DEBUG PROBES view.
+
+![Automatic Probe Selection](./pictures/nxp-debug-auto-detect.png)
+
+As a safety mechanism, if you select a probe that is configured for a different board or device than the ones your project is configured for, the extension warns you of the mismatch before proceeding with the debug operation.
+
+![Automatic Probe Selection Warning](./pictures/nxp-debug-auto-detect-warning.png)
 
 [home](Home)
