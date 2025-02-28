@@ -18,7 +18,7 @@ A multicore application in MCUXpresso for VS Code consists of two linked project
 
 As a prerequisite, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) to install ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
 
-From the Quickstart view, select the 'Import Example from Repository', then select the installed repository, toolchain, and the LPCXpresso55S69 board.
+From the Quickstart view, select the 'Import Example from Repository', then select the imported repository, toolchain, and the LPCXpresso55S69 board.
 
 On "Choose a template" section, type "trustzone", the filter will display only the examples containing the word "trustzone" and select either of the Hello World projects.
 

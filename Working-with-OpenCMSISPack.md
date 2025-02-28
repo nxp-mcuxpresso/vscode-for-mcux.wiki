@@ -14,7 +14,7 @@ The toolbox will be automatically detected if it is registered in the OS's *Path
 
 ## Import remote repository
 
-Navigate to the *Quickstart Panel* and click *Import Repository*.
+Navigate to the QUICKSTART PANEL and click *Import Repository*.
 
 ![Quickstart panel-import](./pictures/nxp-opencmsis-vscode-import-repo.png)
 
@@ -24,7 +24,7 @@ Similar with MCUXpresso SDK, the *REMOTE* tab option on the *Import repository* 
 
 ## Manage imported repository
 
-The *INSTALLED REPOSITORIES* view lists all the packs available in the repository and their latest local version. The tooltip will show all the installed versions for the selected pack.
+The IMPORTED REPOSITORIES view lists all the packs available in the repository and their latest local version. The tooltip will show all the installed versions for the selected pack.
 
 ![Multiple Open-CMSIS](./pictures/nxp-opencmsis-multiple-versions.png)
 

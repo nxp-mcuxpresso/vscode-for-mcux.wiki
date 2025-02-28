@@ -51,15 +51,15 @@ After selecting the install options, click the Install button. The status bar at
 5.	To import the  repository, open the MCUXpresso view in VS Code and click Import Repository.  
 ![Import Repository](./pictures/training-Zephyr-0-3-2.png)  
 
-6.	> **Note** Click on Remote Archive, Select a location(c:\nxp\mcx\sdk) to store the SDK, Choose Package, Choose Version, Choose Agree to Import and Import. The repository should be added to the Installed Repository view once the import is successful.
+6.	> **Note** Click on Remote Archive, Select a location(c:\nxp\mcx\sdk) to store the SDK, Choose Package, Choose Version, Choose Agree to Import and Import. The repository should be added to the Imported Repository view once the import is successful.
 
     ![Import MCX Repository](./pictures/mcx-gs-install-4.png)
 
     > **Note** This import step takes a long time. Around 2 minutes.  
 
 7. Install the 2nd SDK to support the FRDM-MCXA153 by repeating Steps 5 and 6.  (Replacing MCXN with MCXA)  
-    The repositories are successfully added to the Installed Repository view once the import is successful.  
-    ![Installed Repositories](./pictures/mcx-gs-install-5.png)  
+    The repositories are successfully added to the Imported Repository view once the import is successful.  
+    ![Imported Repositories](./pictures/mcx-gs-install-5.png)  
 
 8.	OPTIONAL INFORMATION:  To import any example application from an MCUXpresso SDK, click **Import example from Repository** in the PROJECTS view.  
 You also need to select the toolchain, the board and the project.

@@ -18,7 +18,7 @@ Dependencies installed by the MCUXpresso Installer tool:
 
 ## Import remote source repository
 
-*REMOTE* tab option in the *Import Repository* view will allow the user to specify the details about the remote repository. 
+*REMOTE* tab option in the IMPORT REPOSITORY view will allow the user to specify the details about the remote repository. 
 
 ![ImportRemoteRepo](./pictures/nxp-matter-import-repo-select-repo.png)
 
@@ -30,9 +30,9 @@ After the repository is cloned, the extension will set up the environment by run
 
 ![BootstrapTask](./pictures/nxp-matter-run-bootstrap-task.png)
 
-The imported Matter repository is displayed in the *INSTALLED REPOSITORIES* view.
+The imported Matter repository is displayed in the IMPORTED REPOSITORIES view.
 
-![ImportReposiotories](./pictures/nxp-matter-installed-repositories.png)
+![ImportRepositories](./pictures/nxp-matter-imported-repositories.png)
 
 ## Update repository
 
@@ -45,15 +45,15 @@ The imported Matter repository is displayed in the *INSTALLED REPOSITORIES* view
 Once a repository is imported, you can create your own application by importing an example from the repository. 
 
 Open *Import Example from Repository* view and fill the required fields:
-- **Choose a repository** - select a Matter repository. The listed repositories are the ones also available in *INSTALLED REPOSITORIES* view;
+- **Choose a repository** - select a Matter repository. The listed repositories are the ones also available in IMPORTED REPOSITORIES view;
 - **Choose a toolchain** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add toolchain path* option from the combobox;
 - **Choose a board** - select a desired board. The listed ones are the ones available in the loaded Matter repository;
 - **Choose a template** - select a desired project template you want to start with;
 
 ![ImportExample](./pictures/nxp-matter-import-example.png)
 
-Once the project is created, it is added in **PROJECTS** view.
-The created project is a repository type application, the example is kept in the Matter repository.
+Once the project is created, it is added in PROJECTS view.
+>**Note:** The created project is a "Repository" type application, the example is kept in the Matter repository. This is the only available application type so this is why the "App type" field is not visible as it is for other repositories having multiple options of project creation.
 
 ![ProjectsView](./pictures/nxp-matter-projects-view.png)
 
@@ -97,8 +97,20 @@ After the SDK is detected (provided by user or cloned from GitHub at the default
 
 ## Flash
 
+### Flash selected target command
+
+Quick access links to program the flash or to fully erase the flash are available on the project context menu.
+
+![FlashSelectedTarget](./pictures/nxp-matter-flash-command.png)
+
+![FlashSelectFile](./pictures/nxp-matter-flash-command-select-file.png)
+
+For more detailed instructions see [Flash NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash).
+
+## Debug
+
 ### Pre flash actions option
-The extension can automatically run the pre flash actions specific to the used platform when flashing or debugging a project if the user sets the *skipPreflashActions* option from *launch.json* file to false. By default, the execution of the pre flash scripts is disabled and the user must enable it when needed.
+The extension can automatically run the pre flash actions specific to the used platform only when debugging a project if the user sets the *skipPreflashActions* option from *launch.json* file to false. By default, the execution of the pre flash scripts is disabled and the user must enable it when needed.
 
 ![FlashPreFlashOption](./pictures/nxp-matter-pre-flash-actions-option.png)
 
@@ -115,18 +127,7 @@ After following the above steps to place the board in ISP mode, try to execute t
 
 After executing the pre flash scripts, it is recommended to set *skipPreflashActions" option to its initial "true" value, as after reset, the board is no longer in ISP mode so subsequent pre flash trials might fail.
 
-### Flash selected target command
-
-Quick access links to program the flash or to fully erase the flash are available on the project context menu.
-
-![FlashSelectedTarget](./pictures/nxp-matter-flash-command.png)
-
-![FlashSelectFile](./pictures/nxp-matter-flash-command-select-file.png)
-
-For more detailed instructions see [Flash NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash).
-
-## Debug
-
+### Debug project command
 Use the *Debug* button to start debugging the project.
 
 ![DebugButton](./pictures/nxp-matter-debug-button.png)

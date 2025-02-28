@@ -61,7 +61,21 @@ error: unable to create file lib/third_party/mcu_vendor/espressif/esp-idf/compon
 
 ---
 
-***Error***
+***Error (Windows):***
+```
+Traceback (most recent call last):
+  File "c:\matter\scripts\build\build_examples.py", line 23, in <module>
+    import coloredlogs
+ModuleNotFoundError: No module named 'coloredlogs'
+```
+***Solution:*** Manually install 'coloredlogs' module in the Matter environment using the steps below and then please try building the project again.
+1. Open a "Command Prompt".
+2. Activate Matter environment. Command: "<matter_repo_path>\third_party\nxp\nxp_matter_support\scripts\activate.bat".
+3. Install 'coloredlogs' module. Command: "<matter_repo_path>\\.environment\pigweed-venv\Scripts\pip.exe install coloredlogs".
+
+---
+
+***Error:***
 ```
 ../../third_party/connectedhomeip/third_party/nxp/nxp_matter_support/github_sdk/common_sdk/repo/middleware/lwip/src/include/lwip/opt.h:52:10: fatal error: lwipopts.h: No such file or directory
    52 | #include "lwipopts.h"

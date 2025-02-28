@@ -31,7 +31,7 @@ This lab section covers how to import a new NXP microcontroller example project 
 ## 5.1	Add NXP SDK
 The NXP extension adds tools to help add software repositories into the Visual Studio Code workspace.  The software repository can be provided from three sources:  Remote git url;  NXP MCUXpresso SDK archive file;  Existing git folder.  This section will import the MCUXpresso SDK for the i.MX RT1060 cross-over microcontroller using the SDK archive file  provided as Pre-requisite .
 
-1.	Click “Import Repository” button in the INSTALLED REPOSITORIES pane.  A button is visible before the first repository is added.  In the future, users can click the ‘+’ symbol in the top right of the Installed Repositories section for adding repositories.
+1.	Click “Import Repository” button in the IMPORTED REPOSITORIES pane.  A button is visible before the first repository is added.  In the future, users can click the ‘+’ symbol in the top right of the Imported Repositories section for adding repositories.
 
     ![Import Repository](./pictures/training-getstarted-5-1-2.png)
 2.	Select the “LOCAL ARCHIVE” option to import the provided i.MX RT1060 SDK archive file.
@@ -44,20 +44,20 @@ Enter a name for the new SDK, in this case \SDK_2_16_100_MIMXRT1060
 
     ![RepositoryDetails](./pictures/training-getstarted-5-1-2-5.png)
 
-5.	Click Import.  The i.MX RT1060 SDK is extracted to the local folder and added to your INSTALLED REPOSITORIES pane.
+5.	Click Import.  The i.MX RT1060 SDK is extracted to the local folder and added to your IMPORTED REPOSITORIES pane.
 
     ![ExtractingRepository](./pictures/training-getstarted-5-1-5.png)
 
 >**Note:** The current extension requires an NXP SDK to be v2.13.0 or newer.
 
 ## 5.2	Import Example Project
-The NXP extension provides a PROJECTS pane to help developers import projects into their workspace.   The user has three sources for importing a new project: a Repository; an existing local project; an archived project.  This section will import an i.MX RT1060 example from the SDK just added to the INSTALLED REPOSITORIES pane.
+The NXP extension provides a PROJECTS pane to help developers import projects into their workspace.   The user has three sources for importing a new project: a Repository; an existing local project; an archived project.  This section will import an i.MX RT1060 example from the SDK just added to the IMPORTED REPOSITORIES pane.
 1.	Click Import Example from Repository.  A button is visible when no projects are in the current workspace.  In the future, the symbols in the top right of the Projects section can be used to import additional projects.  Click ‘II\’ symbol to add Repository Examples.  Click ‘[+]’ symbol to import projects on the PC that were created earlier by the MCUXpresso for VS Code extension.  Click the ‘[ ]’ symbol to import a project in an archive file created earlier by the MCUXpresso for VS Code extension.
 
     ![ImportExampleProject](./pictures/training-getstarted-5-2-1.png)
 
 2.	Fill out the appropriate information in the “Import Example from Repository” window.
-Click “Choose a repository” to select from a list of available/installed repositories.
+Click “Choose a repository” to select from a list of available/imported repositories.
 Select SDK_2_16_100_MIMXRT1060.
 3.	Click “Choose a toolchain” to select from a list of available build tools.  The MCUXpresso Installer provides a default option of “gcc-arm-none-eabi-10.3”.  The tool also looks in other default locations for MCUXpresso IDE installations.  These may be listed as alternative options for GNU Arm toolchains. Select the “gxx-arm-non-eabi-10.3” option.
 4.	Click “Choose a board” to view the boards supported in the selected repository.  Longer list of boards can be filtered by typing in the available selection area. (i.e. type 1060 to filter only RT1060 boards)
@@ -279,9 +279,9 @@ Pause the program using the Debug Controls.  Notice the changes to the status of
 This completes the RTOS project section of the lab.
 
 #   7	Flash Programmer
-The NXP extension for Visual Studio Code provides a user interface for Flash Programing.  The feature is listed under the Quickstart panel.  The user can use all the features of the attached debug probe to flash a connected target.  The following steps introduce the different capabilities.
-1.	Click on “Flash Programmer” under the Quickstart Panel.
-2.	Click on LinkServer in the prompt asking “Select probe type.”
+The NXP extension for Visual Studio Code provides a user interface for Flash Programing.  The feature is easily accessible through the DEBUG PROBES view and also through the QUICKSTART PANEL.  The user can use all the features of the attached debug probe to flash a connected target. The following steps introduce the different capabilities.
+1.	Make the DEBUG PROBES view visible and make sure the needed probe is connected to the machine.
+2.	Select the LinkServer probe and click the **Open Flash Programmer** icon.
 
     For this lab the debug probe uses LinkServer.
 
@@ -470,7 +470,7 @@ A useful example for testing the GPIO drivers is the “igpio_led_output”.  Th
 ##  10.2    Temporary Debug Probe Settings
 The project settings must be updated before the project can be properly debugged.  First, the GDB timeout needs to be extended for some PCs. The CMSIS-DAP probe configuration as a USB storage device requires this increased timeout.  J-Link and LPC-Link probe firmware does not have the same requirement.
 
-Second, the project settings must be updated to identify the location for the devices System View Description (SVD) file.  The SVD file for the i.MX RT1060 cross-over microcontroller is included in the installed SDK.  The file is located in the devices folder.  The typical file name is DEVICE_CORETYPE_CORENUMBER.xml.  For this RT1060 project you will provide the path to MIMXRT1062.xml.
+Second, the project settings must be updated to identify the location for the devices System View Description (SVD) file.  The SVD file for the i.MX RT1060 cross-over microcontroller is included in the imported SDK.  The file is located in the devices folder.  The typical file name is DEVICE_CORETYPE_CORENUMBER.xml.  For this RT1060 project you will provide the path to MIMXRT1062.xml.
 
 This information must be added to the `launch.json` file, this allows the tool to properly include these settings when the debug tool is “launched”.
 

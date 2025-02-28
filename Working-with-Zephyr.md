@@ -27,9 +27,9 @@ By default, the revision of the latest Zephyr release is selected. If other revi
 
 Go to *Import Example* viewer as explained on [Create and build project](Create-Project).
 Fulfill the fields considering Zephyr specific elements:
-- **Choose a repository** - select a Zephyr repository. The listed repositories are the ones also available in *INSTALLED REPOSITORIES* area;
+- **Choose a repository** - select a Zephyr repository. The listed repositories are the ones also available in IMPORTED REPOSITORIES area;
 - **Choose a toolchain** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add toolchain* path option from the combobox;
-- **Choose a board** - select a desired board (the listed ones are the ones available in the loaded Zephyr repository);
+- **Choose a board** - select a desired board (the listed ones are the ones available in the loaded Zephyr repository), the board may be changed later if needed;
 - **Choose a template** - select a desired project template you want to start with;
 - **Application type** - select the desired application type, choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), choose "Freestanding application" if you want to keep the application in a user provided location (example's sources will be copied) or "Workspace Application" if you want to keep the application in the workspace;
 - **Name** - set a desired name for the project;
@@ -61,13 +61,13 @@ If the project is built and "domains.yaml" file exists, the command suggests a l
 
 If the Sysbuild domain is not set, the extension selects the default Sysbuild domain from "domains.yaml" file.
 
-## Devicetree View
+## DEVICE TREE View
 
 Once a project is built, simply select *DEVICE TREE* from main's MCUXpresso extension view and press *Refresh*. This will create a full tree of nodes, with the ability to open the source once a node is selected.
 
-![Device Tree Viewer](./pictures/nxp-zephyr-dts.png)
+![DEVICE TREE Viewer](./pictures/nxp-zephyr-dts.png)
 
-In-depth usage of the devicetree view is described in the [Devicetree view](Device-Tree) section.
+In-depth usage of the DEVICE TREE view is described in the [DEVICE TREE view](Device-Tree) section.
 
 ## Kconfig graphical interface for Zephyr kernel configuration
 
@@ -75,9 +75,9 @@ Zephyr kernel configuration can be changed by editing zephyr/.config in the appl
 
 ![Zephyr open kernel configuration](./pictures/nxp-zephyr-open-kernel_configuration.png)
 
-To open Kconfig graphical interface go to the context menu of the project and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the KConfig interface.
+To open Kconfig graphical interface go to the context menu of the project and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the Kconfig interface.
 
-![Zephyr KConfig interface](./pictures/nxp-zephyr-kconfig.png)
+![Zephyr Kconfig interface](./pictures/nxp-zephyr-kconfig.png)
 
 ## Changing the associated Zephyr SDK for an existing project
 
@@ -94,6 +94,13 @@ You can also change the repository associated to an existing project. To do this
 ## Debug the project
 
 For debugging the project, the standard steps described in [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation section should be followed.
+
+## Change board
+
+To change the used board go `Build Configuration` from the PROJECTS view and edit the build configuration that is currently used.
+From the `Board` option identify and select the desired board. Press `Save` to finish.
+
+![Zephyr Change Optimization Level](./pictures/nxp-zephyr-change-board.png)
 
 
 ## Change build optimization level

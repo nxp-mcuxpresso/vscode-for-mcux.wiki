@@ -10,9 +10,7 @@ After install, you can use Config Tools from the VS Code extension.
 
 ## Use Config Tools
 
-Open your MCUXpresso for VS Code extension and right click on the project you want to configure using Config Tools.
-
-Go to Configure -> Open with MCUXpresso Config Tools.
+Open your MCUXpresso for VS Code extension and right click on the project you want to configure using Config Tools and choose -> Open with MCUXpresso Config Tools.
 
 ![Open Project Configuration](./pictures/nxp-configtools.png)
 

@@ -9,7 +9,7 @@ An Energy Measurement archive contains a binary file with all the recorded data 
 
 ![ImportArchive](./pictures/nxp-energy-import-button.png)
 
-After importing the selected archive, a new entry for offline analysis is added in the Analysis view.
+After importing the selected archive, a new entry for offline analysis is added in the ANALYSIS view.
 
 The Offline Energy Measurement entry displays a summary of the imported data: the minimum value (min), the average value (avg), the maximum value (max), the time interval (deltaT) and the energy consumption (E). The energy consumption is displayed if the Target Power source was used to collect data.
 
@@ -22,7 +22,7 @@ The imported configuration details are displayed on the tooltip. These are the u
 
 ## Unregister Energy Measurement Archive
 
-The Unregister Energy Measurement Archive button can be used to remove the selected offline analysis entry from the Analysis view.
+The Unregister Energy Measurement Archive button can be used to remove the selected offline analysis entry from the ANALYSIS view.
 
 ![Unregister](./pictures/nxp-energy-unregister-archive.png)
 

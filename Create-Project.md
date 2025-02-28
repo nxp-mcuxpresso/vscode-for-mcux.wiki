@@ -1,29 +1,29 @@
-PROJECTS view provides a suite of posibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
+PROJECTS view provides a suite of possibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
 
 ## Import a project from source repository
 
 Once a [source repository](Install-Repository) is available in MCUXpresso for VS Code, you can create your own application by importing an example from the repository.
 
 You have several options to open the wizard to create a project:
-1. Select the desired available repository within "Installed Repositories" view, right-click on it and select "Import Example Application from an Installed Repository" or
+1. Select the desired available repository within IMPORTED REPOSITORIES view, right-click on it and select "Import Example Application from an Installed Repository" or
 2. From PROJECTS view (in case it has no projects yet) press "Import Example from Repository" button or
-3. From PROJECTS view toolbar select "Import Example Application from an Installed Repository" option.
+3. From PROJECTS view toolbar select "Import Example Application from an Imported Repository" option.
 
 ![Import Example](./pictures/nxp-import-example-application.png)
 
 Selecting one of the above options will open a wizard with few steps to follow until the project can be generated.
 
-![Import Example Wizard](./pictures/nxp-import-sdk-example-wizard.png)
+![Import Example Wizard](./animation/nxp-create-project.gif)
 
 You then have to fulfill some required fields:
-- **Choose a repository** - select from the installed source repository (can be MCUXpresso, Zephyr, Open-CMSIS-Pack or a custom one)
+- **Choose a repository** - select from the imported source repository (can be MCUXpresso, Zephyr, Open-CMSIS-Pack or a custom one)
 - **Choose a toolchain** - select one of the already installed toolchains
 - **Choose a board** - select one listed here (the ones available within the selected repository)
 - **Choose a template** - this is the list of available project templates for selected repository/board from above
-- **Application type** - (for Zephyr only) choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), "Freestanding application" if you want to keep the application in the MCUXpresso's workspace (example's sources will be copied) or "Workspace application" if you want to generate the project in the repository workspace (see [Zephyr Application Development](https://docs.zephyrproject.org/latest/develop/application/index.html) for details); check with [Zephyr on MCUXpresso for VS Code](Working-with-Zephyr) for mode details on the additional wizard fields
+- **App type** - choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), "Freestanding application" if you want to keep the application in the MCUXpresso's workspace (example's sources will be copied) or "Workspace application" if you want to generate the project in the repository workspace (see [Zephyr Application Development](https://docs.zephyrproject.org/latest/develop/application/index.html) for details). If this field is not available, it means there is only a single option and this is chosen by default. At the time of writing this document, for MCUXpresso SDK older than 24.12 only "Freestanding" options is available, while for Matter only "Repository application" can be used. The rest of repositories have several options as described in each "Working with \<repository\>" documentation page. 
 - **Name** - project name. This will be further referred in the workspace. If the project's name already exists, an error will indicate this
-- **Location** - path for the project. The path will be created if not exists
-- **Open readme file after project is imported** - this option will open existing example readme in case it exists (when the project will be created, after pressing "Create" button); this option is unchecked by default
+- **Location** - path for the project. The path will be created if not exists. This field is available, unless the application is kept in repository. 
+- **Open readme file after project is imported** - this option will open existing example readme in case it exists (when the project will be created, after pressing "Import" button); this option is unchecked by default
 
 
 ## Import an existing project
@@ -41,7 +41,7 @@ From the wizard, select the existing project (choose from archived, folder proje
 You have to fill the required fields:
 - **Import path** - select the project archive path
 - **Destination** - select the path where the project will be imported
-- **Choose a repository** - select one of the already installed repositories which are compatible with the imported project type. Pick a suitable one or use *Add repository path* option from the combobox
+- **Choose a repository** - select one of the already imported repositories which are compatible with the imported project type. Pick a suitable one or use *Add repository path* option from the combobox
 - **Choose a toolchain** - select one of the already installed toolchains. Pick a suitable one or use *Add toolchain path* option from the combobox
 
 ## Import a project based on an existing executable file 
@@ -51,13 +51,13 @@ To import a project from an existing executable press the "Executable" button fr
 ![Import Executable Project](./pictures/nxp-import-executable-project.png)
 
 Since the newly created project won't contain any source files this project won't have the option to build/rebuild the project or to create any build configuration.
-However, the project can be debbuged once a device target is associated with the project. This can be done by either associating a repository with the project or by simply starting a debug session and providing the necessary information.
+However, the project can be debugged once a device target is associated with the project. This can be done by either associating a repository with the project or by simply starting a debug session and providing the necessary information.
 
 For example, on LinkServer the extension will first present a list of all the supported devices.
 
 ![LinkServer devices](./pictures/nxp-linkserver-devices.png)
 
-A project resulted from importing an executable file has the existing binary tools support: Image Info options and the tools from "Binary utilities" menu are avaiblable.
+A project resulted from importing an executable file has the existing binary tools support: Image Info options and the tools from "Binary utilities" menu are available.
 
 ## Export a project
 
@@ -75,9 +75,9 @@ First you need to export the desired project using [Export MCUXpresso Project Ar
 
 Once the project archive is available on the second machine, you can use the [Import Project Wizard](#import-an-existing-project) feature to import the project.
 
-After importing the project, the repository and toolchain paths are updated acording to the values selected in the Import Project Wizard. 
+After importing the project, the repository and toolchain paths are updated according to the values selected in the Import Project Wizard. 
 
-The extension reports all paths in project settings files (files in `.vscode` project directory) that could not be automatically resolved. In this case, the user needs to manually udpate them.
+The extension reports all paths in project settings files (files in `.vscode` project directory) that could not be automatically resolved. In this case, the user needs to manually update them.
 
 ![Invalid Paths](./pictures/nxp-import-project-invalid-paths.png)
 

@@ -1,7 +1,7 @@
 In addition to the extension itself, some extra tools and software components are required for the full development flow within VS Code.
 
 All of these dependencies are managed by the MCUXpresso Installer tool, designed to guide you through the installation process.
-When clicking *Open MCUXpresso Installer* from *Quickstart Panel* view, if the extension does not find it, it will automatically download and start the tool.
+When clicking *Open MCUXpresso Installer* from QUICKSTART PANEL view, if the extension does not find it, it will automatically download and start the tool.
 
 Alternatively, you can download MCUXpresso Installer tool from the following links:
 - [Windows](https://www.nxp.com/lgfiles/updates/mcuxpresso/MCUXpressoInstaller.exe)

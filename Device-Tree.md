@@ -3,12 +3,12 @@ A devicetree is a data structure that is used to *describe* and *configure* hard
 
 ## Prerequisites
 
-In order to use the provided devicetree view, it is necessary to have a Zephyr project and the *Devicetree Compiler* (DTC) installed. For more information, refer to [Zephyr](Working-with-Zephyr) and [Dependecies Installation](Dependency-Installation).
+In order to use the provided DEVICE TREE view, it is necessary to have a Zephyr project and the *Devicetree Compiler* (DTC) installed. For more information, refer to [Zephyr](Working-with-Zephyr) and [Dependecies Installation](Dependency-Installation).
 
 
-## Devicetree view
+## DEVICE TREE view
 
-After compiling the Zephyr Project and refreshing the Devicetree view, it will be populated with a tree-like view of the hardware hierarchy of the project. You can inspect the nodes and their associated values. 
+After compiling the Zephyr Project and refreshing the DEVICE TREE view, it will be populated with a tree-like view of the hardware hierarchy of the project. You can inspect the nodes and their associated values. 
 
 ![Devicetree overview](./pictures/nxp-devicetree-overview.png)
 
@@ -30,7 +30,7 @@ This will copy the associated macro to the clipboard. For more information, refe
 
 ## Devicetree overlay files
 
-There are multiple ways to override nodes and properties found in the device tree. The most convenient one is to create an overlay file with the required changes. The devicetree view keeps track of the overlay files used during compilation under the *Overlay files* category. 
+There are multiple ways to override nodes and properties found in the device tree. The most convenient one is to create an overlay file with the required changes. The DEVICE TREE view keeps track of the overlay files used during compilation under the *Overlay files* category. 
 
 If there are no overlay files created for the current project, one can easily be added by clicking the prompt under overlay files.
 
@@ -54,7 +54,7 @@ In the case of overlays, they can be specified under 2 variables: `DTC_OVERLAY_F
 
 ![Overlay files using CMake variables](pictures/nxp-device-tree-cmake-variables.png)
 
-After setting the variables, it is necessary to **rebuild** the Zephyr project and refresh the device tree view for the changes to take effect. 
+After setting the variables, it is necessary to **rebuild** the Zephyr project and refresh the DEVICE TREE view for the changes to take effect. 
 
 ![Overlay files included in build will be checked](pictures/nxp-cmake-overlay-files.png)
 

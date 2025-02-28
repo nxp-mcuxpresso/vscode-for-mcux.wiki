@@ -4,13 +4,13 @@ Additionally, if the build stage is set to provide stack usage information (so .
 You have following options to load a file into Image Info view:
  1. Choose a project which already has a built configuration target and use "Load Current Build Artifact Selection" button from this view's toolbar.
 
- ![File Explorer](./pictures/nxp-imageinfo-load1.png)
+ ![File Explorer 1](./pictures/nxp-imageinfo-load1.png)
 
  2. Choose an existing build artifact file (executable, object or library file) and choose "Image Info" option from its context menu.
 
- ![File Explorer](./pictures/nxp-imageinfo-load2.png)
+ ![File Explorer 2](./pictures/nxp-imageinfo-load2.png)
 
-Once loaded, the view will display two trees: Callgraph and Memory:
+Once loaded, the view will display three information trees: Callgraph, Memory and File:
 
 ![Image info view](./pictures/nxp-imageinfo.png)
 
@@ -46,7 +46,9 @@ Each memory contains sections and then symbols, all of them containing various i
 
 ## File
 
-File tree displays the symbols organized by source files.
+File tree displays the symbols organized by files and directory structure hierarchy.
+
+![File](./pictures/nxp-imageinfo-exhandlers.png)
 
 ## Toolbar options
 

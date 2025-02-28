@@ -1,10 +1,10 @@
-The first operation in the proposed development flow in MCUXpresso for VS Code is to install a software repository. A software repository may have different sources supported by this extension: MCUXpresso SDK, Open-CMSIS-Packs, or Zephyr.
+The first operation in the proposed development flow in MCUXpresso for VS Code is to import a software repository. A software repository may have different sources supported by this extension: MCUXpresso SDK, Open-CMSIS-Packs, or Zephyr.
 
-In order to achieve this, go to the MCUXpresso for VS Code extension, INSTALLED REPOSITORIES option and press the '+' symbol in the upper right of the toolbar (*Help text will display 'Import Local/Remote Repository' when hovering over symbol. Alternatively use link found in Quickstart Panel*)
+In order to achieve this, go to the MCUXpresso for VS Code extension, IMPORTED REPOSITORIES option and press the '+' symbol in the upper right of the toolbar (*Help text will display 'Import Local/Remote Repository' when hovering over symbol. Alternatively use link found in Quickstart Panel*)
 
 >**Note:** The big blue "Import repository" button is only available until the first repository is imported to the workspace.
 
-![Import SDK](./pictures/nxp-import_sdk.png)
+![Import SDK](./pictures/nxp-import-sdk.png)
 
 ---
 ## MCUXpresso SDK
@@ -45,12 +45,6 @@ If changes were made to one or more repositories, the "Refresh repositories" but
 
 >**Note:** The button also invalidates the cached data so a subsequent load will be slower.
 
-## Repository restoration
-
-If a repository is removed from view but some information is required by a project, the repository can be restored.
-
-![Restore repository](./pictures/nxp-import-sdk-restore.png)
-
 ## Update repository
 
 An existing repository may also be updated via the `west update` command.
@@ -59,7 +53,7 @@ An existing repository may also be updated via the `west update` command.
 
 ## Source Control extension
 
-Once a repository is installed, the Source Control view within Visual Studio Code will track all sub-repositories that constitute the given git repository.  This is a useful utility for monitoring changes made during development.
+Once a repository is imported, the Source Control view within Visual Studio Code will track all sub-repositories that constitute the given git repository.  This is a useful utility for monitoring changes made during development.
 
 ![Source control repository](./pictures/nxp-source-control-gitsdk.png)
 

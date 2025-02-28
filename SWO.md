@@ -14,9 +14,9 @@ The Serial Wire Output (SWO) tools provide access to the memory of a running tar
 
 To use SWO Trace’s features, you must be debugging an application on a Cortex-M3/M4/M7/M33 based MCU, connected via a supported debug probe using the SWD protocol.
 
-You may start SWO Trace at any time while debugging your program. When the program is stopped at a breakpoint or paused, in Analysis View the option for configuring the core clock is shown. 
+You may start SWO Trace at any time while debugging your program. When the program is stopped at a breakpoint or paused, in ANALYSIS View the option for configuring the core clock is shown. 
 
-![SWO Configure Clock](./pictures/swoClockConfig.png)
+![SWO Configure Clock](./pictures/nxp-swoClockConfig.png)
 
 ### Target Clock Speed
 
@@ -24,11 +24,11 @@ Due to the way the Trace data is transferred by the Cortex CPU within the MCU, s
 
 SWO Trace attempts to read the clock speed from the SystemCoreClock global variable and will suggest that value if found. The SystemCoreClock is usually set to the current clock speed of the target. Take care to use it after the application has set the clock speed for normal operation, otherwise it may provide an inappropriate value. If that variable does not exist or has not been set to the core clock frequency you will need to manually enter the clock frequency.
 
-![SWO Configure Clock](./pictures/swoClockConfigEntry.png)
+![SWO Configure Clock](./pictures/nxp-swoClockConfigEntry.png)
 
-After the clock is properly configured, the ITM entry option will be available in Analysis view. The start/stop button can be used to enable/disable the ITM for the current debug session.
+After the clock is properly configured, the ITM entry option will be available in ANALYSIS view. The start/stop button can be used to enable/disable the ITM for the current debug session.
 
-![SWO Configure Clock](./pictures/swoItmEntry.png)
+![SWO Configure Clock](./pictures/nxp-swoItmEntry.png)
 
 ### ITM
 
@@ -46,6 +46,6 @@ For toolchain versions >= 12.3.2, inside the **$HOME/.mcuxpressotools/arm-gnu-to
 
 Data written to the ITM stimulus port 0 is presented in the MCUXpresso SWO Console. The View shows the ITM console for the active debug session. For now, only the output mechanism is available. 
 
-![SWO Configure Clock](./pictures/swoItmConsole.png)
+![SWO Configure Clock](./pictures/nxp-swoItmConsole.png)
 
 [home](Home)

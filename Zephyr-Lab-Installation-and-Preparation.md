@@ -64,7 +64,7 @@ After selecting the install options, click the Install button. The status bar at
 7b.	**Import Zephyr `main` branch:** Select the folder location `C:\Users\...\zephyrproject` and Zephyr Repository.  Change the revision to `main`.  When finished, click Import.
     ![Import Zephyr main branch](./pictures/training-zephyr-install-import-main.png)
 
-    > **Note** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 55!).  VS Code shows a progress bar pop-up with the status of the West tool as it clones all the repos. The repository should be added to the Installed Repository view once the import is successful.
+    > **Note** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 55!).  VS Code shows a progress bar pop-up with the status of the West tool as it clones all the repos. The repository should be added to the Imported Repository view once the import is successful.
 <br/>
 
 8.	Optionally, the MCUXpresso SDK repository can be imported the same way.  This is not required when working with Zephyr.  But the debugger guide in [[Training Zephyr Getting Started]] shows how to add the Peripheral Register view to the debugger, and this requires some SVD files located in the MCUXpresso SDK repository.  To add this repo, select the folder location: 
@@ -74,12 +74,12 @@ After selecting the install options, click the Install button. The status bar at
     ![Import MCUX Repository](./pictures/training-zephyr-0-3-5a.png)
 <br/>
 
-    The repositories are successfully added to the Installed Repository view once the import is successful.
+    The repositories are successfully added to the Imported Repository view once the import is successful.
 
-  ![Installed Repositories](./pictures/training-zephyr-0-3-5b.png)
+  ![Imported Repositories](./pictures/training-zephyr-0-3-5b.png)
 <br/>
 
-9.	To import any example application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel. The Zephyr SDK installed is selected automatically as the default SDK (if no other SDK version is located in the same path).
+9.	To import any example application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel. The imported Zephyr SDK is selected automatically as the default SDK (if no other SDK version is located in the same path).
 
     ![Import Zephyr Example](./pictures/training-zephyr-install-import-example.png)
 

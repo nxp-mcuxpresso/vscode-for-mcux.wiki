@@ -1,6 +1,6 @@
 ## Introduction
 
-New Project Wizard can be used to generate a minimal project from scratch. The Wizard can be found in the Quickstart Panel.
+New Project Wizard can be used to generate a minimal project from scratch. The Wizard can be found in the QUICKSTART PANEL.
 
 ![New Project Wizard](./pictures/nxp-npw.png)
 
@@ -12,15 +12,19 @@ New Project Wizard supports projects based either on MCUXpresso SDK or Zephyr.
 
 ## Searching and filtering
 
-Upon opening the New Project Wizard, all of the possible boards that can be used will be displayed in the middle of the view. In order to narrow down the selection, searching and filtering is available.
+The New Project Wizard will intially be empty (no boards displayed). In order to narrow down and to display the list of boards, it is necessary to first select a project type.
+
+![NPW project type](./pictures/nxp-npw-project-type.png)
+
+One or multiple values may be selected. In the case of multiple values, the boards that match at least one of the selected project types will be displayed.
 
 ![NPW search](./pictures/nxp-npw-search.png)
 
-The search will try to match boards with the identifier or name provided in the query. However, it is also possible to search for other board related data in the query. Partial matching is also supported.
+The search will try to match boards with the identifier or name provided in the query. However, it is also possible to search for other board related data in the query. Partial matching is also supported. Search suggestions will be displayed alongside the query. Selecting one of the suggestions will set the search query to that term.
 
 ![NPW search - SPI query will return Zephyr boards that support SPI](./pictures/nxp-npw-search-properties.png)
 
-It is also possible to further narrow the results by filtering. Boards can be filtered by project type (MCUXpresso or Zephyr) and the various features that they support. The filter conditions are applied with an **OR** operator, therefore results that match at least one property will be fetched.
+It is also possible to further narrow the results by filtering. Boards can be filtered by the features that they support. The filter conditions are applied with an **OR** operator, therefore results that match at least one property will be fetched.
 
 ![NPW filtering](./pictures/nxp-npw-filter.png)
 

@@ -4,6 +4,7 @@
   <summary>Dependency Installation</summary>
 
 * [MCUXpresso Installer](Dependency-Installation)
+* [[MCUXpresso Installer Integration]]
 * [Command line for MCUXpresso Installer](Dependency-Installation-CLI)
 * [[Offline Installation]]
 * [[Installer Update]]
@@ -14,12 +15,13 @@
 
 * [[Explore Extension]]
 * [[Settings]]
+* [[Terminal]]
 </details>
 
 <details open>
   <summary>Software Repositories</summary>
 
-* [[Install Repository]]
+* [[Import Repository]]
 * [[Working with MCUXpresso SDK]]
 * [[Working with Zephyr]]
 * [[Working with OpenCMSISPack]]
@@ -51,16 +53,17 @@
 
 * [[Flash]]
 * [[Debug]]
-  * [DEBUG POBES view](Debug-Common-Operations#debug-probes-view)
+  * [DEBUG PROBES view](Debug-Common-Operations#debug-probes-view)
   * [Run Control](Debug-Views#run-control)
   * [RTOS Awareness](Debug-Views#rtos-awareness)
   * [Variables](Debug-Views#variables)
-  * [[Peripherals]]
   * [Breakpoints](Debug-Views#breakpoints)
   * [Watch](Debug-Views#watch)
   * [Live Watch](Debug-Views#live-watch)
   * [Disassembly](Debug-Views#disassembly)
   * [Memory Viewer](Debug-Views#memory-view-and-editor)
+  * [[RTOS Details]]
+  * [[Peripherals]]
   * [[Heap and Stack]]
   * [[SWO]]
 

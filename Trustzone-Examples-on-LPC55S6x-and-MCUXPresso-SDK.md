@@ -22,13 +22,13 @@ However, a more typical 'real world' situation may be for developers working on 
 
 ## Importing (Linked) Example Project
 
-First, ensure you have installed SDK version (at least) 2.13 for the LPCXpresso55S69 EVK board into MCUXpresso for VS Code. Once installed it will be visible within the Installed SDKs view and its version shown as below (either as GitHub repo or as a standalone SDK):
+First, ensure you have imported SDK version (at least) 2.13 for the LPCXpresso55S69 EVK board into MCUXpresso for VS Code. Once installed it will be visible within the Installed SDKs view and its version shown as below (either as GitHub repo or as a standalone SDK):
 
-![TrustZone Installed Repo](./pictures/nxp-tz-installedrepo.png)
+![TrustZone Imported Repo](./pictures/nxp-tz-importedrepo.png)
 
 Also, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) to install at least ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
 
-From the Quickstart view, select the 'Import Example from Repository', then select the installed repository, toolchain, and the LPCXpresso55S69 board.
+From the Quickstart view, select the 'Import Example from Repository', then select the imported repository, toolchain, and the LPCXpresso55S69 board.
 
 On "Choose a template" section, type "trustzone", the filter will display only the examples containing the word "trustzone" and select either of the Hello World projects.
 
@@ -39,7 +39,7 @@ Since these projects are linked, both the Secure (_s) and Non Secure (_ns) examp
 
 
 >**Note**: Linked projects are decorated with blue double-ring icon. Also, the tooltip indicates the linked projects as a list, marked by "Linked projects" label. This project linkage is set because the Non Secure project relies on Secure project for access to allowed Secure operations (calls). Where as the Secure project references the Non Secure (and vice-versa) project for debug operations (flash programming).
-![TrustZone Installed Repo](./pictures/nxp-tz-linkedprojects.png)
+![TrustZone Imported Repo](./pictures/nxp-tz-linkedprojects.png)
 
 
 Once imported, the PROJECT view contains the projects as expected.
@@ -160,7 +160,7 @@ It is possible to program an image into flash that when run prevents further deb
 - Disconnect the USB cable from your board to remove power
 - Place a jumper on the ISP header (J10) - this will prevent the board booting the image in flash by forcing the MCU to enter ISP mode
 - Now reconnect the USB cable to Debug Link connector (P6)
-- Select [Flash Programmer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash) (from QuickStart Panel view) - and use this to mass erase the flash
+- Select [Flash Programmer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash) (from QUICKSTART PANEL view or directly from the DEBUG PROBES view) - and use this to mass erase the flash
 
 If this succeeds, then:
 

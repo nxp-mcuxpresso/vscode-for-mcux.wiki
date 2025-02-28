@@ -40,7 +40,7 @@ The next two prompts consist in a selection of a repository and a toolchain. The
 
 ## SDK Linkage troubleshooting
 
-Some projects might not have solved the link to the SDK after import. This can be easily identified by looking into the Repository Information node inside the Project view and determining if Type, Path, ID, Version fields are available with proper values. If not, this will potentially lead to build errors due to the missing SdkRootDirPath value.
+Some projects might not have solved the link to the SDK after import. This can be easily identified by looking into the Repository Information node inside the PROJECTS view and determining if Type, Path, ID, Version fields are available with proper values. If not, this will potentially lead to build errors due to the missing SdkRootDirPath value.
 
 In order to overcome this, go to *Associate Repository* option from *Configure* context menu and select an SDK from the displayed list. If there is no SDK that suits the converted project, please [install](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Working-with-MCUXpresso-SDK) one.
 

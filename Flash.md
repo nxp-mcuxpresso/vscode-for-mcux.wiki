@@ -10,6 +10,10 @@ In addition, there is a customized (by debug probe type) view providing an exten
 
 ![Flash Programmer](./pictures/nxp-flash-programmer-quickstart.png)
 
+For quick access to the probe-specific Flash Programmer tool, the DEBUG PROBES view can also be used. Make sure to select the desired detected probe, or the generic probe type in order to activate the Flash Programmer action. Click the dedicated icon in order to start it.
+
+![Flash Programmer From Probes View](./pictures/nxp-flash-programmer-start-from-probes-view.png)
+
 ## Common Flash Programmer Features
 
 The following sections describe common elements present in the flash programmer views.

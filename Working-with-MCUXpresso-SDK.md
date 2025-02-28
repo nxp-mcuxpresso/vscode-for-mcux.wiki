@@ -10,13 +10,13 @@ MCUXpresso for VS Code offers the possibility to install and use these sources w
 
 ## Import remote Git repository
 
-A special tab option on the Import repository view will allow the user to specify the details about the remote repository.
+A special tab option on the IMPORT REPOSITORY view will allow the user to specify the details about the remote repository.
 
 ![Install remote SDK](./pictures/nxp-import-sdk-remote.png)
 
-Once this process is finished, INSTALLED REPOSITORIES will display all downloaded SDKs from that repository.
+Once this process is finished, IMPORTED REPOSITORIES will display all downloaded SDKs from that repository.
 
-![Installed remote SDK](./pictures/nxp-view_installed_sdk.png)
+![Imported remote SDK](./pictures/nxp-view-imported-sdk.png)
 
 By default, "main" revision is set. If other revision is needed, check the expanded list.
 
@@ -61,6 +61,9 @@ After agreeing to the license, the selected package will be downloaded and will 
 ## Create, build and debug the project
 
 For creating, building and debugging the project, the standard steps described in [create project](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project), [build](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#build-project) and [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation sections should be followed.
+
+>**Note:** For MCUXpresso SDK 2.x version, the examples are only imported as "Freestanding" projects. That means, the project files are copied in the newly created project folder, while the SDK needed files are kept as links in the reference MCUXpresso SDK folder. Being the single "App type" option, this is the default so the "App type" field is not displayed in the wizard form as it is for other repository choices.
+In comparison, for MCUXpresso SDK 24.12 version or newer, "Repository" and "Freestanding" options are available, so the user can choose between keeping the project example in the repository, or copying the project sources in an outside directory (freestanding).
 
 ## Component management
 
@@ -174,13 +177,13 @@ In such cases, simply change the library hosting being used (as described below)
 
 ## Changing toolchain for an existing project
 
-When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project, but you may also change the toolchain for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Toolchain", you should now see the available toolchain options and select the desired value.
+When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project, but you may also change the toolchain for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Toolchain", you should now see the available toolchain options and select the desired value. The already associated toolchain is marked.
 
 ![Associate toolchain](./pictures/nxp-associate-toolchain.png)
 
 ## Changing the associated repository for an existing project
 
-You can also change the repository associated to an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Repository", you should now see all the available MCUXpresso SDK repositories and select the desired value. 
+You can also change the repository associated to an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Repository", you should now see all the available MCUXpresso SDK repositories and select the desired value. The already associated repository is marked.
 
 ![Associate repository](./pictures/nxp-associate-repository.png)
 
