@@ -68,9 +68,24 @@ Projects can be configured to support semihosting (I/O operations using the debu
 
 For an MCUXpresso SDK project, Serial Monitor will automatically connect to the semihosting port when the debug session is launched.
 
-The semihosting port can be configured for each individual probe type using `semihostPort` field from the `mcuxpresso-tools.json` file. If the field is not provided, a suitable port will be chosen automatically before starting the debug session.
+The semihosting port can be configured for each individual probe type using `gdbServerConfigs/<probeType>/semihostPort` field from the `launch.json` file. If the field is not provided, a suitable port will be chosen automatically before starting the debug session.
 
-![Semihosting Flow](./pictures/nxp-debug-semihosting-flow.png)
+```json
+{
+  "configurations": [
+    {
+      ...
+      "gdbServerConfigs": {
+        ...
+        "linkserver": {
+          ...
+          "semihostPort": 4444
+        },
+        "pemicro": {
+          ...
+          "semihostPort": 1234
+        }
+```
 
 ## Multicore debugging
 

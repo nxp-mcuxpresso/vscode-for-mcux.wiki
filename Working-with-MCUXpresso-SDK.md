@@ -4,8 +4,6 @@ NXP provides a large series of open source drivers, middleware, and reference ex
 
 - Zip package SDK built upon preferred HW target, host OS, toolchain at *[MCUXpresso SDK](https://mcuxpresso.nxp.com/en/welcome)*
 
-- Open-CMSIS-Pack standard for software delivery.  Packs can be browsed/selected within supported IDEs and then downloaded locally from a dedicated NXP server.
-
 MCUXpresso for VS Code offers the possibility to install and use these sources with this extension.
 
 ## Import remote Git repository
@@ -21,6 +19,10 @@ Once this process is finished, IMPORTED REPOSITORIES will display all downloaded
 By default, "main" revision is set. If other revision is needed, check the expanded list.
 
 ![Install revision SDK](./pictures/nxp-sdk-revisions.png)
+
+By default, "west.yml" manifest file is used to import, if other manifest file is needed check the "Use custom manifest file" checkbox and select an option. 
+
+![Install manifest SDK](./pictures/nxp-sdk-manifest.png)
 
 >**Note:** In order to speed up the import process, the default operation does not clone entire examples content but only names in order to offer to the user the possibility to select them. The example sources are then downloaded only when a specific example template is used to create a project. Still, if you want a full download from the beginning (keep in mind that this will take an increased amount of time) just select *Clone all examples* checkbox.
 

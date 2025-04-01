@@ -16,7 +16,7 @@ Selecting one of the above options will open a wizard with few steps to follow u
 ![Import Example Wizard](./animation/nxp-create-project.gif)
 
 You then have to fulfill some required fields:
-- **Choose a repository** - select from the imported source repository (can be MCUXpresso, Zephyr, Open-CMSIS-Pack or a custom one)
+- **Choose a repository** - select from the imported source repository (can be MCUXpresso, Zephyr or a custom one)
 - **Choose a toolchain** - select one of the already installed toolchains
 - **Choose a board** - select one listed here (the ones available within the selected repository)
 - **Choose a template** - this is the list of available project templates for selected repository/board from above
@@ -58,6 +58,20 @@ For example, on LinkServer the extension will first present a list of all the su
 ![LinkServer devices](./pictures/nxp-linkserver-devices.png)
 
 A project resulted from importing an executable file has the existing binary tools support: Image Info options and the tools from "Binary utilities" menu are available.
+
+## Import an existing project from folder
+
+To import an existing project from folder choose "Folder" button from the import project wizard.
+
+![Import Project from Folder](./pictures/nxp-import-project-folder.png)
+
+If the selected folder is an actual project, the path will be automatically filled in "Import Path" field.
+
+Otherwise, a quick pick will appear listing the available projects in the given folder plus its nested directories, recursively. User can choose only one project from the list, and the "Import Path" field will be filled accordingly.
+
+![Import Project Quick Pick](./pictures/nxp-import-quick-pick.png)
+
+> **Note:** Importing projects from installed repositories is not available using "Import Project from Folder". To import an SDK project, please use the "Import Example from Repository" option. 
 
 ## Export a project
 

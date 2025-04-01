@@ -23,6 +23,10 @@ By default, the revision of the latest Zephyr release is selected. If other revi
 
 ![Install revision Zephyr](./pictures/nxp-zephyr-revisions.png)
 
+By default, 'west.yml' manifest file is used to import, if other manifest file is needed check the "Use custom manifest file" checkbox and select an option.
+
+![Install manifest file Zephyr](./pictures/nxp-zephyr-manifest.png)
+
 ## Create and build a project
 
 Go to *Import Example* viewer as explained on [Create and build project](Create-Project).

@@ -64,7 +64,7 @@ MCUXpresso for VS Code supports two types of breakpoints:
 - Regular - this is the default breakpoint type, meaning that the actual type (software, hardware) is decided by the debug adapter and the debug server, depending on the executing context.
 - Hardware - this is usually used while debugging code in flash but other use cases might also require this type of breakpoints.
 
-By default, "Regular" breakpoints are installed on target but this is configurable through the command palette (Ctrl-Shift-P).Type "Select default breakpoint type" and you'll be able to choose between the two types available. The default type is also configurable directly through the BREAKPOINTS view. 
+By default, "Regular" breakpoints are installed on target but this is configurable through the command palette (Ctrl-Shift-P). Type "Select default breakpoint type" and you'll be able to choose between the two types available. The default type is also configurable directly through the BREAKPOINTS view.
 
 ![Select Default Breakpoint Type](./pictures/nxp-default-breakpoint-type.png)
 
@@ -171,19 +171,21 @@ For suspended or blocked threads, the registers that RTOS saves in memory before
 ### Enabling RTOS Awareness
 No configuration is necessary for **LinkServer** and **PEmicro**.
 
-For **Segger**, RTOS awareness must be manually enabled using the Segger specific `rtos` option in `mcuxpresso-tools.json`.
+For **Segger**, RTOS awareness must be manually enabled using the `gdbServerConfigs/segger/rtos` property in the debug configuration.
 The value must be set to the Segger RTOS plugin corresponding to the RTOS being used in the project.
 Auto-complete is available for known plugins provided by Segger.
 
 Example:
 ```json
 {
-  ...
-  "debug": {
-    ...
-    "segger": {
+  "configurations": [
+    {
       ...
-      "rtos": "GDBServer/RTOSPlugin_FreeRTOS"
+      "gdbServerConfigs": {
+        ...
+        "segger": {
+          ...
+          "rtos": "GDBServer/RTOSPlugin_FreeRTOS"
 ```
 
 ## Disassembly

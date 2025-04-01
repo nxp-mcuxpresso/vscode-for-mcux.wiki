@@ -6,53 +6,29 @@ But for RAM projects intending to use this SDRAM area to directly download and e
 
 # For Segger Probes
 A `.jlinkscript` file to initialize the SDRAM is usually included in examples imported from MCUXpresso SDKs.
-However, in order to use the jlink script, it needs to be set in `.vscode/mcuxpresso-tools.json`, using the `debug/segger/scriptfile` property:
+When such files are located in project's root folder, the extension will ask if you want to use one of the scripts. Your choice will be saved in the debug configuration.
+
+To set the jlink script manually, you can set it in `launch.json`, using the `gdbServerConfigs/segger/scriptfile` property:
 ```json
 {
-	...
-	"debug": {
-		...
-		"segger": {
-			...
-			"scriptfile": <absolute path to the jlinkscript file>
-		}
-	}
-}
+  "configurations": [
+    {
+      ...
+      "gdbServerConfigs": {
+        ...
+        "segger": {
+          ...
+          "scriptfile": <absolute path to the jlinkscript file>
 ```
 After the property is set, the project can be debugged even with build configurations that place the application code in SDRAM.
 
 ## Example for RT1060
 1. From the MCUXpresso SDK repository, import the `hello_world` project for the `MIMXRT 1060-EVKC` board.
 2. Switch the build configuration to `sdram_txt_debug` to place the application fully in SDRAM.
-3. The example folder contains a `evkcmimxrt1060_sdram_init.jlinkscript` file.
-	1. Right click on the file and select `Copy Path`
-	2. Open `.vscode/mcuxpresso-tools.json`, add the `scriptfile` property as described above, and paste the copied path as its value. (On Windows, backslashes need to be escaped)
-		```json
-		{
-			"version": "24.8",
-			"toolchainPath": "C:/NXP/MCUXpressoIDE_11.10.0_3058_ear1/ide/tools",
-			"linkedProjects": [],
-			"trustZoneType": "none",
-			"multicoreType": "none",
-			"debug": {
-				"linkserver": {},
-				"pemicro": {},
-				"segger": {
-					"device": "MIMXRT1062xxx6A",
-					"scriptfile": "C:\\Users\\my-user\\Desktop\\projects\\evkcmimxrt1060_hello_world_jlink\\evkcmimxrt1060_sdram_init.jlinkscript"
-				}
-			},
-			"projectType": "sdk-freestanding",
-			"sdk": {
-				"version": "2.15.0",
-				"path": "c:\\Users\\my-user\\Desktop\\sdks\\mcux-sdk4",
-				"boardId": "evkcmimxrt1060",
-				"deviceId": "MIMXRT1062xxxxB",
-				"coreId": "core0_MIMXRT1062xxxxB"
-			}
-		}
-		```
 4. Debug the project using a Segger probe.
+	1. The extension will detect the jlink script files located in the project root and show a quick pick.
+	2. Select `evkcmimxrt1060_sdram_init.jlinkscript`. Note that your choice is stored in the `launch.json` and the quick pick will not appear again.
+	3. Debugging should start as usual, with the target stopped at `main()`.
 
 # For LinkServer probes
 LinkServer does not provide a script to initialize the SDRAM.

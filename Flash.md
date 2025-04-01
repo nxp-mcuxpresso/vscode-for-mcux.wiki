@@ -24,6 +24,14 @@ All flash operations require a project to be selected using the dropdown at the 
 
 ![Project Dropdown](./pictures/nxp-flash-programmer-project.png)
 
+### Debug Configuration
+
+The combo box displays all the MCUXpresso debug configuration names found in the `launch.json` for the selected project. Usually the same debug configuration used for debugging should be selected.
+
+Flash operations require a debug configuration in order to select the probe serial number, as well as the device id and other probe type specific options which can be set using `gdbServerConfigs`.
+
+![Debug Configuration Dropdown](./pictures/nxp-flash-programmer-debug-config.png)
+
 ### Operation Tabs: Program | Erase | Resurrect
 
 The main flash operation can be selected using the tabs after the project.
@@ -38,15 +46,13 @@ The extension will sometimes automatically convert the file into another format 
 
 The file to be programmed can be selected using the Browse button or by entering the path directly into the field. If no file is selected, the project's default build target is used.
 
->**Note:** For Zephyr projects the default image for flashing might be different than the one used for debugging. Zephyr projects also produce a binary file - which is used as the default file for flashing - but in some cases this file has been post-processed (e.g. signed for MCUboot).
+>**Note:** For Zephyr and MCUXpresso SDK 24.12 or newer, the default image for flashing might be different than the one used for debugging. These projects also produce a binary file - which is used as the default file for flashing - but in some cases this file has been post-processed (e.g. signed for MCUboot).
 
 ![Select file field](./pictures/nxp-flash-programmer-select-file.png)
 
-If the probe type supports programming binary files the following fields are also available.
-First toggle the "bin" format then input the start address of the binary in hex format.
-When "bin" is toggled, the file is always converted to binary format first.
+If the probe type supports programming binary files the "Base Address" field is also available and enabled when the file's extension is `.bin`. Binary files require to specify the base memory address where the file will be programmed.
 
-![Binary formaty](./pictures/nxp-flash-programmer-binary.png)
+![Base Address field](./pictures/nxp-flash-programmer-binary.png)
 
 #### Erase
 

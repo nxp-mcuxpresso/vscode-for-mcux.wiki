@@ -4,7 +4,6 @@
   <summary>Dependency Installation</summary>
 
 * [MCUXpresso Installer](Dependency-Installation)
-* [[MCUXpresso Installer Integration]]
 * [Command line for MCUXpresso Installer](Dependency-Installation-CLI)
 * [[Offline Installation]]
 * [[Installer Update]]
@@ -24,7 +23,6 @@
 * [[Import Repository]]
 * [[Working with MCUXpresso SDK]]
 * [[Working with Zephyr]]
-* [[Working with OpenCMSISPack]]
 * [Working with Application Code Hub](Application-Code-Hub)
 * [[Working with Matter]]
 * [[Git Authentication]]

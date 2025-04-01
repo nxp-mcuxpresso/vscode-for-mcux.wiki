@@ -27,7 +27,7 @@ Toolbar of the QUICKSTART PANEL also provides quick access to the following:
 
 ## Imported Repositories
 
-This area shows the user all [imported source repositories](Import-Repository). This includes *MCUXpresso SDK*, *Open-CMSIS-Pack* and/or *Zephyr* repositories. Multiple instances of each can be handled by this view.  Each repository can be expanded to provide details on the imported version.
+This area shows the user all [imported source repositories](Import-Repository). This includes *MCUXpresso SDK* and/or *Zephyr* repositories. Multiple instances of each can be handled by this view.  Each repository can be expanded to provide details on the imported version.
 
 ![Imported Repositories](./pictures/nxp-view-imported-sdk.png)
 

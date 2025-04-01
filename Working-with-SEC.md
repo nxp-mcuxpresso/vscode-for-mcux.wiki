@@ -1,12 +1,12 @@
 MCUXpresso Secure Provisioning Tool (SEC) is a tool made to simplify the generation and provisioning of bootable executables on NXP MCU platforms. It also offers a command-line interface, enabling integration in automated environments or customization of image building/burning procedure.
 
-Starting with MCUXpresso for VS Code 1.10, SEC features are used to generate bootable executables for the RT1180 target for which otherwise the bootable executable is not available.
+Starting with MCUXpresso for VS Code 1.10, SEC features are used to generate bootable executables for the targets for which otherwise the bootable executable is not available.
 
 For the integration between MCUXpresso for VS Code extension and SEC to work properly, the user must first use MCUXpresso Installer to install SEC. 
 
 # RT118x
 
-The integration with SEC is available now for RT118x targets, the flexspi_nor_debug and flexspi_nor_release build configurations. When using these configurations, after building the RT1180 project, the MCUXpresso extension will invoke SEC to generate bootable executable for the project.
+The integration with SEC is available now for RT118x targets, the flexspi_nor_debug and flexspi_nor_release build configurations. When using these configurations, after building the RT118x project, the MCUXpresso extension will invoke SEC to generate bootable executable for the project.
 
 Corresponding messages will appear to make the user aware of the still in progress actions.
 The MCUXpresso extension will use the latest available SEC:
@@ -38,13 +38,13 @@ It is expected that the build will fail the first time, as the needed informatio
 
 - Edit the file to provide the correct paths for all the requested files listed in the json (DDR, TCM, system manager and ELE firmware). The paths can be relative to SEC workspace (the .secureprovisioning folder). Absolute paths and paths formed with user defined environment variables are also accepted.
 
->**Note:**: Do not change nor remove the cortex_m7_app and v2x_dummy entries.
+>**Note:** Do not change nor remove the cortex_m7_app and v2x_dummy entries.
 
 The SEC and UUU used commands, commands output, as well as any errors that might be SEC and UUU related, will appear in MCUXpresso for VS Code Output console.
 
 Build the project again and debug or flash the application.
 
->**Note:**: Debugging with J-Link requires a custom jlinkscript with the following implementation:
+>**Note:** Debugging with J-Link requires a custom jlinkscript with the following implementation:
 
     int InitTarget(void) {
         JLINK_SYS_Report("***************************************************");

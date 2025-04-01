@@ -1,4 +1,4 @@
-The first operation in the proposed development flow in MCUXpresso for VS Code is to import a software repository. A software repository may have different sources supported by this extension: MCUXpresso SDK, Open-CMSIS-Packs, or Zephyr.
+The first operation in the proposed development flow in MCUXpresso for VS Code is to import a software repository. A software repository may have different sources supported by this extension: MCUXpresso SDK or Zephyr.
 
 In order to achieve this, go to the MCUXpresso for VS Code extension, IMPORTED REPOSITORIES option and press the '+' symbol in the upper right of the toolbar (*Help text will display 'Import Local/Remote Repository' when hovering over symbol. Alternatively use link found in Quickstart Panel*)
 
@@ -14,10 +14,6 @@ For MCUXpresso SDK repository installation, please follow MCUXpresso SDK related
 ## Zephyr
 
 For Zephyr repository installation, please follow Zephyr related documentation on [Zephyr](Working-with-Zephyr)
-
-## Import remote Open-CMSIS-Pack repository
-
-For Open-CMSIS-Pack repository installation, please follow Open-CMSIS-Pack related documentation on [Open-CMSIS-Pack](Working-with-OpenCMSISPack)
 
 # Other repository operations
 

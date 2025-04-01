@@ -35,7 +35,7 @@ From this point onwards, one of the debug solutions mentioned above controls the
 
 Each project in MCUXpresso for VS Code stores its debug properties locally in `launch.json` file (in Settings, or phisically, in `.vscode` directory in the project root folder) known as launch configuration files.
 
-Additionally, debug probe specific options are located in the `mcuxpresso-tools.json` file (also in Settings, or phisically, in `.vscode` directory in the project root folder).
+Debug probe options are specified via `gdbServerConfigs` property in the launch configuration (also in Settings, or physically, in `.vscode` directory in the project root folder).
 Debug probe settings are different for each debug solution (LinkServer, PEmicro, SEGGER) and contain the properties of the debug connection (for example SWD/JTAG, RTOS thread awareness enablement and various other configurations) and can also include a
 debug probe identifier for automatic debug probe matching and selection.
 
@@ -43,7 +43,7 @@ If a project has not yet been debugged, for example, a newly imported or created
 When you try to debug a project, MCUXpresso for VS Code performs a Debug Probe Discovery operation and presents the list of debug probes found. If only one debug probe is identified then this is automatically associated to the project, and it also used for starting the actual debug session.
 
 >**Note:** The extension creates a launch configuration only for the currently selected build configuration. For many debug operations, these files do not require any attention and can essentially be ignored. However, if changes are required, you can edit the launch connection settings.
-The simplest way to do this is to click to expand the project within the PROJECTS view, then simply open and edit `launch.json` configuration file or the `mcuxpresso-tools.json` settings file.
+The simplest way to do this is to click to expand the project within the PROJECTS view, then open and edit the `launch.json` configuration file.
 
 >**Note:** For details about managing current debug probe selection, please check [DEBUG PROBES view](Debug-Common-Operations#Debug-Probes-view).
 
@@ -52,6 +52,7 @@ Debug solutions support advanced operations. In the next sections, details about
 ## Debug launch configuration
 
 Debugger options are available in `.vscode/launch.json` file located in project's root folder.
+
 | Attribute | Type | Description |
 | --------- | ---- | ----------- |
 | cwd | string | Current working directory for commands executed during launch. |
@@ -69,6 +70,7 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | gdbClientPath | string | Property used to override the GDB client path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your "PATH" environment variable). Note that other toolchain executables with the configured prefix must still be available. |
 | gdbInitCommands | string[] | Additional GDB commands to be executed at the start of the main launch sequence (right before attaching to target). |
 | gdbServerArgs | string[] | Initial arguments to pass to the GDB server. |
+| gdbServerConfigs | object | Debug probe specific configurations. See [Debug probe specific configurations](#debug-probe-specific-configurations) section below for all options. |
 | gdbServerCwd | string | Current working directory for GDB server. |
 | gdbServerExtraArgs | string[] | Additional arguments to pass to the GDB server. |
 | gdbServerLaunchTimeout | number | Launch timeout to be used by the GDB client when connecting to the GDB server. |
@@ -104,30 +106,31 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | type | string | MCUXpresso debug type. |
 | variableUseNaturalFormat | boolean | If true, display variables in their natural format as specified by ARM. Hex otherwise. |
 
-## Debug probe settings
+## Debug probe specific configurations
 
-On top of common debugger settings, debug probe specific properties are available in `.vscode/mcuxpresso-tools.json` file, located in project's root folder. Properties for each probe type can be customized by using the dedicated node, under `debug`.
+On top of common debugger settings, debug probe specific properties are available via the `gdbServerConfigs` property in the launch configuration. Properties for each probe type can be customized by using the dedicated node, under `gdbServerConfigs`.
 
 The options currently available are as follows:
-- `linkserver`:
+- `linkserver` :
     - `device` : Device name.
     - `core` : Core name.
+    - `overrides` : Override device config properties. See LinkServer `--override` option.
+    - `cachelib` : Cachelib to use for the current core.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
-    - `overrides`: Override device config properties. See LinkServer `--override` option.
-- `pemicro`:
+- `pemicro` :
     - `device` : Device name.
     - `core` : Core index.
-    - `speed` : Shift frequency in KHz. Default 5000.
-    - `usejtag` : Sets the communication style to JTAG. Default false.
+    - `speed` : Shift frequency in KHz. Defaults to 5000.
+    - `usejtag` : Sets the communication style to JTAG. Defaults to false.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
-- `segger`:
+- `segger` :
     - `device` : Device name.
-    - `interface` : Target interface. Default "SWD".
-    - `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'. Default 4000.
+    - `interface` : Target interface. Defaults to SWD.
+    - `speed` : Interface speed. Decimal value (kHz), 'adaptive' or 'auto'. Defaults to 4000.
     - `rtos` : RTOS plugin passed to `-rtos` option. If the file extension is missing, it is automatically added based on the current OS.
-    - `scriptFile` : Selects a specific J-Link script file to use.
+    - `scriptfile` : Selects a specific J-Link script file to use.
     - `resetAfterLoad` : Issue a reset command after load. If given a number, it indicates the J-Link reset strategy to be used. Ignored in attach mode.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
