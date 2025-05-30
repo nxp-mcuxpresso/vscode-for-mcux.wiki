@@ -10,16 +10,15 @@ This will open a view that contains the main contributions of the extension, inc
 
 Expanding the QUICKSTART PANEL view will display quick links to important components of the extension, including:
 - Shortcut to add a new software repository from a remote server, local archive file, or local folder;
-- Shortcut to add or create a project by importing it from an existing source repository, an existing project, an archived project or an executable file;
+- Shortcuts to add or create a project by importing it from an existing source repository, an existing project, an archived project or an executable file;
 - Shortcut to NXP [Application Code Hub](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/application-code-hub:APP-CODE-HUB), a repository with software examples, code snippets, application software packs and demos for microcontroller applications.
 - Link to open [MCUXpresso Installer](Dependency-Installation)
-- Link to Walkthrough (an organized tour that familiarizes new users with the installation and features of the extension);
 - Link to online documentation (this documentation).
 
 
 Toolbar of the QUICKSTART PANEL also provides quick access to the following:
 - Online documentation.
-- MCUXpresso for VS Code walktrough.
+- MCUXpresso for VS Code walktrough (an organized tour that familiarizes new users with the installation and features of the extension).
 - Issue reporter.
 - Flash Programmer tool.
 
@@ -27,7 +26,7 @@ Toolbar of the QUICKSTART PANEL also provides quick access to the following:
 
 ## Imported Repositories
 
-This area shows the user all [imported source repositories](Import-Repository). This includes *MCUXpresso SDK* and/or *Zephyr* repositories. Multiple instances of each can be handled by this view.  Each repository can be expanded to provide details on the imported version.
+This area shows the user all [imported source repositories](Import-Repository). This includes *MCUXpresso SDK*, *Zephyr*, *Matter* and/or *Application Code Hub* repositories. Multiple instances of each can be handled by this view.  Each repository can be expanded to provide details on the imported version.
 
 ![Imported Repositories](./pictures/nxp-view-imported-sdk.png)
 
@@ -37,13 +36,14 @@ This is the equivalent of a workspace area, containing settings and details abou
 - **Settings** - list of configuration files present under `.vscode` folder.
     - `mcuxpresso-tools.json` - settings for MCUXpresso for VS Code extension.
     - `launch.json` - debug configurations for the current project.
-    - `cmake-kits.json` - description of the [CMake kits](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/kits.md).
-    - `cmake-variants.json` - description of the [CMake variants](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/variants.md).
+    - `CMakePresets.json` - description of the [CMake Presets](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/cmake-presets.md).
+    - `tasks.json` - tasks to configure the project. By default, the tasks contains build actions.
     - `settings.json` - other settings specific to current folder.
-- **Repository Information** - generic information about the source repository which is linked to this project. In the case the repository was removed from the VS Code view, it can be restored from this Repository Information section. Follow *Repository restoration* paragraph from [Software repository installation](Install-Repository) section for more details.
 - **MCU** - hardware reference elements of the target like board, device, core, device package.
-- **Memory** - list of memory areas as defined by the device's source repository.
+repository.
 - **Build Configurations** - list of available build configurations.
+- **Repository** - link to the software repository that is used in conjunction with the project.
+- **Project Files** - link to the project dicrectory.
 
 >**Note:** Source files are available in the Explorer view within VS Code. A user can switch between the project and source views by selecting the desired project and pressing the "Go to Explorer" button in that project's toolbar.
 

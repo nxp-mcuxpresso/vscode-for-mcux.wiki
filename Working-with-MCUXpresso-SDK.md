@@ -69,6 +69,18 @@ In comparison, for MCUXpresso SDK 24.12 version or newer, "Repository" and "Free
 
 ## Component management
 
+### SDK version 24.12 or newer
+
+When using SDK with version 24.12 or newer, component management is done using Kconfig configuration files. This can be easily controlled by using Kconfig graphical interface. To open Kconfig graphical interface go to the context menu of the project and select "Open Kconfig GUI Configuration" under the "Configure" group.
+
+![SDK open kernel configuration](./pictures/nxp-sdk-open-kernel_configuration.png)
+
+This will open guiconfig tool that allows selection on the available components.
+
+![SDK Kconfig interface](./pictures/nxp-sdk-kconfig.png)
+
+### SDK version 2.16 or older
+
 Each project has a "Manage Components" option for viewing and managing all MCUXpresso SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects context menu under the "Configure" group options.
 
 ![Manage components](./pictures/nxp-manage-components.png)

@@ -6,6 +6,8 @@ SVD files (provided by an SDK) include knowledge of an MCU’s peripheral set, w
 
 In this view each peripheral is listed along with its value, base address, access, and a brief description. The view also exposes the inner peripheral registers and offers bit field enumerations to greatly simplify both reading existing configurations and setting new values.
 
+A **Refresh** button is available in the top right corner for re-reading the memory values from the target.
+
 ![Peripheral Register View Modifying Bit Field Value](./pictures/nxp-peripherals-view-field-select.png)
 
 >**Note:** When an MCU powers up, many peripherals will be unavailable because they are unpowered/not clocked. Attempting to access a peripheral in this state will result in failure, and the peripheral view will simply display "???" as the value.

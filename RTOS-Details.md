@@ -15,6 +15,7 @@ Once the RTOS type is detected, the RTOS threads/tasks are displayed in a table,
 - Hover over each cell and header to get more information.
 - Color rows by task/thread state.
 - Display warning icons when missing certain RTOS configurations. The warning icons can be hovered for more help on how to solve the issue.
+- Refresh button in the top right corner for re-reading the data from the target's memory.
 
 ## FreeRTOS
 

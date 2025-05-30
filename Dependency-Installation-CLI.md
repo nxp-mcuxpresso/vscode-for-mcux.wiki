@@ -19,6 +19,9 @@ Options:
 * <code>-a, --all</code> - install all packages available.
 * <code>-p, --packages <packages...></code> - install one or more packages.
 * <code>-c, --components <components...></code> - install one or more components.
+* <code>-d, --dump [file]</code> - export the installation log using json format.The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify components installation status. In the file, there are two details provided:
+    * envUpdate: marked as true when the MCUXpresso Installer added the component to the user's PATH
+    * exitCode: represents the installation status, 0 for success, non-zero integer for failure with corresponding error code.
 
 ![MCUXpresso Installer - Install Packages and Components](./pictures/nxp-installer-cli-install.png)
 
@@ -31,6 +34,7 @@ Options:
 * <code>-a, --all</code> - list all packages and the status of components.
 * <code>-p, --packages <packages...></code> - this option has the possibility to see updates only for some packages.
 * <code>-c, --components <components...></code> - this option has the possibility to see updates only for some components.
+* <code>-d, --data</code> - list the data from yaml files which contains the relation between packages and components
 
 ![MCUXpresso Installer - List Packages and Components](./pictures/nxp-installer-cli-list.png)
 * <code>-e, --export [path]</code> - export the version report using json format. The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify packages and components status. In the file, there are multiple details provided:

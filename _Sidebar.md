@@ -4,6 +4,7 @@
   <summary>Dependency Installation</summary>
 
 * [MCUXpresso Installer](Dependency-Installation)
+* [[MCUXpresso Installer Integration]]
 * [Command line for MCUXpresso Installer](Dependency-Installation-CLI)
 * [[Offline Installation]]
 * [[Installer Update]]

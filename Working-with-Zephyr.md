@@ -53,18 +53,6 @@ To enable or disable Sysbuild, go to the context menu of the project, select "Se
 
 ![Zephyr Set Sysbuild options](./pictures/nxp-zephyr-set-sysbuild-options.png)
 
-To change the Sysbuild domain, go to the context menu of the project and select "Set Sysbuild Domain" under the "Configure" group. This command can be used only when Sysbuild is enabled.
-
-![Zephyr Set Sysbuild Domain](./pictures/nxp-zephyr-set-sysbuild-domain.png)
-
-If the project is newly created and was not built, the command opens "mcuxpresso-tools.json" file and highlights the domain setting. You can manually edit the file and set the desired Sysbuild domain.
-
-If the project is built and "domains.yaml" file exists, the command suggests a list of available Sysbuild domains. You can select the desired value from the displayed options.
-
-![Zephyr Set Sysbuild Domain options](./pictures/nxp-zephyr-set-sysbuild-domain-options.png)
-
-If the Sysbuild domain is not set, the extension selects the default Sysbuild domain from "domains.yaml" file.
-
 ## DEVICE TREE View
 
 Once a project is built, simply select *DEVICE TREE* from main's MCUXpresso extension view and press *Refresh*. This will create a full tree of nodes, with the ability to open the source once a node is selected.
@@ -79,7 +67,7 @@ Zephyr kernel configuration can be changed by editing zephyr/.config in the appl
 
 ![Zephyr open kernel configuration](./pictures/nxp-zephyr-open-kernel_configuration.png)
 
-To open Kconfig graphical interface go to the context menu of the project and select "Open Zephyr Kernel Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the Kconfig interface.
+To open Kconfig graphical interface go to the context menu of the project and select "Open Kconfig GUI Configuration" under the "Configure" group. If the project is newly created and the build directory doesn't exist it will be created before opening the Kconfig interface.
 
 ![Zephyr Kconfig interface](./pictures/nxp-zephyr-kconfig.png)
 
