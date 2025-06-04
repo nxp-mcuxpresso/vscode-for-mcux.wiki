@@ -157,6 +157,9 @@ If multiple zap files are found, please select which zap file to be opened with 
 
 ![Zap tool](./pictures/nxp-matter-zap-tool.png)
 
+If the zap file will be modified, the corresponding matter file will be automatically regenerated at build time as a pre-build step. 
+
+![Zap tool](./pictures/nxp-matter-regenerate-matter-file.png)
 
 ## Troubleshooting
 

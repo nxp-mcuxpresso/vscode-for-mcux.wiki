@@ -24,10 +24,6 @@ By default, "west.yml" manifest file is used to import, if other manifest file i
 
 ![Install manifest SDK](./pictures/nxp-sdk-manifest.png)
 
->**Note:** In order to speed up the import process, the default operation does not clone entire examples content but only names in order to offer to the user the possibility to select them. The example sources are then downloaded only when a specific example template is used to create a project. Still, if you want a full download from the beginning (keep in mind that this will take an increased amount of time) just select *Clone all examples* checkbox.
-
-![Clone examples](./pictures/nxp-import-sdk-clone.png)
-
 ## Import standalone MCUXpresso SDK zip archive
 
 Another possibility is to install an MCUXpresso SDK from a zip archive (Downloaded from *[MCUXpresso.NXP.com](https://mcuxpresso.nxp.com/en/welcome)*).
