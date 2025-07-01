@@ -82,23 +82,15 @@ Issues regarding the **python-tk** (python3-tk) library can occur on systems whe
 ## Recommended solutions
 ### 1. For APT-based systems (Ubuntu)
 - Open a **terminal** window
-- Install the **python3-tk** library:
-<code>
-  <br> sudo apt update
-  <br> sudo apt install python3-tk
-</code>
-- Verify the installation:
-<code> 
-  <br> python3 -m tkinter
-</code>
+- Install the **python3-tk** library:\
+  `sudo apt update`\
+  `sudo apt install python3-tk`
+- Verify the installation:\
+  `python3 -m tkinter`
 
 ### 2. For Homebrew-based systems (macOS)
 - Open a **terminal** window
-- Install the **python-tk** library for your installed **Python version** (e.g. 3.10, 3.13):
-<code>
-  <br> brew install python-tk@`<VERSION>`
-</code>
-- Verify the installation:
-<code> 
-  <br> python3 -m tkinter 
-</code>
+- Install the **python-tk** library for your installed **Python version** (e.g. 3.10, 3.13):\
+  `brew install python-tk@<VERSION>`
+- Verify the installation:\
+  `python3 -m tkinter`

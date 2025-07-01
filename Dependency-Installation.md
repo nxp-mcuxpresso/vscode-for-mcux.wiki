@@ -66,6 +66,7 @@ The detailed panel is shown when the user clicks "Show details", and hidden when
 - **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications. Pip, west and other Python requirements are installed in a Python virtual environment located on:
     - Windows: %userprofile%/.mcuxpressotools/.venv
     - Linux and macOS: $HOME/.mcuxpressotools/.venv
+- **Matter Developer** - includes the necessary components that must be installed to set up a development environment for [**Matter**](https://project-chip.github.io/connectedhomeip-doc/index.html) applications.
 
 The steps performed by the Installer to create a development environment for Zephyr can be manually run:
 
@@ -161,7 +162,6 @@ macOS:
         wget https://github.com/zephyrproject-rtos/zephyr/tree/<revision>/scripts/requirements-run-test.txt
         pip install -r ./requirements.txt
     ```
-- **Matter Developer** - includes the necessary components that must be installed to set up a development environment for [**Matter**](https://project-chip.github.io/connectedhomeip-doc/index.html) applications.
 
 ## ARM components:
 - [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
@@ -230,7 +230,7 @@ All operations are also available as keyboard shortcuts:
 The **Undo latest installation** feature offers the possibility to automatically revert the components installed during the latest installation process.
 
 >**Revert** : Completely uninstall the specified component, maintaining the older versions of the component, which already existed prior to the latest installation process.\
-The components able to maintain the older version are the ones installed under the `%USERPROFILE%(or $HOME on Unix systems)/.mcuxpressotools/.venv` location (such as *ARM GNU Toolchain*, *CMake*), or standalone tools which have individual installation locations for each version (such as *LinkServer*, *MCUXpresso Config Tools*).\
+The components able to maintain the older version are the ones installed under the `%USERPROFILE%(or $HOME on Unix systems)/.mcuxpressotools` location (such as *ARM GNU Toolchain*, *CMake*), or standalone tools which have individual installation locations for each version (such as *LinkServer*, *MCUXpresso Config Tools*).\
 Global components or components which have a single location which is overwritten upon version update (such as *Git*, *7-Zip*, *PEMicro*) cannot maintain the previously installed version upon uninstall.\
 <br>The **PATH** environment variable is also returned to its value prior to the latest installation process, if applicable.
 
