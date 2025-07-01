@@ -18,4 +18,4 @@ cm33_core0/s is linked to cm33_core0/ns
 
 ### TrustZone projects
 
-For more details on TrustZone projects using MCUXPresso SDK follow [TrustZone Examples on LPC55S6x and MCUXPresso SDK](TrustZone-Examples-on-LPC55S6x-and-MCUXPresso-SDK) reference guide.
+For more details on TrustZone projects using MCUXpresso SDK follow [TrustZone Examples on LPC55S6x and MCUXpresso SDK](TrustZone-Examples-on-LPC55S6x-and-MCUXpresso-SDK) reference guide.

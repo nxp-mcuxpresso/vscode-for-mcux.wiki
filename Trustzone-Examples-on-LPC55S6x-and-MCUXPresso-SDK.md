@@ -51,11 +51,6 @@ Once imported, the PROJECT view contains the projects as expected.
 
 ### Memory Configuration
  
-
-The memory allocation of each project can be seen in the Memory node of each project in the PROJECTS view. From here you can see the input memory ranges set (for each project):
-
-![TrustZone Project View](./pictures/nxp-tz-memoryconfiguration.png) 
-
 Apart from the veneer table, these projects can be considered as separate entities and must have non overlapping memory regions.
 
 **Secure**: A feature of the address space security is that the setting of address bit 28 signifies a secure location (odd numbers in the most significant nibble).

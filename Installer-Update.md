@@ -1,7 +1,5 @@
 The installer is able to self-update whenever a new version is available. The update status can be checked in the toolbar of the application, in the top right corner.
 
->**Note:** Self-update is not currently supported on macOS.
-
 >**Note:** This update is different from components update. Components updates will be silently installed until a new version of the Installer is available. In order to continue to get components update, it is necessary to update the Installer to the latest version, using this feature. Once updated, components updates will resume.
 
 
@@ -31,7 +29,7 @@ Clicking on the update button will fetch the newest available version of the Ins
 
 ![Updating](./pictures/nxp-installer-updating-button.png)
 
-The icon will show a pulsing orange indicator and the tooltip will show the message **"Updating"**. Opening the update menu will display the same message.
+The icon will show a pulsing blue indicator and the tooltip will show the message **"Updates are installed and will be applied after application restart"**. Opening the update menu will display the same message.
 
 ![Update menu](./pictures/nxp-installer-updating-menu.png)
 

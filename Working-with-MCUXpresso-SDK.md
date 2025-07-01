@@ -208,4 +208,13 @@ A quick pick will open with the list of packages for the current device.
 
 ![Select package](./pictures/nxp-select-package.png)
 
+## Project Integrated Terminal
+
+Open MCUXpresso Terminal specific for the project using project menu -> Open in Integrated Terminal.
+
+The opened MCUXpresso terminal will will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug software probes).
+Example command to build the project appears in green. The command is constructed specific for the project and it can be used as is for a quick west build.
+
+![Build in terminal](./pictures/nxp-terminal-mcuxsdk-build-project.png)
+
 [home](Home)

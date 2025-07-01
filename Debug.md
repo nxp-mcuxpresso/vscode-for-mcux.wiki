@@ -29,7 +29,7 @@ From this point onwards, one of the debug solutions mentioned above controls the
  - GUI Flash Programmer.
 
 >**Note:** In addition, MCUXpresso for VS Code dynamically manages each debug solution's connection requirements allowing multiple sessions to be started without conflict. For debug of multicore MCUs, refer to the section
-[Debugging a multicore application](Multicore-Examples-on-LPC55S6x-and-MCUXPresso-SDK#debugging-a-multicore-application). It is important to note that certain operations such as the handling of features via Launch configurations may be different for each debug solution. Furthermore, advanced debug features and capabilities may vary between solutions and even similar features may appear different within the MCUXpresso for VS Code extension. PEmicro and SEGGER debug solutions also provide several advanced features. Find details at their respective web sites.
+[Debugging a multicore application](Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK#debugging-a-multicore-application). It is important to note that certain operations such as the handling of features via Launch configurations may be different for each debug solution. Furthermore, advanced debug features and capabilities may vary between solutions and even similar features may appear different within the MCUXpresso for VS Code extension. PEmicro and SEGGER debug solutions also provide several advanced features. Find details at their respective web sites.
 
 ## An introduction to launch configuration files
 

@@ -8,6 +8,7 @@
 * [Command line for MCUXpresso Installer](Dependency-Installation-CLI)
 * [[Offline Installation]]
 * [[Installer Update]]
+* [Troubleshooting](MCUXpresso-Installer-Troubleshooting)
 </details>
 
 <details open>
@@ -89,7 +90,8 @@
 * [Getting Started with MIMXRT1060-EVK](Training-Getting-Started-RT1060)
 * [[Training Zephyr Getting Started]]
 * [[TrustZone Examples on LPC55S6x and MCUXpresso SDK]]
-* [[Multicore Examples on LPC55S6x and MCUXpresso SDK]]
+* [[Multicore Examples on LPC55S6x and MCUXpresso SDK 2.x]]
+* [[Multicore Examples on LPC55S6x and MCUXpresso SDK 24.12]]
 * [[SDRAM Examples on RT1060 and MCUXpresso SDK]]
 * [[Getting Started with MCX using Application Code Hub]]
 * [AN14120: Debugging Cortex-M on i.MX 8M, i.MX 8ULP, and i.MX 93](https://docs.nxp.com/bundle/AN14120/page/topics/introduction.html)

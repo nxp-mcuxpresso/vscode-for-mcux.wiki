@@ -4,6 +4,10 @@ The MCUXpresso Installer tool offers command-line support for installing availab
 * <code>-h, --help</code>
 * Display help for commands.
 
+## Check updates command
+* <code>--check-updates</code>
+* Check if MCUXpresso Installer has updates.
+
 ## Version command
 * <code>-v, --version</code>
 * Display the application version.
@@ -22,8 +26,10 @@ Options:
 * <code>-d, --dump [file]</code> - export the installation log using json format.The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify components installation status. In the file, there are two details provided:
     * envUpdate: marked as true when the MCUXpresso Installer added the component to the user's PATH
     * exitCode: represents the installation status, 0 for success, non-zero integer for failure with corresponding error code.
+* <code>--undo</code> - undo the latest components installation
 
 ![MCUXpresso Installer - Install Packages and Components](./pictures/nxp-installer-cli-install.png)
+![MCUXpresso Installer - Install Packages and Components](./pictures/nxp-installer-cli-undo.png)
 
 ## List command 
  * <code>list | l</code>

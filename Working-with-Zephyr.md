@@ -114,4 +114,40 @@ Additional CMake arguments not present in the Build Configuration options can be
 
 ![Zephyr Change Add Extra CMake Args](./pictures/nxp-zephyr-cmake-extra-args.png)
 
+## Using Out-of-Tree Boards
+
+If the board you are developing is not supported by Zephyr, you can still use it without modifying the Zephyr source tree (out-of-tree board definition).
+
+To work with your defined out-of-tree board(s), you have two options:
+
+- **Set the BOARD_ROOT Environment Variable**:
+Add the path to your custom board directory to the BOARD_ROOT environment variable. 
+
+- **Associate the out-of-tree board Location via the Zephyr Repository View**:
+In your development environment, open the context menu for your Zephyr repository entry in the Repository View, then select "Associate Out-of-Tree Board Location". 
+
+![Zephyr associate out-of-tree boards](./pictures/nxp-zephyr-associate-out-of-tree.png)
+
+Type or browse to the location of your custom boards directory.
+Once the out-of-tree boards location is added, it will appear under your Zephyr repository in the Repository View. 
+
+![Zephyr out-of-tree-boards-entry](./pictures/nxp-zephyr-out-of-tree-entry.png)
+
+You can add multiple out-of-tree boards locations, and remove them as needed. To remove an out-of-tree board location: go to the repository view, select the out-of-tree board entry, open its context menu then click the "Remove Out-of-Tree board Location".
+
+If addded as out-of-tree boards, your custom boards should now be visible:
+- When importing a new example from your repository.
+- When changing the board for an existing project.
+
+![Zephyr Change Add Extra CMake Args](./pictures/nxp-zephyr-custom-boards.png)
+
+## Project Integrated Terminal
+
+Open MCUXpresso Terminal specific for the project using project menu -> Open in Integrated Terminal.
+
+The opened MCUXpresso terminal will will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug software probes).
+Example command to build the project appears in green. The command is constructed specific for the project and it can be used as is for a quick west build.
+
+![Build in terminal](./pictures/nxp-terminal-zephyr-build-project.png)
+
 [home](Home)

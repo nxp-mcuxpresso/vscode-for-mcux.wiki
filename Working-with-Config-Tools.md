@@ -28,7 +28,7 @@ For further details on using the Config Tools please refer to the [Desktop Confi
 
 The following steps describe how to modify pins or clocks configuration in the projects based on the west tool build system available via SDK GitHub repository.
 
-1. Launch the standalone MCUXPresso Config Tools desktop application.
+1. Launch the standalone MCUXpresso Config Tools desktop application.
 2. Click on the `Cancel` button in the Start development dialog
 3. Select `File > Import...` menu command and select `Import Source` option
 

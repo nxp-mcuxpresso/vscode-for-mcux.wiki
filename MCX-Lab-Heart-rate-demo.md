@@ -63,7 +63,7 @@ Select the **mcuxpresso** project listed at the top of the VS Code window below 
 
 9. Choose a Toolchain  
 The last selection is to identify the Compiler toolchain to be used for the project.  GCC will be used for this project.  
-Select **Arm GNU Toolchain 12.3.Rel1** (Or latest version available from MCUXpresso Installer prework)  The scan may locate Compilers associated with MCUXPresso IDE.  Verify the path and version between listed compilers.
+Select **Arm GNU Toolchain 12.3.Rel1** (Or latest version available from MCUXpresso Installer prework)  The scan may locate Compilers associated with MCUXpresso IDE.  Verify the path and version between listed compilers.
 ![ACH Choose a Toolchain](./pictures/mcx-gs-heartrate-1-select-toolchain.png)
 
 At this time the wizard completes importing the project into the workspace.  

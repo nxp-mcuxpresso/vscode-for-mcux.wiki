@@ -2,7 +2,7 @@ Matter (previously known as Project CHIP) is a new single, unified, application-
 
 The purpose of this extension is to provide a full development flow experience, starting from installing tools, source repository, capability to create and manage projects, build and debug applications.
 
-All functionalities described below have been tested using the NXP downstream Matter repository, version 1.4.0.0 or higher.
+All functionalities described below have been tested using the NXP downstream Matter repository, version 1.4.0.2 or higher.
 
 Matter is supported on Windows, Linux, and macOS.
 
@@ -26,7 +26,11 @@ The default revision from the remote repository is selected. If another revision
 
 ![ImportRemoteRevision](./pictures/nxp-matter-import-repo-select-revision.png)
 
-After the repository is cloned, the extension will set up the environment by running the necessary scripts, first the checkout submodules script and then the Bootstrap script.
+After the repository is cloned, the extension will set up the environment by running the necessary scripts, first the checkout submodules script, then the update MCUX SDK script and finally the Bootstrap script.
+
+![SubmodulesTask](./pictures/nxp-matter-submodules-task.png)
+
+![UpdateSdkTask](./pictures/nxp-matter-update-sdk-task.png)
 
 ![BootstrapTask](./pictures/nxp-matter-run-bootstrap-task.png)
 
@@ -59,7 +63,7 @@ Once the project is created, it is added in PROJECTS view.
 
 ## Build project
 
-Matter projects are built using GN build system, the default Matter build system.
+Matter projects are built using CMake build system.
 
 ### Build configuration
 
@@ -71,27 +75,13 @@ Open *Build Configuration* view and fill the required fields:
 
 - **Name** - specify a desired build configuration name.
 - **Build Directory** - specify a desired build directory name, location relative to the project path.
-- **Target** - select a desired target from the provided list of supported targets. According to the selected option, additional GN arguments are passed to the build system. These options are embedded in the Matter framework.
-- **Linked SDK Path** - specify the location of the SDK.
-- **GN Extra Args** - specify additional GN args.
-
->**Note:** Linked SDK Path and GN Extra Args fields are optional. When the user does not provide a location for the linked SDK, the default one (which is located in the Matter repository) is used.
+- **CMake Extra Args** - specify additional CMake args.
 
 ### Build command
 
 Use the *Build Selected* button to start building the project.
 
 ![BuildProject](./pictures/nxp-matter-build-button.png)
-
-If the SDK for the used target could not be detected because it was not already cloned and could not be found at its default location, the extension will allow the user to clone it from NXP GitHub.
-
-![CloneSDK](./pictures/nxp-matter-clone-sdk.png)
-
-A custom SDK path can also be set using the *Linked SDK* build configuration option.
-
-![Build configurations view options](./pictures/nxp-matter-build-config-all-options.png)
-
-After the SDK is detected (provided by user or cloned from GitHub at the default location), the extension starts building the project.
 
 ![BuildTask](./pictures/nxp-matter-build-task.png)
 
@@ -108,24 +98,6 @@ Quick access links to program the flash or to fully erase the flash are availabl
 For more detailed instructions see [Flash NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash).
 
 ## Debug
-
-### Pre flash actions option
-The extension can automatically run the pre flash actions specific to the used platform only when debugging a project if the user sets the *skipPreflashActions* option from *launch.json* file to false. By default, the execution of the pre flash scripts is disabled and the user must enable it when needed.
-
-![FlashPreFlashOption](./pictures/nxp-matter-pre-flash-actions-option.png)
-
-The pre flash scripts are located in the Matter metadata repository. Some examples of pre flash actions are: loading factory data, loading a secondary stage bootloader (SSBL), loading radio firmware (NBU), writing image directories needed by SSBL.
->**Note:** The Matter metadata repository is located inside the Matter repository in *matter-vscode-for-mcux* directory.
-
-The board must be in ISP in order to successfully execute the pre flash scripts.
-
-![FlashPreFlashISP](./pictures/nxp-matter-pre-flash-isp-mode.png)
-
-After following the above steps to place the board in ISP mode, try to execute the pre flash scripts again:
-
-![FlashPreFlashISP](./pictures/nxp-matter-pre-flash-output.png)
-
-After executing the pre flash scripts, it is recommended to set *skipPreflashActions" option to its initial "true" value, as after reset, the board is no longer in ISP mode so subsequent pre flash trials might fail.
 
 ### Debug project command
 Use the *Debug* button to start debugging the project.
@@ -160,6 +132,23 @@ If multiple zap files are found, please select which zap file to be opened with 
 If the zap file will be modified, the corresponding matter file will be automatically regenerated at build time as a pre-build step. 
 
 ![Zap tool](./pictures/nxp-matter-regenerate-matter-file.png)
+
+## Kernel Configuration (guiconfig)
+
+To open Kernel Configuration Tool go to the context menu of the project and select "Open Kconfig GUI Configuration" under the "Configure" group.
+
+![Guiconfig command](./pictures/nxp-matter-guiconfig-command.png)
+
+![Guiconfig tool](./pictures/nxp-matter-guiconfig.png)
+
+## Project Integrated Terminal
+
+Open MCUXpresso Terminal specific for the project using project menu -> Open in Integrated Terminal.
+
+The opened MCUXpresso terminal will will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug software probes).
+Example command to build the project appears in green. The command is constructed specific for the project and it can be used as is for a quick west build.
+
+![Build in terminal](./pictures/nxp-terminal-matter-build-project.png)
 
 ## Troubleshooting
 
