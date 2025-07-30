@@ -13,12 +13,12 @@ These labs are written for the evaluation board listed below.  However, these la
 # Zephyr Lab Guides with VS Code
 
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code:
-* Lab 0: [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md)
-* Lab 1: [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World.md)
-* Lab 2: [Zephyr Lab RT1060 Kconfig](./Zephyr-Lab-RT1060-Kconfig.md)
-* Lab 3: [Zephyr Lab RT1060 Debug](./Zephyr-Lab-RT1060-Debug.md)
-* Lab 4: [Zephyr Lab RT1060 Devicetree](./Zephyr-Lab-RT1060-Devicetree.md)
-* Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace.md)
+* Lab 0: [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation)
+* Lab 1: [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World)
+* Lab 2: [Zephyr Lab RT1060 Kconfig](./Zephyr-Lab-RT1060-Kconfig)
+* Lab 3: [Zephyr Lab RT1060 Debug](./Zephyr-Lab-RT1060-Debug)
+* Lab 4: [Zephyr Lab RT1060 Devicetree](./Zephyr-Lab-RT1060-Devicetree)
+* Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace)
 
 # Lab Notes
 
