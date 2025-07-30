@@ -32,7 +32,7 @@ For Zephyr application development, typically Kconfig options are set at the app
 ##  1. Changing a Kconfig symbol for an application
 First we will import a Zephyr sample application into VS Code, build it, explore the existing Kconfig symbols, and make a simple Kconfig change.  This section uses the *blinky* application, and will modify the application Kconfig in [prj.conf](https://github.com/zephyrproject-rtos/zephyr/blob/main/samples/basic/blinky/prj.conf).
 
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World.md).
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World).
     ![Import Zephyr Example](./pictures/training-zephyr-2-1-1.png)
     <br/>
 
@@ -310,4 +310,4 @@ This Kconfig lab is completed.  But the following steps will clean up the VS Cod
 -   Webinar with more Kconfig training: [Application Portability Made Easy With Zephyr OS and NXP](https://www.nxp.com/design/training/application-portability-made-easy-with-zephyr-os-and-nxp:TIP-APPLICATION-PORTABILITY-MADE-EASY-WITH-ZEPHYR)
 
 ---
-> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947.md)
+> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947)
