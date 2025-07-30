@@ -54,6 +54,7 @@ Zephyr development environment needs some host dependencies like: CMake, Python,
 <br/>
 
 4. After selecting the install options: **Zephyr Developer**, and **LinkServer**  click the **Install** button. The status bar at the bottom shows how the installation is progressing. 
+
 ![Installer for Zephyr](./pictures/training-zephyr-0-2-5.png)<br/>
 
 5.  Restart VS Code to enable the changes to environment variables.
