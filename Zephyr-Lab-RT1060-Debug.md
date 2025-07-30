@@ -10,7 +10,7 @@ In this lab, you will learn:
 In this lab, we will go through detailed steps to run the Zephyr *Synchronization* sample application on the RT1060 EVKB. The Debug lab includes steps to build/debug the application and details on debug tools/controls in VS Code. It also includes steps to enable thread awareness by setting up Kconfig symbols for the application example. We will take a closer look at key features like Thread status, Stack usage, Call Stack, Thread structure, and more.
 
 ## 1.  Import *Synchronization* application example 
-Follow the steps to import the example, similar to the steps in the [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World.md).
+Follow the steps to import the example, similar to the steps in the [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World).
 
 1.	To import the *synchronization* application from the Zephyr Repository, click **Import Example from Repository** in the Quickstart Panel.  
     ![Import Example](./pictures/training-zephyr-install-import-example.png)
@@ -28,7 +28,7 @@ Follow the steps to import the example, similar to the steps in the [Zephyr Lab 
         <br/>
  
 ##  2. Enable thread awareness and build the example
-To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [Zephyr Lab RT1060 Kconfig](./Zephyr-Lab-RT1060-Kconfig.md) guide.
+To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [Zephyr Lab RT1060 Kconfig](./Zephyr-Lab-RT1060-Kconfig) guide.
 
 3.	Add the following Kconfig symbols to the **prj.conf** file and save the file (Ctrl+S):
 
@@ -49,7 +49,7 @@ To enable thread awareness for debugging, we need to add specific Kconfig symbol
     ![Build Output Results](./pictures/training-zephyr-rt1060-debug-sync-built.png)
     <br/>
 
-To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md) guide and follow the steps to import the MCUXpresso SDK repository.
+To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation) guide and follow the steps to import the MCUXpresso SDK repository.
 
 5.	Switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
@@ -149,4 +149,4 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
 [RTOS Details View](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/RTOS-Details)
 
 ---
-> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Getting-Started-RT1060.md)
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Getting-Started-RT1060)
