@@ -2,14 +2,14 @@
 
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code:
 
-[Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md)
+[Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation)
 
-Detailed step-by-step guides for specific boards, including [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060.md) and [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947).  These board labs include the following guides:
+Detailed step-by-step guides for specific boards, including [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060) and [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947).  These board labs include the following guides:
   * Building the Hello World sample
   * Intro to Zephyr Lab Kconfig
   * Debugging with VS Code and Thread Awareness
   * Intro to Devicetree
-  * Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace.md)
+  * Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace)
 
 # Lab Notes
 
