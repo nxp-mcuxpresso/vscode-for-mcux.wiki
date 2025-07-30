@@ -300,7 +300,7 @@ This Kconfig lab is completed.  But the following steps will clean up the VS Cod
     <br/>
 
 43.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
-    ![Stop Serial Monitor](./pictures/training-zephyr-mcxn947-stop-serial-monitor.png)
+    ![Stop Serial Monitor](./pictures/Training-zephyr-mcxn947-stop-serial-monitor.png)
     <br/>
 
 # Additional Resources
