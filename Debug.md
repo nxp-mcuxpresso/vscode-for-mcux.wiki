@@ -57,6 +57,7 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | --------- | ---- | ----------- |
 | cwd | string | Current working directory for commands executed during launch. |
 | debugServerLogFile | string | Path to log file used by the GDB server. |
+| domain | string | Domain name from a multi-domain build system. |
 | executable | object &#124; string | Path to executable (and associated BIN/HEX files), used for debug symbols and program information. See also "executableLoadTypePriority", "extraLoadFiles" and "extraSymbolFiles". |
 | executable<br>.binary | object | Details about the BIN file associated to the ELF file. |
 | executable<br>.binary<br>.address | number | Base address used for loading the BIN file into target memory. |
@@ -69,12 +70,12 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | gdbClientExtraArgs | array | Additional arguments to passed to GDB command line client. |
 | gdbClientPath | string | Property used to override the GDB client path for a particular launch configuration. It must be the full path to the executable (or name of the executable if it is in your "PATH" environment variable). Note that other toolchain executables with the configured prefix must still be available. |
 | gdbInitCommands | string[] | Additional GDB commands to be executed at the start of the main launch sequence (right before attaching to target). |
-| gdbServerArgs | string[] | Initial arguments to pass to the GDB server. |
+| gdbServerArgs | string[] | Initial arguments to pass to the GDB server. If not specified, the debug adapter will compute all the required arguments so that the GDB server can connect with GDB, and also connect to the target. This attribute is deprecated in favor of probe-specific GDB server attributes. |
 | gdbServerConfigs | object | Debug probe specific configurations. See [Debug probe specific configurations](#debug-probe-specific-configurations) section below for all options. |
-| gdbServerCwd | string | Current working directory for GDB server. |
-| gdbServerExtraArgs | string[] | Additional arguments to pass to the GDB server. |
+| gdbServerCwd | string | Current working directory for GDB server. This attribute is deprecated in favor of probe-specific GDB server attributes. |
+| gdbServerExtraArgs | string[] | Additional arguments to pass to the GDB server. The extra arguments are appended to the list of arguments computed by the debug adapter or to the user-specified "gdbServerArgs". This attribute is deprecated in favor of probe-specific GDB server attributes. |
 | gdbServerLaunchTimeout | number | Launch timeout to be used by the GDB client when connecting to the GDB server. |
-| gdbServerPath | string | Property used to override the GDB server path for a particular launch configuration. It is the full path to the executable or name of executable if it is in your "PATH" environment variable. |
+| gdbServerPath | string | Property used to override the GDB server path for a particular launch configuration. It is the full path to the executable or name of executable if it is in your "PATH" environment variable. This attribute is deprecated in favor of probe-specific GDB server attributes. |
 | gdbServerTargetRemote | string | This can either be a "hostname:port" combination or path to a serial port. The appropriate GDB server type is not started in this case and the GDB client will connect to the remote target pointed by this attribute. |
 | isAttach | boolean | Whether to attach to target, instead of launch. |
 | liveWatch | object | Parameters for LIVE WATCH view configuration. It is currently supported only with J-Link debug probes. |
@@ -97,7 +98,6 @@ Debugger options are available in `.vscode/launch.json` file located in project'
 | showDevDebugOutput | string | Used to debug MCUXpresso debug adapter and also activate logging associated to active debug sessions. Prints all GDB responses to the DEBUG CONSOLE. "raw" prints GDB responses, "parsed" prints results after parsing, "both" prints both. "vscode" shows raw and VS Code interactions. |
 | showDevDebugTimestamps | boolean | Show timestamps when "showDevDebugOutput" is enabled. |
 | skipBuildBeforeDebug | boolean | Whether to skip automatic build before initiating a debug session. |
-| skipPreFlashActions | boolean | Whether pre-flash actions should be skipped. |
 | stopAfterReset | boolean | Applies to launch/restart/reset, halt debugger after a reset. Ignored if "stopAtSymbol" is used. |
 | stopAtSymbol | string | Applies to launch/restart/reset. If enabled, the debugger will run until the start of the given symbol. |
 | svdPath | string | Path to SVD file containing registers/peripherals definition. |
@@ -118,6 +118,11 @@ The options currently available are as follows:
     - `cachelib` : Cachelib to use for the current core.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
+    - `gdbServerPath` : Path to the LinkServer GDB server.
+    - `gdbServerArgs` : Initial arguments to pass to the LinkServer GDB server. If not specified, the debug adapter will compute all the required arguments so that the LinkServer GDB server can connect with GDB, and also connect to the target.
+    - `gdbServerExtraArgs` : Additional arguments to pass to the LinkServer GDB server. The extra arguments are appended to the list of arguments computed by the debug adapter or to the user-specified "gdbServerArgs".
+    - `gdbServerCwd` : Current working directory for LinkServer GDB server.
+    - `gdbServerLaunchTimeout` : Launch timeout to be used by the GDB client when connecting to the LinkServer GDB server.
 - `pemicro` :
     - `device` : Device name.
     - `core` : Core index.
@@ -125,6 +130,11 @@ The options currently available are as follows:
     - `usejtag` : Sets the communication style to JTAG. Defaults to false.
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
+    - `gdbServerPath` : Path to the PEmicro GDB server.
+    - `gdbServerArgs` : Initial arguments to pass to the PEmicro GDB server. If not specified, the debug adapter will compute all the required arguments so that the PEmicro GDB server can connect with GDB, and also connect to the target.
+    - `gdbServerExtraArgs` : Additional arguments to pass to the PEmicro GDB server. The extra arguments are appended to the list of arguments computed by the debug adapter or to the user-specified "gdbServerArgs".
+    - `gdbServerCwd` : Current working directory for PEmicro GDB server.
+    - `gdbServerLaunchTimeout` : Launch timeout to be used by the GDB client when connecting to the PEmicro GDB server.
 - `segger` :
     - `device` : Device name.
     - `interface` : Target interface. Defaults to SWD.
@@ -135,6 +145,11 @@ The options currently available are as follows:
     - `gdbPort` : GDB server port.
     - `semihostPort` : Semihosting telnet port.
     - `swoPort` : SWO port.
+    - `gdbServerPath` : Path to the J-Link GDB server.
+    - `gdbServerArgs` : Initial arguments to pass to the J-Link GDB server. If not specified, the debug adapter will compute all the required arguments so that the J-Link GDB server can connect with GDB, and also connect to the target.
+    - `gdbServerExtraArgs` : Additional arguments to pass to the J-Link GDB server. The extra arguments are appended to the list of arguments computed by the debug adapter or to the user-specified "gdbServerArgs".
+    - `gdbServerCwd` : Current working directory for J-Link GDB server.
+    - `gdbServerLaunchTimeout` : Launch timeout to be used by the GDB client when connecting to the J-Link GDB server.
 
 ## Debug a project
 

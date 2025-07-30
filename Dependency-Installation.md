@@ -166,6 +166,8 @@ macOS:
 ## ARM components:
 - [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
 - **Standalone Toolchain Add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
+>**Note:** Multiple versions of [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) and **Standalone Toolchain Add-ons** are available to download and install.\
+The latest version of the **ARM Components** is available on all operating systems, while version 13.2 is unavailable on **Ubuntu 24.04** due to missing system dependencies.
 
 ## Debug probes software:
 - [**LinkServer**](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER) - GDB server and low level debug utilities for NXP debug probes.

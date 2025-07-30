@@ -30,4 +30,4 @@ If files have been modified in the local repo, VS Code can revert these using th
 
 Now the workspace has been reset to its starting point.
 
-> Lab completed.  Return to the Zephyr Labs Overview [[Training Zephyr Getting Started]]
+> Lab completed.  Return to the Zephyr Labs Overview [Training Zephyr Getting Started](./Training-Zephyr-Getting-Started.md)

@@ -205,8 +205,6 @@ These errors affect the ability to debug the application even in normal working 
 You can easily avoid the invalid memory reads by adding `#define configTASK_RETURN_ADDRESS 0` in the `FreeRTOSConfig.h` file.
 However, this change disables the ability to catch inadvertent task returns offered by `prvTaskExitError()`.
 
-> **Note:** For west-based MCUXpresso SDK 24.12 or newer, append `add_compile_definitions(configTASK_RETURN_ADDRESS=0)` to `CMakeLists.txt` from the project folder.
-
 A more advanced solution, which still maintains the advantage of being able to catch such programming errors, is to use a custom function designed to allow GDB to unwind the stack correctly by adding the following lines:
 
 In `FreeRTOSConfig.h`:
@@ -224,6 +222,9 @@ __attribute__((naked)) void taskReturnCatcher() {
     while(1);
 }
 ```
+
+> **Note:** For west-based MCUXpresso SDK 24.12 or newer, the `FreeRTOSConfig.h` header file is not included in the imported project. Instead, create a `FreeRTOSConfig_frag.h` header file in the project's folder and add to it the definitions mentioned above. For this file to be included in the build process, append the following line to `prj.conf`: `CONFIG_FREERTOS_USE_CUSTOM_CONFIG_FRAGMENT=y`. If `prj.conf` does not exist, create it in the project's folder.
+
 
 ## Disassembly
 

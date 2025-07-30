@@ -91,7 +91,7 @@ The semihosting port can be configured for each individual probe type using `gdb
 
 In a multicore debug scenario, a debug session must be started for each core individually. The primary core should be debugged first. The active debug session can be switched using the drop-down next to the debug bar, or directly from the CALL STACK view.
 
-For more details see [Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK](Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK).
+For more details see [Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK 24.12](Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK-24.12) for MCUXpresso SDK 24.12 or newer GitHub based applications or [Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK 2.x](Multicore-Examples-on-LPC55S6x-and-MCUXpresso-SDK-2.x) for projects using standalone SDKs or older versions of the MCUXpresso GitHub SDK.
 
 ![Debug Sessions in Callstack](./pictures/nxp-debug-sessions-bar.png)
 

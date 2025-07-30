@@ -123,6 +123,12 @@ Once the project is created, the toolchain selection is preserved in project set
 
 From this point, the toolchain can be manually updated in this json file or using the *MCUXpresso for VS Code: Add/update build tool* from the command palette.
 
+## Rename project
+
+You can rename a project in MCUXpresso for VS Code by right-clicking the project and selecting 'Project -> Rename Project' from the context menu and updating the project name in the quick input dialog.
+
+![Rename Project](./pictures/mcx-project-rename.png)
+
 ## Variables Reference
 
 Variable substitution is supported in mcuxpresso-tools.json for defining paths (like: toolchainPath, sdk.path).
