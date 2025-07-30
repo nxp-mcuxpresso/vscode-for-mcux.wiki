@@ -1,6 +1,6 @@
 # Recommended Zephyr Revision
 
-Importing the Zephyr repository during the Installation steps, we  recommend starting with the latest Zephyr release.  The Repository Importer tool will default to the latest Zephyr release.  For more details, see [Zephyr Revision](./Zephyr-Lab-Installation-and-Preparation.md#Zephyr-Revision).
+Importing the Zephyr repository during the Installation steps, we  recommend starting with the latest Zephyr release.  The Repository Importer tool will default to the latest Zephyr release.  For more details, see [Zephyr Revision](./Zephyr-Lab-Installation-and-Preparation#Zephyr-Revision).
 
 # Hardware Requirements
 
@@ -14,12 +14,12 @@ These labs are written for the evaluation board listed below.  However, these la
 # Zephyr Lab Guides with VS Code
 
 This set of lab guides provide detailed steps to get started with Zephyr and the MCUXpresso extension for VS Code using the FRDM-MCXN947 board:
-* Lab 0: [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md)
-* Lab 1: [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World.md)
-* Lab 2: [Zephyr Lab MCXN947 Kconfig](./Zephyr-Lab-MCXN947-Kconfig.md)
-* Lab 3: [Zephyr Lab MCXN947 Debug](./Zephyr-Lab-MCXN947-Debug.md)
-* Lab 4: [Zephyr Lab MCXN947 Devicetree](./Zephyr-Lab-MCXN947-Devicetree.md)
-* Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace.md)
+* Lab 0: [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation)
+* Lab 1: [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World)
+* Lab 2: [Zephyr Lab MCXN947 Kconfig](./Zephyr-Lab-MCXN947-Kconfig)
+* Lab 3: [Zephyr Lab MCXN947 Debug](./Zephyr-Lab-MCXN947-Debug)
+* Lab 4: [Zephyr Lab MCXN947 Devicetree](./Zephyr-Lab-MCXN947-Devicetree)
+* Lab Appendix: [Zephyr Lab Revert Workspace](./Zephyr-Lab-Revert-Workspace)
 
 # Lab Notes
 
