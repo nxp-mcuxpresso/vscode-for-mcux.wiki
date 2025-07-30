@@ -50,7 +50,7 @@ First we will import the Zephyr *button* sample application into VS Code, build 
 
 This lab focuses on using the Devicetree Viewer included in the MCUXpresso extension.  The Viewer enables a user to confirm the settings in the devicetree, and help find the source that specifies those settings.  There is another option to confirm the devicetree without the Viewer.  When an application is built, the tools generate a file `zephyr.dts` which lists the final merged devicetree used during that build.  The build generates a build folder, and this file is located at `<build path>/zephyr/zephyr.dts`.
 
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World.md).
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World).
     ![Import Repository](./pictures/training-zephyr-install-import-example.png)
     <br/>
 
@@ -326,4 +326,4 @@ This Devicetree lab has completed.  But the following steps will clean up the VS
 Webinar with more Devicetree training: [Application Portability Made Easy With Zephyr OS and NXP](https://www.nxp.com/design/training/application-portability-made-easy-with-zephyr-os-and-nxp:TIP-APPLICATION-PORTABILITY-MADE-EASY-WITH-ZEPHYR)   
 
 ---
-> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947.md)
+> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947)
