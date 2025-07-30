@@ -8,7 +8,8 @@ These labs are written for the evaluation board listed below.  However, these la
 * [FRDM-MCXN947](https://www.nxp.com/design/design-center/development-boards-and-designs/general-purpose-mcus/frdm-development-board-for-mcx-n94-n54-mcus:FRDM-MCXN947)
 * USB Type-C cable
 * This board integrates an on-board debugger, and the labs are written to use this debugger with the default MCU-Link CMSIS-DAP debug probe.
-![FRDM-MCXN947](./pictures/Training-FRDM-MCXN947.png)
+
+    ![FRDM-MCXN947](./pictures/Training-FRDM-MCXN947.png)
 
 
 # Zephyr Lab Guides with VS Code
