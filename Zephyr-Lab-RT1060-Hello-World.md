@@ -85,4 +85,4 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
     <br/>
 
 ---
-> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060.md)
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060)
