@@ -47,7 +47,7 @@ One resource available to confirm support in different revisions is the Zephyr P
 
 Zephyr development environment needs some host dependencies like: CMake, Python, Devicetree, Zephyr SDK, and other… LinkServer is also required to debug with the NXP on-board probes.
 
-    > **Note** this lab guide assumes a LinkServer debug probe is used, which is default on the evaluation boards.  When utilizing other supported debug probes, this installer can additionally integrate support for Segger JLink and PEmicro tools. 
+> **Note** this lab guide assumes a LinkServer debug probe is used, which is default on the evaluation boards.  When utilizing other supported debug probes, this installer can additionally integrate support for Segger JLink and PEmicro tools. 
 
 3.   Open the MCUXpresso Extension.  In the Quickstart Panel, click **Open MCUXpresso Installer**
 ![Open MCUXpresso Installer](./pictures/training-zephyr-0-2-4.png)
