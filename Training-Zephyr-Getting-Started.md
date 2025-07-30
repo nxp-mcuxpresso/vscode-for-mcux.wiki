@@ -4,7 +4,7 @@ This set of lab guides provide detailed steps to get started with Zephyr and the
 
 [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md)
 
-Detailed step-by-step guides for specific boards, including [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060.md) and [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947.md).  These board labs include the following guides:
+Detailed step-by-step guides for specific boards, including [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060.md) and [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947).  These board labs include the following guides:
   * Building the Hello World sample
   * Intro to Zephyr Lab Kconfig
   * Debugging with VS Code and Thread Awareness
