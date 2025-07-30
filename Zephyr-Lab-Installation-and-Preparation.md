@@ -38,6 +38,7 @@ One resource available to confirm support in different revisions is the Zephyr P
     a. Click the extensions view **( CTRL+Shift+X )**
     b. In the search field at the top of the extension view type **MCUXpresso**
     c. Click the **Install** button 
+
     ![Install MCUXpresso Extension](./pictures/training-zephyr-0-1-2.png)
     The MCUXpresso extension will be added to the installed list after successful installation.
     <br/>
