@@ -32,12 +32,12 @@ By default, 'west.yml' manifest file is used to import, if other manifest file i
 Go to *Import Example* viewer as explained on [Create and build project](Create-Project).
 Fulfill the fields considering Zephyr specific elements:
 - **Choose a repository** - select a Zephyr repository. The listed repositories are the ones also available in IMPORTED REPOSITORIES area;
-- **Choose a toolchain** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add toolchain* path option from the combobox;
 - **Choose a board** - select a desired board (the listed ones are the ones available in the loaded Zephyr repository), the board may be changed later if needed;
 - **Choose a template** - select a desired project template you want to start with;
 - **Application type** - select the desired application type, choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), choose "Freestanding application" if you want to keep the application in a user provided location (example's sources will be copied) or "Workspace Application" if you want to keep the application in the workspace;
 - **Name** - set a desired name for the project;
 - **Location** - set a desired project path (this option is specific to freeestanding application type).
+-  **Choose an SDK** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add Zephyr SDK* path option from the combobox;
 
 ![Zephyr import example](./pictures/nxp-zephyr-import-example.png)
 

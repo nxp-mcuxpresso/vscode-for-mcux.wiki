@@ -17,12 +17,12 @@ Selecting one of the above options will open a wizard with few steps to follow u
 
 You then have to fulfill some required fields:
 - **Choose a repository** - select from the imported source repository (can be MCUXpresso, Zephyr or a custom one)
-- **Choose a toolchain** - select one of the already installed toolchains
 - **Choose a board** - select one listed here (the ones available within the selected repository)
 - **Choose a template** - this is the list of available project templates for selected repository/board from above
 - **App type** - choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), "Freestanding application" if you want to keep the application in the MCUXpresso's workspace (example's sources will be copied) or "Workspace application" if you want to generate the project in the repository workspace (see [Zephyr Application Development](https://docs.zephyrproject.org/latest/develop/application/index.html) for details). If this field is not available, it means there is only a single option and this is chosen by default. At the time of writing this document, for MCUXpresso SDK older than 24.12 only "Freestanding" options is available, while for Matter only "Repository application" can be used. The rest of repositories have several options as described in each "Working with \<repository\>" documentation page. 
 - **Name** - project name. This will be further referred in the workspace. If the project's name already exists, an error will indicate this
 - **Location** - path for the project. The path will be created if not exists. This field is available, unless the application is kept in repository. 
+- **Choose a toolchain** - select one of the already installed toolchains
 - **Open readme file after project is imported** - this option will open existing example readme in case it exists (when the project will be created, after pressing "Import" button); this option is unchecked by default
 
 

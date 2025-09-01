@@ -59,18 +59,18 @@ The NXP extension provides a PROJECTS pane to help developers import projects in
 2.	Fill out the appropriate information in the “Import Example from Repository” window.
 Click “Choose a repository” to select from a list of available/imported repositories.
 Select SDK_2_16_100_MIMXRT1060.
-3.	Click “Choose a toolchain” to select from a list of available build tools.  The MCUXpresso Installer provides a default option of “gcc-arm-none-eabi-10.3”.  The tool also looks in other default locations for MCUXpresso IDE installations.  These may be listed as alternative options for GNU Arm toolchains. Select the “gxx-arm-non-eabi-10.3” option.
-4.	Click “Choose a board” to view the boards supported in the selected repository.  Longer list of boards can be filtered by typing in the available selection area. (i.e. type 1060 to filter only RT1060 boards)
+3.	Click “Choose a board” to view the boards supported in the selected repository.  Longer list of boards can be filtered by typing in the available selection area. (i.e. type 1060 to filter only RT1060 boards)
 Select EVK-MIMXRT1060.
 After a board is selected, a picture of the board will be displayed to help confirm the correct selection.
-5.	Click “Choose a template” to show a list of available examples in the selected repository.
+4.	Click “Choose a template” to show a list of available examples in the selected repository.
 The long list of examples can be filtered by typing in the available selection area. (i.e. type Hello to filter Hello World examples)
 Select demo_apps/hello_world
 
     ![ImportRepositoryDetails](./pictures/training-getstarted-5-2-2-5.png)
 
-6.	Click Browse for the “Location” field.  Choose a folder location for new projects to be created.
+5.	Click Browse for the “Location” field.  Choose a folder location for new projects to be created.
 For this lab, use the same folder used for the SDKs (i.e. C:\users\NXP\VS-Code-Projects)
+6. Click “Choose a toolchain” to select from a list of available build tools. The MCUXpresso Installer provides a default option of latest validated toolchain. The tool also looks in other default locations for MCUXpresso IDE installations. These may be listed as alternative options for GNU Arm toolchains. Select one option.
 7.	Click Create.  This will add a new “Hello World” example for the i.MX RT1060 to your Projects pane.
 
 ## 5.3	Explore and Edit Project

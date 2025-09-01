@@ -51,6 +51,7 @@ First we will import the Zephyr *button* sample application into VS Code, build 
 This lab focuses on using the Devicetree Viewer included in the MCUXpresso extension.  The Viewer enables a user to confirm the settings in the devicetree, and help find the source that specifies those settings.  There is another option to confirm the devicetree without the Viewer.  When an application is built, the tools generate a file `zephyr.dts` which lists the final merged devicetree used during that build.  The build generates a build folder, and this file is located at `<build path>/zephyr/zephyr.dts`.
 
 1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World).
+
     ![Import Repository](./pictures/training-zephyr-install-import-example.png)
     <br/>
 
@@ -59,26 +60,32 @@ This lab focuses on using the Devicetree Viewer included in the MCUXpresso exten
 -	For the example template, type **button** to filter the app **samples/basic/button**
 -	For Application type, select **Repository Application**
 -	Click **Import**
+
     ![Import Button Example](./pictures/training-zephyr-rt1060-dts-import-button.png)
     <br/>
 
 3.	Build the *button* project
+
     ![Build Project](./pictures/training-zephyr-4-2-3.png)
     <br/>
 
 4.	If not already connected to the board, connect the micro-USB cable to J1, to power and debug the EVK.  In VS Code, connect the Serial Monitor to the EVK’s COM port, and click **Start Monitoring**.
+
     ![Open Serial Monitor](./pictures/training-zephyr-rt1060-start-serial-monitor.png)
     <br/>
 
 5.	When the build completes, the Terminal view shows the image executable *zephyr.elf* was built, and gives a summary of the memory usage.
+
     ![Button build completed](./pictures/training-zephyr-rt1060-dts-button-memory.png)
     <br/>
 
 6.	Debug the *button* project.
+
     ![Debug Button](./pictures/training-zephyr-4-2-6.png)
     <br/>
 
 7.	The execution will pause.  To continue execution click **Continue** on the debug options.
+
     ![Continue debugging](./pictures/training-zephyr-continue-debugger.png)
     <br/>
 
@@ -101,38 +108,46 @@ This lab focuses on using the Devicetree Viewer included in the MCUXpresso exten
     ```
 
 Also notice the Console prints the “Button pressed” message when the button is pressed, not when the button is released.  This is important for a devicetree change we will make in the next lab section.  The EVK schematic snippet below shows pressing the button *SW5* shorts the GPIO signal to GND.  So the `Button pressed` message occurs on the falling edge of this GPIO signal.
+
 ![Button Schematic](./pictures/training-zephyr-rt1060-schematic-button-SW5.png)
 <br/>
 
 10.	Stop the debugger
+
     ![Stop Debug](./pictures/training-zephyr-stop-debugger.png)
     <br/>
 
 Now that we have the default *button* sample working, we will explore the devicetree, the `sw0` alias, and the `button-1` GPIO node.
 
 11.	Open the MCUXpresso Device Tree view in VS Code.  Click the MCUXpresso extension on the left toolbar, and find the Device Tree view.  Click the **Refresh Device Tree button**.  Notice the refresh should be done after the Zephyr application is built.  That build generates the devicetree files used by this viewer.
+
     ![Devicetree Refresh](./pictures/training-zephyr-4-2-11a.png)
     <br/>
 
 12. If multiple projects are open, VS Code will prompt to select the project of the devicetree to view.  **Select the *button* project**.
+
     ![Devicetree project selection](./pictures/training-zephyr-4-2-11b.png)
     <br/>
 
     The viewer takes some time parsing the devicetree before displaying it:
+
     ![Devicetree View](./pictures/training-zephyr-rt1060-dts-viewer.png)
     <br/>
  
 13.	In the Device Tree view, expand the `aliases` group, and **click on the `sw0` alias**.  When clicking a node or property, the MCUXpresso Device Tree viewer will open the source location where that node is defined or a property is set.  In this case, the viewer opens the [board devicetree file mimxrt1060_evk.dtsi](https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/nxp/mimxrt1060_evk/mimxrt1060_evk.dtsi).  And the viewer finds the line of code where the alias `sw0` is set to node label `user_button`.
 
 Because `sw0` is an alias, notice the Device Tree viewer also shows us the full devicetree path to the aliased node.  This shows the `sw0` alias points to the sub-node `button-1`, which is part of the node `gpio_keys`.  
-   ![Locate Button Node](./pictures/training-zephyr-rt1060-dts-sw0-alias.png)
-   <br/>
+
+![Locate Button Node](./pictures/training-zephyr-rt1060-dts-sw0-alias.png)
+<br/>
 
 14.	In the Device Tree viewer, expand the node `gpio_keys`, and **click on the `button-1` node**.  The viewer finds this node in the same board devicetree file.
+
     ![Button Node DTS](./pictures/training-zephyr-rt1060-dts-button_0_node.png)
     <br>
 
 15.	Also notice the Device Tree viewer shows the property values for nodes.  Here, the property flags `GPIO_PULL_UP` and `GPIO_ACTIVE_LOW` combine to the value of 0x11.  This will be important in the next section when we modify this property.  
+
     ![Button Node Properties](./pictures/training-zephyr-4-2-15.png)
     <br/>
 
@@ -155,18 +170,22 @@ Now that we found the `button-1` GPIO node in the board’s devicetree source fi
 17.	Build the *button* project.
 
 18.	Wait for the build to complete, and then **Refresh the Device Tree viewer**.
+
     ![Refresh Devicetree](./pictures/training-zephyr-4-3-18.png)
     <br/>
 
     The viewer will take some time to parse the devicetree, and then will show the property update.  Notice the property value for the flags has now changed from 0x11 to **0x10**.
+
     ![New Button Property](./pictures/training-zephyr-rt1060-dts-gpios-changed.png)
     <br/>
 
 19.	Debug the *button* project.
+
     ![Debug Button](./pictures/training-zephyr-4-3-19.png)
     <br/>
 
 20.	Continue executing the application.  
+
     ![Continue Debug](./pictures/training-zephyr-continue-debugger.png)
     <br/>
 
@@ -182,6 +201,7 @@ Now that we found the `button-1` GPIO node in the board’s devicetree source fi
     ```
 
 22.	Stop the debugger
+
     ![Stop Debug](./pictures/training-zephyr-stop-debugger.png)
     <br>
 
@@ -193,6 +213,7 @@ In this section, we will modify the devicetree using a different method: called 
 In this lab section, we will create a simple overlay that changes the baud rate of the `lpuart1` used for the Console.  The first steps will use the MCUXpresso Device Tree viewer to confirm the default baud rate setting.
 
 23.	In VS Code, return to the Device Tree viewer.  Expand the chosen group, and **click on the `zephyr,console` node**.  The viewer will find the line in the MIMXRT1060-EVK board file, which points this chosen node to the `lpuart1` node.  Notice the viewer gives us the full devicetree path to this node on the left: it’s the sub-node `uart`, in the `soc` node.
+
     ![Chosen Console Node](./pictures/training-zephyr-rt1060-dts-chosen-console.png)
     <br/>
 
@@ -202,29 +223,36 @@ In this lab section, we will create a simple overlay that changes the baud rate 
     <br/>
 
 25.	Scroll down to the UART nodes, and **expand the first node `lpuart1`**.  The properties for that node are listed.  For the baud rate, **click on the property `current-speed`**.  The viewer finds this property setting in the board file, and we confirmed the default baud rate is 115,200.  Notice the viewer shows the `current-speed` value is 0x1C200; this is the hex equivalent of 115,200.
+
     ![LPUART Node Config](./pictures/training-zephyr-rt1060-dts-lpuart1-speed.png)
     <br/>
 
 Now that we learned how to confirm the default baud rate, and what that rate is, we will create an overlay file to change that baud rate.
 
 26. If there are no overlay files created for the current project, one can be added by clicking the prompt under overlay files **Click to create one**
+
     ![Create Overlay](./pictures/training-zephyr-dts-new-overlay.png)
     <br/>
 
 27. If multiple projects are open, VS Code will prompt to choose where a new overlay will be created. Select the **button** project.
+
     ![Devicetree project selection](./pictures/training-zephyr-4-2-11b.png)
 
 28. A new overlay file was created named `mimxrt1060_evk_b_mimxrt1062_qspi.overlay` and included into the project folder.
+
     ![Create board file](./pictures/training-zephyr-rt1060-dts-board-file.png)
 
      After creating the new overlay file, the DEVICETREE view will be refreshed and display all the available overlay files. If there are multiple overlay files, the ones used during the build process will have a `check` next to it
+
      ![DeviceTree overlay file](./pictures/training-zephyr-rt1060-dts-overlay-view.png)
 
 29. A new notification will appear in the lower right bell, asking for the DeviceTree board information. Click over **Select a board**
+
     ![DeviceTree select board](./pictures/training-zephyr-dts-select-board.png)
      <br/>
 
     Type in the board name **mimxrt1060_evk_b_mimxrt1062_qspi** 
+
     ![DeviceTree set board](./pictures/training-zephyr-rt1060-dts-set-board.png)
      <br/>
 
@@ -246,46 +274,56 @@ Now that we learned how to confirm the default baud rate, and what that rate is,
     <br/>
 
 31.	Clean the *button* project.  Note that asking VS Code to build the project without cleaning it will not work.  The build system will not detect that a new overlay file was added to the application, so it will think nothing has changed since the last build.  To force the build system to include the new file, go to the MCUXpresso view, right-click the *button* project, and **select Clean Project**.
+
     ![Clean Project](./pictures/training-zephyr-4-4-31.png)
     <br/>
 
 32.	Build the *button* project.
 
 33.	Refresh the Device Tree viewer.
+
     ![Refresh Devicetree](./pictures/training-zephyr-4-4-33.png)
     <br/>
 
     The viewer will take some time to parse the devicetree, and then will show the property update.  Notice the property value for the `current-speed` has now changed from 0x1C200 to **0xE100**.
+
     ![New UART Node Speed](./pictures/training-zephyr-rt1060-dts-speed-changed.png)
     <br/>
 
 34.	Debug the *button* project.
 
 35.	Continue executing the application.  
+
     ![Continue Debug](./pictures/training-zephyr-continue-debugger.png)
     <br/>
 
 36.	The Serial Monitor shows a bunch of garbage characters were received.  Or you may find the Serial Monitor is not receiving any characters.  Oops, we forgot to update the baud rate to match our devicetree change.
+
     ![View Monitor Baud Rate](./pictures/training-zephyr-rt1060-dts-wrong-baud-rate.png)
     <br/>
 
 37.	Click the **Stop Monitoring button**.  Then, change the **baud rate to 57,600**.
+
     ![Correct Monitor Baud Rate](./pictures/training-zephyr-rt1060-stop-serial-monitor.png)
     <br/>
 
 38.	Click the **Start Monitoring button** with the new baud rate setting.
+
     ![Start Monitoring](./pictures/training-zephyr-rt1060-dts-new-baud-rate.png)
     <br/>
 
 39.	In the debugger pop-up, **click the Restart button**.
+
     ![Restart Debug](./pictures/training-zephyr-4-4-39.png)
     <br/>
 
 40.	click the Continue button.
+
     ![Continue Debug](./pictures/training-zephyr-continue-debugger.png)
     <br/>
 
 41.	Much better.  This confirms the devicetree overlay file we added changed the `lpuart1` baud rate to 57,600.
+
     ![Valid Monitor Values](./pictures/training-zephyr-rt1060-dts-button_console_57600.png)
     <br/>
 42. Optional: one alternative to using the Devicetree Viewer to confirm the devicetree settings is the generated `zephyr.dts` file.  This file is generated during the build, and is the final merged devicetree settings used during the build.  In the Explorer view, under the *button* project, expand the folders **build** then **zephyr**, and then open the file `zephyr.dts`.  Search this file for `flexcomm4_lpuart4` to confirm the devicetree settings:
@@ -309,12 +347,14 @@ Now that we learned how to confirm the default baud rate, and what that rate is,
 This Devicetree lab has completed.  But the following steps will clean up the VS Code workspace:
 
 43.	Stop the Debugger
+
     ![Stop Debug](./pictures/training-zephyr-stop-debugger.png)
     <br/>
 
 44.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
 
 45.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
+
     ![Stop Monitoring](./pictures/training-zephyr-rt1060-stop-serial-monitor.png)
     <br/>
 

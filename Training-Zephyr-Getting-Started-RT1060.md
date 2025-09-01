@@ -8,7 +8,8 @@ These labs are written for the evaluation board listed below.  However, these la
 * [MIMXRT1060-EVKB](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/i-mx-rt1060-evaluation-kit:MIMXRT1060-EVKB)
 * micro-USB cable
 * This EVK integrates an on-board debugger, and the labs are written to use this debugger with the default OpenSDA CMSIS-DAP debug probe.
-![MIMXRT1060-EVKB](./pictures/training-zephyr-MIMXRT1060-EVKB.png)
+
+    ![MIMXRT1060-EVKB](./pictures/training-zephyr-MIMXRT1060-EVKB.png)
 
 # Zephyr Lab Guides with VS Code
 

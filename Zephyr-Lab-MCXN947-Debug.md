@@ -13,6 +13,7 @@ In this lab, we will go through detailed steps to run the Zephyr *Synchronizatio
 Follow the steps to import the example, similar to the steps in the [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World).
 
 1.	To import the *synchronization* application from the Zephyr Repository, click **Import Example from Repository** in the Quickstart Panel.  
+
     ![Import Example](./pictures/training-zephyr-install-import-example.png)
     <br/>
 
@@ -41,10 +42,12 @@ To enable thread awareness for debugging, we need to add specific Kconfig symbol
      <br/>
 
 4.	Build the project by clicking the **Build Selected** icon.
+
     ![Build Selected](./pictures/training-zephyr-3-2-4a.png)
     <br/>
 
     After the build, the Terminal window displays the memory usage (or compiler errors if any). 
+
     ![Build Output Results](./pictures/Training-zephyr-mcxn947-debug-sync-built.png)
     <br/>
 
@@ -67,10 +70,12 @@ To enable the Peripheral view in VS Code for debugging, we need to edit the debu
 After building the application and enabling thread awareness, let’s explore the debug tools and controls in the Run and Debug view. 
 
 6.	If not already connected to the board, connect the USB Type-C cable to J17, to power and debug the board. Connect the Serial monitor to the board’s COM port and click **Start Monitoring**. 
+
     ![Serical Monitor](./pictures/Training-zephyr-mcxn947-start-serial-monitor.png)
     <br/>
 
 7.	Click the play icon to **Debug** the Synchronization application.
+
     ![Debug Project](./pictures/training-zephyr-3-3-7.png)
     <br/>
 
@@ -80,10 +85,12 @@ After building the application and enabling thread awareness, let’s explore th
     3.	**Watch**: Add expressions to monitor
     4.	**Call Stack**: List of active subroutines in the program
     5.	**Breakpoints**: Add, toggle, and view breakpoints in the code
+
         ![Debug Perspective](./pictures/training-zephyr-3-3-8.png)
         <br/>
 
 9.	To continue with the debug execution click **Resume**. The application prints hello world (both threads) in the Serial Monitor view.
+
     ![Serial Monitor Output](./pictures/Training-zephyr-mcxn947-debug-sync-prints.png)
     <br/>
 
@@ -93,6 +100,7 @@ The synchronization application has two threads (threadA and threadB) taking tur
 10.	While the debug session is active, go to the **Run and Debug** view, and open the source file with the main() subroutine in the editor.
 
     **Add a breakpoint** by double-clicking on the left side of line 48. A red dot next to the line and an entry in the Breakpoints window confirms the addition of the breakpoint. 
+
     ![Add Breakpoint](./pictures/training-zephyr-3-4-10.png)
     <br/>
 
@@ -101,23 +109,28 @@ The synchronization application has two threads (threadA and threadB) taking tur
     When the debugger halts at the breakpoint, the application threads and details are displayed in the RTOS details view. Click the **RTOS DETAILS** tab to see the thread details.  These details include the status of each thread along with its priorities, stack pointer, and stack usage. 
 
     **Pause** the debug session to notice the changes in the status of each thread.
+
       ![RTOS DETAILS](./pictures/Training-zephyr-mcxn947-debug-sync-threads.png)
       <br/>
 
 12.	Along with the RTOS DETAILS view, the **Call Stack** window provides more information about the threads in the application:
     -	Running thread:
+
          ![Running Thread](./pictures/Training-zephyr-debug-sync-running-thread.png)
          <br/>    
 
     -	Pending thread:
+
          ![Pending Thread](./pictures/Training-zephyr-debug-sync-pending-thread.png)
          <br/>    
 
     -	Idle Thread:
+
          ![Idle Thread](./pictures/Training-zephyr-debug-sync-idle-thread.png)
          <br/>    
 
 13.	The **Watch** window and the **Variables** window can be used to add local variables and CPU registers that need to be monitored.
+
     ![Watch and Variables](./pictures/Training-zephyr-mcxn947-debug-watch-variables.png)
     <br/>       
 
@@ -127,6 +140,7 @@ The synchronization application has two threads (threadA and threadB) taking tur
     <br/>    
 
     Registers and bitfields can be viewed for the different peripherals (eg. LPUART4).
+
     ![Peripheral View LPUART4](./pictures/Training-zephyr-mcxn947-debug-peripheral-view-lpuart4.png)
     <br/>    
 
@@ -134,12 +148,14 @@ The synchronization application has two threads (threadA and threadB) taking tur
 This lab is completed.  But the following steps will clean up the VS Code workspace:
 
 15.	 Click **Stop** to end the debug session.
+
      ![Stop Debugger](./pictures/training-zephyr-stop-debugger.png)
      <br/>
 
 16.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
 
 17.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
+
     ![Stop Serial Monitor](./pictures/Training-zephyr-mcxn947-stop-serial-monitor.png)
     <br/>
 

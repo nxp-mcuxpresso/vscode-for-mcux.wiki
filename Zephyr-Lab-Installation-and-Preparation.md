@@ -40,6 +40,7 @@ One resource available to confirm support in different revisions is the Zephyr P
     c. Click the **Install** button 
 
     ![Install MCUXpresso Extension](./pictures/training-zephyr-0-1-2.png)
+
     The MCUXpresso extension will be added to the installed list after successful installation.
     <br/>
 
@@ -50,22 +51,25 @@ Zephyr development environment needs some host dependencies like: CMake, Python,
 > **Note** this lab guide assumes a LinkServer debug probe is used, which is default on the evaluation boards.  When utilizing other supported debug probes, this installer can additionally integrate support for Segger JLink and PEmicro tools. 
 
 3.   Open the MCUXpresso Extension.  In the Quickstart Panel, click **Open MCUXpresso Installer**
-![Open MCUXpresso Installer](./pictures/training-zephyr-0-2-4.png)
+
+    ![Open MCUXpresso Installer](./pictures/training-zephyr-0-2-4.png)
 <br/>
 
 4. After selecting the install options: **Zephyr Developer**, and **LinkServer**  click the **Install** button. The status bar at the bottom shows how the installation is progressing. 
 
-![Installer for Zephyr](./pictures/training-zephyr-0-2-5.png)<br/>
+    ![Installer for Zephyr](./pictures/training-zephyr-0-2-5.png)<br/>
 
 5.  Restart VS Code to enable the changes to environment variables.
 
 #  Import the software repositories
 
 6.	To import the Zephyr repository, open the MCUXpresso view in VS Code and click **Import Repository** in the Quickstart Panel.
+
    ![Import Repository](./pictures/training-zephyr-0-3-7.png) <br/>
 
 
 7. Select **Zephyr** Repository, choose the latest revision **v4.1.0**, finally choose the folder location **C:\Users\...\zephyrproject**. When finished, click **Import**. 
+
     ![Import Zephyr main branch](./pictures/training-zephyr-0-3-8.png)<br/>
 
 > **Note** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 70!).  VS Code shows a progress bar pop-up with the status of the West tool as it clones all the repos. The repository should be added to the Imported Repository view once the import is successful. <br/>
@@ -78,12 +82,15 @@ Select the following board settings to import the MCUXpresso SDK repository:
 -   `Revision` choose the latest release **v25.03.00** 
 -   `Location` select the folder location: **C:\Users\\...\mcux-sdk**
 -   Click **Import**
+
     ![Import MCUX Repository](./pictures/training-zephyr-0-3-9a.png) <br/>
 
     The repositories are successfully added to the Imported Repository view once the import is successful.
-  ![Imported Repositories](./pictures/training-zephyr-0-3-9b.png) <br/>
+
+    ![Imported Repositories](./pictures/training-zephyr-0-3-9b.png) <br/>
 
 9.	To import any example application from the Zephyr Repository, click **Import Example from Repository** in the Quickstart Panel.
+
     ![Import Zephyr Example](./pictures/training-zephyr-install-import-example.png) <br/>
 
 10.	To ensure successful installation, follow the steps in the Hello World guide to run the hello_world example from the Zephyr repo.

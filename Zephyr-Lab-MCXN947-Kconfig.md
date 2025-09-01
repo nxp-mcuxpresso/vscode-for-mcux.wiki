@@ -33,6 +33,7 @@ For Zephyr application development, typically Kconfig options are set at the app
 First we will import a Zephyr sample application into VS Code, build it, explore the existing Kconfig symbols, and make a simple Kconfig change.  This section uses the *blinky* application, and will modify the application Kconfig in [prj.conf](https://github.com/zephyrproject-rtos/zephyr/blob/main/samples/basic/blinky/prj.conf).
 
 1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World).
+
     ![Import Zephyr Example](./pictures/training-zephyr-2-1-1.png)
     <br/>
 
@@ -41,22 +42,27 @@ First we will import a Zephyr sample application into VS Code, build it, explore
     -	For the example template, type **blinky** to filter the app **zephyr/samples/basic/blinky**
     -	For Application type, select **Repository Application**
     -	Click **Import**
+
         ![Import Blinky Example](./pictures/Training-zephyr-mcxn947-kconfig-import-blinky.png) 
         <br/>
 
 3.	Build the *blinky* project
+
     ![Build Blinky Example](./pictures/training-zephyr-2-1-3.png)
     <br/>
 
 4.	If not already connected to the board, connect the USB Type-C cable to J17, to power and debug the board.  In VS Code, connect the Serial Monitor to the board’s COM port, and click **Start Monitoring**.
+
     ![Connect Serial Monitor](./pictures/Training-zephyr-mcxn947-start-serial-monitor.png)
     <br/>
 
 5.	When the build completes, take note of the memory sizes.  We will refer back to this memory usage in the later steps in this lab.  In VS Code, this is found in the **Terminal view** after the build completes.
+
     ![Blinky memory usage](./pictures/Training-zephyr-mcxn947-kconfig-blink-size-default.png)
     <br/>
 
 6.	Debug the blinky project.
+
     ![Debug Blinky Example](./pictures/training-zephyr-2-1-6.png)
     <br/>
 
@@ -68,20 +74,24 @@ First we will import a Zephyr sample application into VS Code, build it, explore
     ```
 
 8.	**Continue** executing the application.  The red LED D2 should be blinking.
+
     ![Continue debugging](./pictures/training-zephyr-continue-debugger.png)
     <br/>
 
 9.	Stop the debugger
+
     ![Stop debugger](./pictures/training-zephyr-stop-debugger.png)
     
     Now that we have the default *blinky* sample working, we will explore some Kconfig settings, and make some simple changes.
     <br/>
 
 10.	In the Explorer view, find the **build folder** under the *blinky* project.  This is a generated folder created when building the *blinky* project.  Every Zephyr application has a build folder after it is built.  It contains all the generated files from the build tools, like the object code from the compiler, and the linker outputs.
+
     ![Blinky build folder](./pictures/training-zephyr-2-1-10.png)
     <br/>
 
 11.	In the build folder, open the file **zephyr/.config**.  
+
     ![Open .config file](./pictures/training-zephyr-2-1-11.png)
     <br/>
 
@@ -99,6 +109,7 @@ Because the *.config* file is generated during the build, it is important to und
     ```
 
 13.	In the Explorer view, open the **prj.conf** file under the *blinky* project.
+
     ![Open prj.conf file](./pictures/training-zephyr-2-1-13.png)
     <br/>
 
@@ -155,32 +166,39 @@ These Kconfig symbols are for the compiler optimizations.  When debugging an app
 But how does one find that these Kconfigs exist, or how to use them?  One option we will use for this is *guiconfig*.
 
 20. To open *guiconfig*, click the MCUXpresso view, **Right-Click the *blinky* project**, and select **Open Zephyr Kernel Configuration**.  
+
     ![Open guiconfig](./pictures/training-zephyr-2-2-20a.png)
     <br/>
 
 VS Code needs some time to open the tool.  Then the *guiconfig* window will open.
+
    ![Guiconfig window](./pictures/training-zephyr-2-2-20b.png)
    <br/>
 
 21.	Check the **“Show name” box**.  This adds a column on the right with the name of the Kconfig symbols.
+
     ![Check "Show name" box](./pictures/training-zephyr-2-2-21.png)
     <br/>
 
 22.	To search for a Kconfig symbol, click the **Jump to button**.
+
     ![Jump to button](./pictures/training-zephyr-2-2-22.png)
     <br/>
 
 23.	Search for the word **OPTIMIZATIONS**.  The results below are found.  
+
     ![OPTIMIZATIONS results](./pictures/training-zephyr-2-2-23.png)
     <br/>
 
 24.	To see a more intuitive view, **double-click on the “optimize for size”** result; or **click "optimize for size" then click "Jump to selected item"**.  
+
     ![optimize for size](./pictures/training-zephyr-2-2-24.png)
     <br/>
 
 *Guiconfig* helps illustrate that Kconfigs are like a hierarchical menu.  You can use *guiconfig* (or *menuconfig*) to browse through the menu to find all the Kconfig settings, and make changes.  We also see here the `OPTIMIZATIONS` setting is a choice Kconfig.  *Guiconfig* uses a radio button for this choice, to pick 1 of the 4 options.  The text in the lower window shows details about each symbol, like a description, and the source where this Kconfig is defined.
 
 25.	Click the setting **Optimize nothing** to disable compiler optimizations, then click the **Save button**, and close the *guiconfig* window. 
+
     ![Save "Optimize nothing"](./pictures/training-zephyr-2-2-25.png)
     <br/>
 
@@ -233,6 +251,7 @@ For the first steps, we will confirm the current `CONFIG_MAIN_STACK_SIZE`.  And 
     ```
 
 30.	In the Explorer view, **open *main.c***, in the src folder.
+
     ![Open main.c](./pictures/training-zephyr-2-3-30.png)
     <br/>
 
@@ -261,16 +280,19 @@ For the first steps, we will confirm the current `CONFIG_MAIN_STACK_SIZE`.  And 
 The next steps will increase the size of `CONFIG_MAIN_STACK_SIZE`, using a board-specific Kconfig file.
 
 33.	In the Explorer view, **right-click the blinky project folder**, and **select New Folder**.
+
     ![Add new folder](./pictures/training-zephyr-2-3-33.png)
     <br/>
 
 34.	Name the new folder **boards**.  
+
     ![New boards folder](./pictures/training-zephyr-2-3-34.png)
     <br/>
 
 35.	Right-click the boards folder, and **select New File**.
 
 36.	The new file must be named after the board target we are building for: ***frdm_mcxn947_mcxn947_cpu0.conf***
+
     ![New file frdm_mcxn947_mcxn947_cpu0.conf](./pictures/Training-zephyr-mcxn947-kconfig-add-conf-file.png)
     <br/>
 
@@ -281,6 +303,7 @@ The next steps will increase the size of `CONFIG_MAIN_STACK_SIZE`, using a board
     ```
 
 38.	Back in the MCUXpresso extension, clean the project.  Note that asking VS Code to build the project without cleaning will not work.  The build system will not detect that a new Kconfig file was added to the application, so it will think nothing has changed since the last build.  To force the build system to include the new file, go to the MCUXpresso view, right-click the *blinky* project, and **select Clean Selected**.
+
     ![Clean project](./pictures/training-zephyr-2-3-38.png)
     <br/>
 
@@ -292,14 +315,17 @@ The next steps will increase the size of `CONFIG_MAIN_STACK_SIZE`, using a board
 This Kconfig lab is completed.  But the following steps will clean up the VS Code workspace:
 
 41.	Stop the Debugger
+
     ![Stop debugger](./pictures/training-zephyr-stop-debugger.png)
     <br/>
 
 42.	Close all Editor tabs.  Right-Click on a tab, and select **Close All**.
+
     ![Close All Editor Tabs](./pictures/Training-zephyr-mcxn947-kconfig-close-all-files.png)
     <br/>
 
 43.	If this is the last lab and you are done using the board, you should disconnect the Serial Monitor.  Find the Serial Monitor view, and click **Stop Monitoring**.
+
     ![Stop Serial Monitor](./pictures/Training-zephyr-mcxn947-stop-serial-monitor.png)
     <br/>
 

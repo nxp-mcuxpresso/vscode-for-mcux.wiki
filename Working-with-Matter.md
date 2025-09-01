@@ -50,9 +50,9 @@ Once a repository is imported, you can create your own application by importing 
 
 Open *Import Example from Repository* view and fill the required fields:
 - **Choose a repository** - select a Matter repository. The listed repositories are the ones also available in IMPORTED REPOSITORIES view;
-- **Choose a toolchain** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add toolchain path* option from the combobox;
 - **Choose a board** - select a desired board. The listed ones are the ones available in the loaded Matter repository;
 - **Choose a template** - select a desired project template you want to start with;
+- **Choose a toolchain** - the listed ones are automatically identified by the extension. Pick a suitable one or use *Add toolchain path* option from the combobox;
 
 ![ImportExample](./pictures/nxp-matter-import-example.png)
 
