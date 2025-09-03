@@ -30,7 +30,7 @@ Also, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mc
 
 From the Quickstart view, select the 'Import Example from Repository', then select the imported repository, toolchain, and the LPCXpresso55S69 board.
 
-On "Choose a template" section, type "trustzone", the filter will display only the examples containing the word "trustzone" and select either of the Hello World projects.
+On "Choose a template" section, type "tzm", the filter will display only the examples containing the word "tzm" and select either of the projects.
 
 ![TrustZone Import Projects](./pictures/nxp-tz-importproject.png)
 

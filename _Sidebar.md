@@ -46,6 +46,7 @@
 * [[Binary Utilities]]
 * [[Image Info]]
 * [[Collaborative Work On Projects]]
+* [[Add Files to Project]]
 </details>
 
 <details open>
