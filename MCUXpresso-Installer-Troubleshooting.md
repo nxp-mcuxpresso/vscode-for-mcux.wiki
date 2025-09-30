@@ -4,6 +4,7 @@ The **MCUXpresso Installer Troubleshooting** guide is designed to help users qui
 - [Python Installation](#python-installation)
 - [Python Virtual Environment](#python-virtual-environment)
 - [Python-Tk Library](#python-tk-library)
+- [Wget Utility](#wget-utility)
 
 # Python Installation
 
@@ -94,3 +95,20 @@ Issues regarding the **python-tk** (python3-tk) library can occur on systems whe
   `brew install python-tk@<VERSION>`
 - Verify the installation:\
   `python3 -m tkinter`
+
+# Wget Utility
+ Issues regarding the installation of **Wget** can occur on systems where network connectivity is restricted or proxy configurations are modified.
+
+ ## Common causes
+ - Incomplete or misconfigured network settings
+ - Proxy server restrictions
+ - Firewall blocking download connections
+ - Invalid or outdated SSL/TLS certificates
+
+ ##  Recommended solution
+
+ ### Manual Wget download and configuration
+ - Download Wget from an official mirror site
+ - Add **Wget** to the **PATH** environment variable
+ - Verify the installation by running `wget --version` in a new instance of the command prompt or terminal
+ - Restart the **MCUXpresso Installer** application to ensure the new configuration takes effect

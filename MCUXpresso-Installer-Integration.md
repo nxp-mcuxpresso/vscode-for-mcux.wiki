@@ -1,12 +1,15 @@
 The MCUXpresso for VS Code extension provides a robust integration with the MCUXpresso Installer for automatic dependency verification. The integration is currently ***experimental***.
 
 ## Prerequisites
-The integration requires at least extension version 25.02 and MCUXpresso Installer version 24.12.
+The integration requires at least extension version 25.09 and MCUXpresso Installer version 25.09.
 
 ## Dependency Verification
 
 ### Automatic Dependency Verification
-Upon opening VS Code, the integration will check if all core dependencies are installed and up to date. If any dependencies do not fulfill the required criteria an error message will appear.
+
+The integration will automatically check for missing dependencies or new updates on a weekly basis. The verification process occurs every Monday, upon the first open of Visual Studio Code.
+
+If any dependencies do not fulfill the required criteria an error message will appear.
 
 ![Automatic dependency check](./pictures/nxp-inst-integration-err-msg.png)
 

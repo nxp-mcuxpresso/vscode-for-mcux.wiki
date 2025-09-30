@@ -21,6 +21,11 @@ If the Config Tools has been installed in a location different than the default 
 ![Provide Installation Path](./pictures/nxp-configtools-provide-installation-path.png)
 
 Config Tools will open and load the configuration for the selected project.
+
+For Zephyr project the Config Tools will open with the choice of creating a new configuration for Zephyr RTOS.
+
+![Zephyr Configuration](./pictures/nxp-configtools-zephyr-configuration.png)
+
 For further details on using the Config Tools please refer to the [Desktop Config Tools User Guide](https://www.nxp.com/webapp/Download?colCode=GSMCUXCTUG)
 
 

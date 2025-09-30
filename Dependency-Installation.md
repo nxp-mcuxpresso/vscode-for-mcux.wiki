@@ -36,7 +36,11 @@ MCUXpresso Installer involves a few steps, aiming to install (or upgrade to a mi
 
 You can select one or multiple items from the available list. Once at least one package is selected, the two top-right buttons "Install" and "Show details" become enabled.
 
-The "Install" button installs all components from selected packages that do not already exist at the required minimal versions.
+In order to select the version of the package to be installed, you can click on the dropdown menu next to each package. This allows you to choose between different available versions.
+
+![MCUXpresso Installer](./pictures/nxp-installer-version-select.png)
+
+The "Install" button installs all components from selected packages that do not already exist at the required versions.
 
 ### Custom view:
 
@@ -63,24 +67,28 @@ The detailed panel is shown when the user clicks "Show details", and hidden when
 
 ## Software kits environments:
 - **MCUXpresso SDK Developer** - it contains necessary dependencies for users targeting to develop applications based on [MCUXpresso SDK](https://mcuxpresso.nxp.com).
-- **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications. Pip, west and other Python requirements are installed in a Python virtual environment located on:
-    - Windows: %userprofile%/.mcuxpressotools/.venv
-    - Linux and macOS: $HOME/.mcuxpressotools/.venv
+- **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications.
 - **Matter Developer** - includes the necessary components that must be installed to set up a development environment for [**Matter**](https://project-chip.github.io/connectedhomeip-doc/index.html) applications.
 
-The steps performed by the Installer to create a development environment for Zephyr can be manually run:
+### MCUXpresso Virtual Environment
+Pip, west and other Python requirements are installed in a Python virtual environment located on:
+- Windows: %userprofile%/.mcuxpressotools
+- Linux and macOS: $HOME/.mcuxpressotools
 
+The Python virtual environment name includes the Python version used to create the virtual environment. (for example: .venv_3_10)
+
+The steps performed by the Installer with an installed Python 3.10 to create a development environment for Zephyr can be manually run:
 
 Windows:
 
 1. Open a cmd.exe terminal window
 2. Create a virtual environment:
     ```console
-        python -m venv %userprofile%/.mcuxpressotools/.venv
+        python -m venv %userprofile%/.mcuxpressotools/.venv_3_10
     ```
 3. Activate the virtual environment:
     ```console
-        %userprofile%/.mcuxpressotools/.venv/Scripts/activate.bat
+        %userprofile%/.mcuxpressotools/.venv_3_10/Scripts/activate.bat
     ```
 4. Install pip
     ```console
@@ -109,7 +117,7 @@ Linux:
     ```
 2. Create a virtual environment:
     ```console
-        python3 -m venv $HOME/.mcuxpressotools/.venv
+        python3 -m venv $HOME/.mcuxpressotools/.venv_3_10
     ```
 3. Activate the virtual environment:
     ```console
@@ -138,11 +146,11 @@ macOS:
     
 1. Create a virtual environment:
     ```console
-        python3 -m venv $HOME/.mcuxpressotools/.venv
+        python3 -m venv $HOME/.mcuxpressotools/.venv_3_10
     ```
 2. Activate the virtual environment:
     ```console
-        source $HOME/.mcuxpressotools/.venv/bin/activate
+        source $HOME/.mcuxpressotools/.venv_3_10/bin/activate
     ```
 3. Install pip
     ```console
@@ -162,6 +170,20 @@ macOS:
         wget https://github.com/zephyrproject-rtos/zephyr/tree/<revision>/scripts/requirements-run-test.txt
         pip install -r ./requirements.txt
     ```
+
+### MCUXpresso Venv Terminal Shortcut
+The desktop shortcut feature automatically creates shortcuts on the user's desktop when MCUXpresso Installer is installed on the user system.
+
+![MCUXpresso Installer](./pictures/nxp-installer-venv-shortcut.png)
+
+These shortcuts provide direct access to activate and use the virtual environments without navigating through complex file structures. Also, the shortcut provides the option to choose between multiple virtual environments.
+
+![MCUXpresso Installer](./pictures/nxp-installer-venv-terminal.png)
+
+The feature is available on all platforms:
+-   Windows: A desktop shortcut on the Windows desktop
+-   Linux: A desktop shortcut in the user's desktop environment
+-   macOS: An application included in the disk image file
 
 ## ARM components:
 - [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
@@ -203,9 +225,9 @@ Once the installation process starts, a console with a progress bar displays the
 
 ![MCUXpresso Installer Console](./pictures/nxp-installer-console.png)
 
-The console output displays details of where a tool is downloaded from and also where it is installed.
+The console output displays details of where a tool is downloaded from and also the command used to install it.
 
-![MCUXpresso Installer Console Destination Path](./pictures/nxp-installer-console-destination-path.png)
+![MCUXpresso Installer Console Details](./pictures/nxp-installer-console-details.png)
 
 If the Installer has updated the environment variables, then a pop-up alerts the user that a VS Code extension restart is needed to reflect the updated environment variables.
 
