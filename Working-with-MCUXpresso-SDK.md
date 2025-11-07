@@ -112,15 +112,35 @@ Manifest file:
 
 If "middleware_sdmmc_host_sdif_interrupt" component was already added, then "middleware_sdmmc_host_sdif_freertos" component cannot be added.
 
-## Changing floating point type
+## Build Configuration
 
-Project configuration options offers possibility to change the floating point ABI for MCUXpresso SDK based projects. If needed to do so, go to the build configuration used by the project, select Edit -> Go to the Floating Point option and select from the available list displayed. Press the Save button to finish.
+### SDK version 24.12 or newer
+
+### Changing configuration file
+Project configuration is managed through Kconfig configuration files (.conf files). These files allow you to customize component selection, feature enablement, and various build settings.
+
+To change the configuration file go to `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
+From the `Config file` drop-down menu select one or multiple files and make your desired changes. Press `Save` to apply the changes.
+
+![Conf files](./pictures/nxp-sdk-conf-files.png)
+
+The list of available configuration files is automatically detected by searching for .conf files in the project directory and CMakePresets.json file. If your desired configuration file is not listed, you can manually add the path using the "+ Add configuration file path" entry in the drop-down menu.
+
+![Add conf files](./pictures/nxp-sdk-add-conf-file.png)
+
+For detailed information about the configuration system and configuration priority, please refer to the [MCUXpresso SDK Configuration System documentation](https://mcuxpresso.nxp.com/mcuxsdk/latest/html/develop/build_system/Configuration_System.html).
+
+### SDK version 2.16 or older
+
+#### Changing floating point type
+
+Project configuration options offers possibility to change the floating point ABI for MCUXpresso SDK based projects. If needed to do so, go to the build configuration used by the project, select Edit -> Go to the Floating Point option and select from the available list displayed. Press the `Save` button to  apply the changes.
 
 ![Floating point](./pictures/nxp-floating-point.png)
 
 This change will be saved in the CMakePresets.json file as FPU_TYPE and FPU_ABI cacheVariables. Simply remove these settings in order to revert to the default project options (if needed to identify this, search for set_floating_point function in ./__repo__/tools/cmake_toolchain_files/mcux_config.cmake file).
 
-## Changing library type
+#### Changing library type
 
 Configuration options provide option to switch C/C++ library type. Select Configure -> Set Library Type from project context menu. This will allow selecting from the available library types.
 
@@ -212,7 +232,7 @@ A quick pick will open with the list of packages for the current device.
 
 Open MCUXpresso Terminal specific for the project using project menu -> Open in Integrated Terminal.
 
-The opened MCUXpresso terminal will will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug software probes).
+The opened MCUXpresso terminal will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug probe software).
 Example command to build the project appears in green. The command is constructed specific for the project and it can be used as is for a quick west build.
 
 ![Build in terminal](./pictures/nxp-terminal-mcuxsdk-build-project.png)

@@ -89,28 +89,43 @@ For debugging the project, the standard steps described in [debug](https://githu
 
 ## Change board
 
-To change the used board go `Build Configuration` from the PROJECTS view and edit the build configuration that is currently used.
-From the `Board` option identify and select the desired board. Press `Save` to finish.
+To change the used board go to `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
+From the `Board` option identify and select the desired board. Press `Save` to apply the changes.
 
 ![Zephyr Change Optimization Level](./pictures/nxp-zephyr-change-board.png)
 
 
 ## Change build optimization level
 
-To change the build optimization level go `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
-From the `Optimization Level` option select the desired optimization. Press `Save` to finish.
+To change the build optimization level go to `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
+From the `Optimization Level` option select the desired optimization. Press `Save` to apply the changes.
 
 ![Zephyr Change Optimization Level](./pictures/nxp-zephyr-change-optimization-lvl.png)
 
 ## Change build directory
 
-The build directory can also be changed via the `Edit Build Configuration` view. Just type in the desired build directory under the `Build Directory` option and press `Save` to finish.
+The build directory can also be changed via the `Edit Build Configuration` view. Just type in the desired build directory under the `Build Directory` option and press `Save` to apply the changes.
 
 ![Zephyr Change Build Directory](./pictures/nxp-zephyr-change-build-dir.png)
 
+## Change configuration file
+Project configuration is managed through Kconfig configuration files (.conf files). These files allow you to customize component selection, feature enablement, and various build settings.
+
+To change the configuration file go to `Build Configuration` from the `PROJECTS` view and edit the build configuration that is currently used.
+From the `Config file` drop-down menu select one or multiple files and make your desired changes. Press `Save` to apply the changes.
+
+These changes will be automatically reflected in the project's build configuration, and the CONF_FILE variable will be updated in the CMakePresets.json file to specify the active configuration.
+
+![Zephyr Change Config File](./pictures/nxp-zephyr-conf-files.png)
+
+The list of available configuration files is automatically detected by searching for .conf files in the project directory and CMakePresets.json file. If your desired configuration file is not listed, you can manually add the path using the "+ Add configuration file path" entry in the drop-down menu.
+
+![Zephyr Change Add Config File](./pictures/nxp-zephyr-add-conf-file.png)
+
+For detailed information about the configuration system and configuration priority, please refer to the [Zephyr Configuration System documentation](https://docs.zephyrproject.org/latest/build/kconfig/setting.html#the-initial-configuration) and the [Build System Variables guide](https://docs.zephyrproject.org/latest/develop/application/index.html#important-build-system-variables).
 ## Add CMake extra arguments
 
-Additional CMake arguments not present in the Build Configuration options can be specified in the CMake Extra Args field. Press Save to finish.
+Additional CMake arguments not present in the Build Configuration options can be specified in the CMake Extra Args field. Press `Save` to apply the changes.
 
 ![Zephyr Change Add Extra CMake Args](./pictures/nxp-zephyr-cmake-extra-args.png)
 
@@ -145,7 +160,7 @@ If addded as out-of-tree boards, your custom boards should now be visible:
 
 Open MCUXpresso Terminal specific for the project using project menu -> Open in Integrated Terminal.
 
-The opened MCUXpresso terminal will will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug software probes).
+The opened MCUXpresso terminal will have the environment completely configured for the project and the associated repository type, including system specific variables, virtual python environment (if available), utility tools access (i.e. west, available debug probe software).
 Example command to build the project appears in green. The command is constructed specific for the project and it can be used as is for a quick west build.
 
 ![Build in terminal](./pictures/nxp-terminal-zephyr-build-project.png)

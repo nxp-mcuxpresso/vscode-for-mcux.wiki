@@ -37,7 +37,7 @@
 * [[MCUXpresso IDE Project Converter]]
 * [[New Project Wizard]]
 * [[Working with Pure CMake Projects]]
-* [[Working with Config Tools]]
+* [[Working with MCUXpresso Config Tools]]
 * [[Working with SEC]]
 * [Working with Serial Memory Tool](Serial-Memory-Quick-Start-Guide)
 * [[Device Tree]]

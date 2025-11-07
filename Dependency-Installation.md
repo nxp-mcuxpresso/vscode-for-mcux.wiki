@@ -217,7 +217,7 @@ Each package and component indicates with a colored badge its update status as f
 
     ![MCUXpresso Installer Component Lower](./pictures/nxp-installer-comp-lower.png)
 
-- ![redbadge](./pictures/nxp-installer-badge-red.png) **(red badge)**: package or component does not meet minimum required version. Tooltip indicates component installed version and required version. If this component is intended to be used, it is highly recommended to update it. In case of package, the tooltip indicates which components need to be updated.
+- ![redbadge](./pictures/nxp-installer-badge-red.png) **(red badge)**: package or component does not meet minimum required version or the versions are incompatible. Tooltip indicates the minimum required version. If this component is intended to be used, it is highly recommended to update it. In case of package, the tooltip indicates which components need to be updated.
 
     ![MCUXpresso Installer Component Outdated](./pictures/nxp-installer-comp-outdated.png)
 

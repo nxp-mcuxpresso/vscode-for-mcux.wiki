@@ -2,7 +2,7 @@ PROJECTS view provides a suite of possibilities for creating or importing an app
 
 ## Import a project from source repository
 
-Once a [source repository](Install-Repository) is available in MCUXpresso for VS Code, you can create your own application by importing an example from the repository.
+Once a [source repository](Import-Repository) is available in MCUXpresso for VS Code, you can create your own application by importing an example from the repository.
 
 You have several options to open the wizard to create a project:
 1. Select the desired available repository within IMPORTED REPOSITORIES view, right-click on it and select "Import Example Application from an Installed Repository" or
@@ -110,6 +110,22 @@ Additionally, you can add, duplicate, edit or delete a build configuration.
 The next step is to build the executable file. Use **Build Selected** option from toolbar or right click on the desired project and select **Build selected**. This will start building the selected build configuration. The output generated files can be found in the VS Code Explorer view.
 
 ![Build option](./pictures/nxp-build.png)
+
+## Debug configurations
+
+The PROJECTS view allows you to manage debug configurations for your projects. You can add, remove, duplicate, and edit debug launch configurations. Moreover, using the inline buttons associated to each debug configuration, you can easily start a debug session using the selected configuration.
+
+There is also a **Default** debug configuration that you can manually set. The default debug configuration will be used when you start a debug session by clicking the **Debug** button associated to the project.
+
+![Debug configurations](./pictures/nxp-debug-configurations.png)
+
+When there is no **Default** debug configuration and the **Debug** button associated to a project is clicked, the extension will prompt you to select a debug configuration from a list of available configurations, if this is the case. The debug configuration selected using the quick-pick will be set as the default debug configuration for the project.
+
+![Debug configuration selection](./pictures/nxp-debug-configuration-selection.png)
+
+Debug configuration editing is achieved by using the built-in VS Code editor. The MCUXpresso for VS Code extension will open `launch.json` file in a dedicated editor, and highlight the name of the specific debug configuration.
+
+![Debug configuration editing](./pictures/nxp-debug-configuration-editing.png)
 
 ## Changing toolchain
 

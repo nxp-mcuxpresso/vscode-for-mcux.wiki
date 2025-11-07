@@ -75,6 +75,13 @@ If the "Keep wizard open upon completion" checkbox at the bottom is enabled, the
 
 >**Note:** the wizard will remain open regardless of this option if the operation fails.
 
+### Run
+
+Clicking the **Run** button executes the selected flash operation with the configured settings.
+The raw flash command and its output are logged in the *MCUXpresso for VS Code*'s **Output** panel.
+
+![Flash command in the output panel](./pictures/nxp-flash-output.png)
+
 ### Preview
 
 The Command Preview allows dumping the actual commands used in the operation. The preview can be generated without having any probe or board connected and is useful in certain scenarios (e.g. debugging a failed flash operation).
