@@ -87,6 +87,15 @@
 </details>
 
 <details open>
+  <summary>MCUXpresso Tasks for CI/CD</summary>
+
+* [Introduction](Tasks-Introduction)
+* [Definition](Tasks-Definition)
+* [Examples](Tasks-Examples)
+* [Notes and limitations](Tasks-Notes-Limitations)
+</details>
+
+<details open>
   <summary>Reference Guides</summary>
 
 * [Getting Started with MIMXRT1060-EVK](Training-Getting-Started-RT1060)
@@ -106,7 +115,6 @@
 * [[Network Troubleshooting]]
 * [[General Troubleshooting]]
 * [[Windows Long Path Support]]
-* [[Matter Troubleshooting]]
 
 </details>
 
