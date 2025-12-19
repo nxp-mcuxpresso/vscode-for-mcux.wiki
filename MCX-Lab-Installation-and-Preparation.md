@@ -1,4 +1,6 @@
-# Objectives
+# MCX Lab Installation and Preparation
+
+## Objectives
 In this lab, you will learn to install/import the tools below.  This guide is written for Windows10.  But Linux or MacOS can also be used following similar steps.  
 -	Visual Studio Code
 -	MCUXpresso for VS Code Extension
@@ -6,7 +8,7 @@ In this lab, you will learn to install/import the tools below.  This guide is wr
 -	MCX SDK Repositories in VS Code
 -   FreeMASTER Run-Time Debugging Tool
 
-# Software Versions
+## Software Versions
 The steps in these lab guides should also work with later versions of these tools.  But this lab guide was written with the following versions:
 -	MCUXpresso for VS Code Extension v1.6.47 (or newer)
 -	MCUXpresso Installer v1.2 b142
@@ -15,8 +17,8 @@ The steps in these lab guides should also work with later versions of these tool
 -	LinkServer v1.4.85
 -   FreeMASTER 3.2
 
-# Installation Lab
-## 1. Install VS Code and the MCUXpresso extension
+## Installation Lab
+### 1. Install VS Code and the MCUXpresso extension
 1.   To install Visual Studio Code (VS Code), download for the correct platform here: https://code.visualstudio.com/download	
 <br/>
 
@@ -30,7 +32,7 @@ The steps in these lab guides should also work with later versions of these tool
 
     The MCUXpresso extension will be added to the Installed list after successful installation.  
 
-##  2. Install MCUXpresso dependencies and debugger tools
+###  2. Install MCUXpresso dependencies and debugger tools
 
 3.   Open the MCUXpresso Extension.  In the Quickstart Panel, click `Open MCUXpresso Installer`.  
     ![Open MCUXpresso Installer](./pictures/mcx-gs-install-2.png)
@@ -46,7 +48,7 @@ After selecting the install options, click the Install button. The status bar at
 
 > ***Note: Restart VS Code for New Installation and Environment Variables to be recognized.***
 
-##  3.   Import the software repositories
+###  3.   Import the software repositories
     
 5.	To import the  repository, open the MCUXpresso view in VS Code and click Import Repository.  
 ![Import Repository](./pictures/training-Zephyr-0-3-2.png)  

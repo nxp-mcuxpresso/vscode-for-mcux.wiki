@@ -1,3 +1,5 @@
+# Working with Matter
+
 Matter (previously known as Project CHIP) is a new single, unified, application-layer connectivity standard designed to enable developers to connect and build reliable, secure IoT ecosystems and increase compatibility among Smart Home and Building devices.
 
 The purpose of this extension is to provide a full development flow experience, starting from installing tools, source repository, capability to create and manage projects, build and debug applications.
@@ -72,7 +74,7 @@ Go to *Import Example* viewer as explained on [Create project](Create-Project) a
 
 Matter projects are built using CMake build system.
 
-For building the project, the standard steps described in [Build project](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#build-project) section should be followed.
+For building the project, the standard steps described in [Build project](./Create-Project.md#build-project) section should be followed.
 
 ### Build configuration
 
@@ -84,10 +86,14 @@ Open *Build Configuration* view and fill the required fields:
 
 - **Name** - specify a desired build configuration name.
 - **Build Directory** - specify a desired build directory name, location relative to the project path.
-- **Config File** - specify a custom configuration file. [Documentation](Working-with-MCUXpresso-SDK#changing-configuration-file) for changing configuration file.
+- **Config File** - specify a custom configuration file. [Documentation](./Working-with-MCUXpresso-SDK.md#changing-configuration-file) for changing configuration file.
 - **CMake Extra Args** - specify additional CMake args.
 
 >**Note:** For detailed information about available build configurations and their specific options, please refer to the README file of your example project.
+
+## Changing toolchain for an existing project
+
+When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project. The associated toolchain can be modified later for an existing project. To change it, right-click on the project, navigate to "Configure", and select "Associate Toolchain". For more details, please refer to the [Toolchain Management Documentation](./Create-Project.md#toolchain-management).
 
 ## Flash
 
@@ -95,20 +101,20 @@ Open *Build Configuration* view and fill the required fields:
 
 Quick access links to program the flash or to fully erase the flash are available on the project context menu.
 
-For more detailed instructions see [Flash NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash).
+For more detailed instructions see [Flash NXP GitHub Documentation](./Flash.md).
 
 ## Debug
 
 ### Debug project command
 Use the *Debug* button to start debugging the project.
 
-For more detailed instructions see [Debug NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug).
+For more detailed instructions see [Debug NXP GitHub Documentation](./Debug.md).
 
 ## Image Info
 
 Choose a project which already has a built configuration target and use the "Load Artifact" button and select the build artifact file to use. 
 
-For more detailed instructions see [Image Info NXP GitHub Documentation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Image-Info).
+For more detailed instructions see [Image Info NXP GitHub Documentation](./Image-Info.md).
 
 ![ImageInfoSelectFile](./pictures/nxp-matter-image-info-select-file.png)
 
@@ -152,4 +158,3 @@ Example command to build the project appears in green. The command is constructe
 
 For comprehensive documentation and solutions to common issues when developing with Matter, please refer to the [Matter documentation](https://docs.mcuxpresso.nxp.com/matter).
 
-[home](Home)

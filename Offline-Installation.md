@@ -1,3 +1,5 @@
+# Offline Installation
+
 If a machine is not connected to the internet, preventing access to the online files, an option exists to create an offline image and manually copy and use it on the offline machine:
 
 - Start the Installer on a machine connected to the internet
@@ -13,4 +15,4 @@ If a machine is not connected to the internet, preventing access to the online f
 
 >**Note:** Some installation steps (the ones requiring active internet connection at install) are not included in the offline image (example: python modules). These are not addressed by the current offline image functionality.
 
-[home](Home)
+

@@ -1,3 +1,5 @@
+# Offline Peripherals
+
 MCUXpresso for VS Code provides a way to inspect the peripheral registers without the need for an active debug session. Registers are shown with the fields, but of course without the actual values. Instead the view shows the reset value for the registers.
 
 ![Offline Peripherals View](./pictures/offline-peripherals-view.png)
@@ -13,4 +15,3 @@ The view provides three ways of importing peripherals:
 
 ![Importing SVD File](./pictures/offline-peripherals-import-svd-file.png)
 
-[home](Home)

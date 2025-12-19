@@ -1,3 +1,5 @@
+# Multicore Examples on LPC55S6x and MCUXpresso SDK 2.x
+
 The following are required to follow this chapter:
 - MCUXpresso for VS Code v1.0 or later
 - LPCXpresso 55S69 EVK development board
@@ -16,7 +18,7 @@ MCUXpresso for VS Code provides highly flexible support for creating and debuggi
 
 A multicore application in MCUXpresso for VS Code consists of two linked projects - one project containing the Secondary code, and the other project containing the Primary code. The 'Primary' project will also contain a link to the 'Secondary' project which will cause the output image from the 'Secondary' to be included into the 'Primary' image.
 
-As a prerequisite, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) to install ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
+As a prerequisite, use [MCUXpresso Installer](./Dependency-Installation.md) to install ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
 
 From the Quickstart view, select the 'Import Example from Repository', then select the imported repository, toolchain, and the LPCXpresso55S69 board.
 
@@ -71,7 +73,7 @@ At the end of build operation, the executable will be created and exit code 0 wi
 Having built your simple multicore application, you can now debug it.
 
 >**Note:** In the debug example below we are going to use the on-board “LPC-Link2” debug probe on the LPCXpresso55S69 board. However, the details are basically the same if using a standalone “LPC-Link2” debug probe. We are not going to cover the use of a PEmicro or
-SEGGER J-Link probe in this article. General information on using these probes can be found on the [wiki](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation.
+SEGGER J-Link probe in this article. General information on using these probes can be found on the [wiki](./Debug.md) documentation.
 
 First of all, start a debug session for Primary project using the Debug option on the project's toolbar.
 

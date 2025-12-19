@@ -1,3 +1,5 @@
+# Heap and Stack
+
 A debug utility used to display the Stack and Heap allocation for baremetal applications.
 
 This is represented as a view, located in NXP MCUXpresso extension. In order to have it populated with data, an active debug session is required.
@@ -35,4 +37,4 @@ Pressing once again, it will re-enable the full functionality.
 
 ![Heap Stack Enable](./pictures/nxp-debug-heap-stack-enable.png)
 
-[home](Home)
+

@@ -1,10 +1,12 @@
+# Working with SEC
+
 MCUXpresso Secure Provisioning Tool (SEC) is a tool made to simplify the generation and provisioning of bootable executables on NXP MCU platforms. It also offers a command-line interface, enabling integration in automated environments or customization of image building/burning procedure.
 
 Starting with MCUXpresso for VS Code 1.10, SEC features are used to generate bootable executables for the targets for which otherwise the bootable executable is not available.
 
 For the integration between MCUXpresso for VS Code extension and SEC to work properly, the user must first use MCUXpresso Installer to install SEC. 
 
-# RT118x
+## RT118x
 
 The integration with SEC is available now for RT118x targets, the flexspi_nor_debug and flexspi_nor_release build configurations. When using these configurations, after building the RT118x project, the MCUXpresso extension will invoke SEC to generate bootable executable for the project.
 
@@ -23,7 +25,7 @@ The generated executable can be found in the .secureprovisioning folder inside t
 
 After successful build, debug or flash the application.
 
-# i.MX95
+## i.MX95
 
 Starting with MCUXpresso for VS Code 24.11.x, SEC features are used to generate bootable image using the needed additional images for the Cortex-M7 projects on i.MX95 target.
 Also, UUU (Universal Update Utility) tool will be used to debug the Cortex-M7 i.MX95 projects.
@@ -77,4 +79,3 @@ Build the project again and debug or flash the application.
     }
 
 
-[home](Home)

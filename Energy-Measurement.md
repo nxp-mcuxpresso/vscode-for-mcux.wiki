@@ -1,3 +1,5 @@
+# Energy Measurement
+
 The Energy Measurement view enables the measurement of energy consumption using MCU-Link Pro debug probe
 or boards that incorporate the power measurement circuit.
 
@@ -33,4 +35,3 @@ The Energy Measurement File Path preference is used to set the desired location 
 
 ![EnergyPreference](./pictures/nxp-energy-file-path-preference.png)
 
-[home](Home)

@@ -1,4 +1,6 @@
-# 1	Objectives
+# Training Getting Started RT1060
+
+## 1	Objectives
 In this lab, you will learn
 - NXP development steps within Visual Studio Code
 - Install software repository for NXP i.MX RT1060 Evaluation Kit
@@ -7,18 +9,18 @@ In this lab, you will learn
 - RTOS Project thread awareness tools
 - Explore Debug capabilities using Visual Studio Code
 
-# 2	Pre-Requisites
+## 2	Pre-Requisites
 This sample project lab is written for Windows10, but MCUXpresso for Visual Studio Code can also be easily installed on macOS and Linux.
 *	Follow software installation for MCUXpresso for VS Code extension
 *	Download or receive MCUXpresso SDK for i.MX RT1060 EVKB. (SDK_2_16_100_MIMXRT1060-EVKB.zip)
 
-# 3	Hardware Requirements
+## 3	Hardware Requirements
 *   i.MX RT1060 Evaluation Kit (MIMXRT1060-EVKB)
 *	1 Micro-USB cable
 
-# 4	Preparing the Hardware
+## 4	Preparing the Hardware
 This lab targets the NXP i.MX RT1060 cross-over microcontroller evaluation kit.  The kit provides a rich set of connected peripherals to help evaluate the device.  It includes an on-board Debug Probe.  The debug probe is pre-programmed with CMSIS-DAP firmware for this lab.  To display debug messages in the examples, the lab connects to the comm port available through the same debug probe.
-## 4.1	Connecting to Evaluation Kit
+### 4.1	Connecting to Evaluation Kit
 The following image and instructions will help properly setup your hardware:
 
 ![Board Image](./pictures/training-gettingstarted-board.png)
@@ -26,9 +28,9 @@ The following image and instructions will help properly setup your hardware:
 #### Power, Debug and Comm Port
 Connect one end of the USB cable to the PC running Visual Studio Code with the MCUXpresso extension.  Connect the other end of the USB micro cable to the J1 USB connector on the Evaluation Kit.  The LEDs on the Evaluation Kit will indicate power is applied.
 
-# 5	Running “Hello World” Project
+## 5	Running “Hello World” Project
 This lab section covers how to import a new NXP microcontroller example project into Visual Studio Code.  Helpful steps are included to improve the development experience.
-## 5.1	Add NXP SDK
+### 5.1	Add NXP SDK
 The NXP extension adds tools to help add software repositories into the Visual Studio Code workspace.  The software repository can be provided from three sources:  Remote git url;  NXP MCUXpresso SDK archive file;  Existing git folder.  This section will import the MCUXpresso SDK for the i.MX RT1060 cross-over microcontroller using the SDK archive file  provided as Pre-requisite .
 
 1.	Click “Import Repository” button in the IMPORTED REPOSITORIES pane.  A button is visible before the first repository is added.  In the future, users can click the ‘+’ symbol in the top right of the Imported Repositories section for adding repositories.
@@ -50,7 +52,7 @@ Enter a name for the new SDK, in this case \SDK_2_16_100_MIMXRT1060
 
 >**Note:** The current extension requires an NXP SDK to be v2.13.0 or newer.
 
-## 5.2	Import Example Project
+### 5.2	Import Example Project
 The NXP extension provides a PROJECTS pane to help developers import projects into their workspace.   The user has three sources for importing a new project: a Repository; an existing local project; an archived project.  This section will import an i.MX RT1060 example from the SDK just added to the IMPORTED REPOSITORIES pane.
 1.	Click Import Example from Repository.  A button is visible when no projects are in the current workspace.  In the future, the symbols in the top right of the Projects section can be used to import additional projects.  Click ‘II\’ symbol to add Repository Examples.  Click ‘[+]’ symbol to import projects on the PC that were created earlier by the MCUXpresso for VS Code extension.  Click the ‘[ ]’ symbol to import a project in an archive file created earlier by the MCUXpresso for VS Code extension.
 
@@ -73,7 +75,7 @@ For this lab, use the same folder used for the SDKs (i.e. C:\users\NXP\VS-Code-P
 6. Click “Choose a toolchain” to select from a list of available build tools. The MCUXpresso Installer provides a default option of latest validated toolchain. The tool also looks in other default locations for MCUXpresso IDE installations. These may be listed as alternative options for GNU Arm toolchains. Select one option.
 7.	Click Create.  This will add a new “Hello World” example for the i.MX RT1060 to your Projects pane.
 
-## 5.3	Explore and Edit Project
+### 5.3	Explore and Edit Project
 The NXP MCUXpresso extension provides useful information for each project with a Project pane.  The developer can quickly determine the SDK type, Board, Device and SDK version for a project.  The view also provides a Components view that lists the software components available to a developer in the project.  The list uses icons to indicate if the component is used or not in the project.  Developers can add components to the project by clicking on the component.  This adds the component to the project Cmake file, so the project includes the component when being built.
 1.	View Project information in NXP Project pane
 Expand the different elements under the Projects pane.
@@ -105,7 +107,7 @@ Click on the hello_world.c file to open the main file in the Visual Studio Code 
 
 You have now modified the default project and are ready to build the project.
 
-## 5.4	Build Project
+### 5.4	Build Project
 The build process is configured when the project is created.  The user can initiate the build from an icon in the project view.  To the right of the project name, the gear wheel icon will start the build for that project.  You need to return to the MCUXpresso extension perspective by clicking the “X” icon in the left navigation pane.  You may still be in the Explorer perspective from prior section.
 1.	Click the gear wheel to the right of the hello_world project.
 This will start the build process.  The OUTPUT terminal tab at the bottom of the screen displays the build progress.
@@ -116,7 +118,7 @@ Clicking Rebuild or Clean Build will remove build artifacts from prior builds to
 
 The build process should complete with an exit code of 0… Success!
 
-## 5.5  Temporary Debug Probe Setting
+### 5.5  Temporary Debug Probe Setting
 Before debugging the application, the GDB timeout needs to be extended for some PCs. The CMSIS-DAP probe configuration as a USB storage device requires this increased timeout.  J-Link and LPC-Link probe firmware does not have the same requirement.
 >**Note:** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
 1.	To update the launch file, switch to the **Explorer view** (Ctrl+Shift+E) and open the file **hello_world > .vscode > launch.json**
@@ -130,7 +132,7 @@ Before debugging the application, the GDB timeout needs to be extended for some 
 
     ![remote timeout](./pictures/training-getstarted-5-5-2.png)
 
-## 5.6	Flash and Debug Project
+### 5.6	Flash and Debug Project
 MCUXpresso for Visual Studio Code allows users to program and debug projects for NXP microcontrollers.  These steps require that Debug Probe drivers are properly installed and configured.  MCUXpresso for Visual Studio Code allows the use of popular debug probes from NXP, Segger and PEmicro.  MCUXpresso Installer included the option to properly install support for the different debug probes.
 
 The built project output binary is flashed to the target board before launching a debug session.  The Debug session provides controls and views to help the developer analyze the operation of the project.  The following steps will show how to successfully flash and program the i.MX RT1060 evaluation kit.
@@ -175,7 +177,7 @@ The built project output binary is flashed to the target board before launching 
 
     ![SerialMonitor](./pictures/training-getstarted-5-6-6-8.png)
 
-## 5.7	Setting Breakpoints
+### 5.7	Setting Breakpoints
 1.	Add a Breakpoint to code.  Use Call Stack to navigate to subroutine of interest.  In this case main().
 
     Click main() under the Call Stack pane.
@@ -208,19 +210,19 @@ Click to the left of line 52.  A red icon will appear and an entry is added to B
 
 This completes this section of the lab.  You have imported and experimented with your first project within MCUXpresso for Visual Studio Code.
 
-#   6	Running an RTOS Project
+##   6	Running an RTOS Project
 The next part of the lab will demonstrate additional development features within VS Code.  Selecting an example that includes an RTOS adds additional debug tools for thread awareness.
 
-##  6.1	Import FreeRTOS Semaphore Project
+###  6.1	Import FreeRTOS Semaphore Project
 Repeat the same steps used to import the Hello World example in the prior section.  This SDK includes a FreeRTOS project that demonstrates the use of semaphores.  This example is useful for viewing the state and size of different threads.
 1.	Use the image below to help complete the steps to import the “freertos_sem” project.  Refer back to section 5.2 to review the required steps.
 
     ![Import RTOS Example](./pictures/training-getstarted-6-1-1.png)
 
-##  6.2	Build RTOS Project
+###  6.2	Build RTOS Project
 Build the freertos_sem project using the same steps from the hello_world project.  Refer to section 5.4 to review the details.
 
-##  6.3	Temporary Debug Probe Setting
+###  6.3	Temporary Debug Probe Setting
 You must follow same modification to the project degub configuration file. The GDB timeout needs to be extended for some PCs. The CMSIS-DAP probe configuration as a USB storage device requires this increased timeout.  J-Link and LPC-Link probe firmware does not have the same requirement.
 
 >**Note:** This step will not be required in future versions of the MCUXpresso Extension of VS Code.
@@ -235,7 +237,7 @@ You must follow same modification to the project degub configuration file. The G
 
     ![Remote Timeout](./pictures/training-getstarted-6-3-2.png)
 
-##  6.4	Flash and Debug RTOS Project
+###  6.4	Flash and Debug RTOS Project
 Start a debug session for the freertos_sem project.  Use the same steps learned in the hello_world project.
 
 >**Note #1:** Reminder to verify that the prior Debug session for Hello World was stopped.  The Debug Controls will still be visible if the debug session was not stopped.
@@ -278,7 +280,7 @@ Pause the program using the Debug Controls.  Notice the changes to the status of
 
 This completes the RTOS project section of the lab.
 
-#   7	Flash Programmer
+##   7	Flash Programmer
 The NXP extension for Visual Studio Code provides a user interface for Flash Programing.  The feature is easily accessible through the DEBUG PROBES view and also through the QUICKSTART PANEL.  The user can use all the features of the attached debug probe to flash a connected target. The following steps introduce the different capabilities.
 1.	Make the DEBUG PROBES view visible and make sure the needed probe is connected to the machine.
 2.	Select the LinkServer probe and click the **Open Flash Programmer** icon.
@@ -322,7 +324,7 @@ c:\NXP\LinkServer_1.0.13\LinkServer.exe flash --probe MRA0AQER MIMXRT1062xxxxA:M
 c:\NXP\LinkServer_1.0.13\LinkServer.exe flash --probe MRA0AQER MIMXRT1062xxxxA:MIMXRT1060-EVKB erase
 ```
 
-#  8	Image Info
+##  8	Image Info
 Developers have requested a popular view for inspecting the project image.  The MCUXpresso extension adds this view.  The structure of the project can be reviewed.  The following steps walk through the Hello World example to show the benefits of the view.
 
 Image Info is a visual utility used to display static function callgraph, memory usage and memory content over a provided build artifact (i.e. executable, library, object file).
@@ -343,7 +345,7 @@ Once loaded, the view will display three trees. Callgraph, Memory and File:
 ![Refresh Image](./pictures/training-getstarted-8-b.png)
 ![Refresh Image](./pictures/training-getstarted-8-c.png)
 
-##   8.1 Callgraph
+###   8.1 Callgraph
 Callgraph displays all the function calls in a tree. It also displays this additional information:
 -	Run address
 -	Depth of call
@@ -354,7 +356,7 @@ If a recursive call is identified, the callgraph only displays the second occurr
 
 ![Refresh Image](./pictures/training-getstarted-8-1-callgraph.png)
 
-##   8.2 Memory
+###   8.2 Memory
 Memory tree displays the identified memories (only for executable, not for object files) with this additional information:
 -	Start and end addresses
 -	Size of the memory
@@ -367,7 +369,7 @@ Each memory contains sections and then symbols, all of them containing various i
 
 >**Note:** Some difference might appear comparing sum of all symbols in a section and the size of used space in that section. This is because only summing symbols does not take into account padding and alignments.
 
-##  8.3 Toolbar options
+###  8.3 Toolbar options
 Once an image is loaded into this view, you have several view options:
 -	Refresh:  Will populate a built image from the last file selected
 
@@ -393,7 +395,7 @@ Once an image is loaded into this view, you have several view options:
     ![Refresh Image](./pictures/training-getstarted-8-3-nodes.png)
      
 
-#   9   Heap & Stack
+##   9   Heap & Stack
 MCUXpresso for Visual Studio Code provides a utility to view and track Heap and Stack consumption.  The tool currently supports Baremetal projects.  (Support is planned for RTOS)
 Heap memory is used to store dynamic variables.  Heap is allocated more dynamically, not as formal as the memory allocated for the Stack.  Heap overflow occurs when you have a large number of variables, or you continue to allocate memory without freeing it after.
 
@@ -401,7 +403,7 @@ Stack is used to store local variables wich are used inside of a called function
 
 This section will modify the existing Hello World project from the earlier section. (Alternatively, a new Hello World project can be created with a new Heap-Stack name)
 
-##  9.1 Initial Project Stack Usage
+###  9.1 Initial Project Stack Usage
 1.	Start Debug for the selected project.
 Click Debug play icon to the right of project.
 Notice the initial Heap and Stack values.
@@ -415,7 +417,7 @@ Hello World continues to not demand much memory.
 
 >**Note:** The Heap & Stack view can be included while in the Debug perspective.  In the MCUXpresso view, click on the Heap & Stack title and Drag the field to the Right of the editor.  The Heap & Stack view will snap to the right of the editor.
 
-##  9.2 Modify Project for Stack Overflow
+###  9.2 Modify Project for Stack Overflow
 1.	Navigate to the Explorer file view from the old or new hello_world project.
 
     ![Explorer Overflow](./pictures/training-getstarted-9-2-1.png)
@@ -454,10 +456,10 @@ Hello World continues to not demand much memory.
 
     The view will change to a Red overflow warning when the allocated stack memory exceeds 100%.
 
-#   10  Peripheral View
+##   10  Peripheral View
 Visual Studio Code provides a Peripheral View in the Debug perspective.  The view lists the different peripherals that are included in the project.  The tool shows the state of the registers that control these peripherals.  The values of the registers can be modified to test the affects caused by the changes.  The following steps shows how the tool can be used to view/change the state of GPIO on the i.MX RT1060 EVKB.
 
-##  10.1    Create GPIO Project
+###  10.1    Create GPIO Project
 A useful example for testing the GPIO drivers is the “igpio_led_output”.  The example toggles the state of an output LED.  The Peripheral view can display the GPIO port status and control registers.  This provides the developer access to the register values the microcontroller is manipulating.
 1.	Create a new “igpio_led_output” project.
 
@@ -467,7 +469,7 @@ A useful example for testing the GPIO drivers is the “igpio_led_output”.  Th
 
     ![Peripheral View Example](./pictures/training-getstarted-10-1-1.png)
 
-##  10.2    Temporary Debug Probe Settings
+###  10.2    Temporary Debug Probe Settings
 The project settings must be updated before the project can be properly debugged.  First, the GDB timeout needs to be extended for some PCs. The CMSIS-DAP probe configuration as a USB storage device requires this increased timeout.  J-Link and LPC-Link probe firmware does not have the same requirement.
 
 Second, the project settings must be updated to identify the location for the devices System View Description (SVD) file.  The SVD file for the i.MX RT1060 cross-over microcontroller is included in the imported SDK.  The file is located in the devices folder.  The typical file name is DEVICE_CORETYPE_CORENUMBER.xml.  For this RT1060 project you will provide the path to MIMXRT1062.xml.
@@ -502,7 +504,7 @@ This information must be added to the `launch.json` file, this allows the tool t
 
     >**Note:** Be sure to add the comma between the previous JSON node and the new `svdPath`.
 
-##  10.3    Setup Peripheral View
+###  10.3    Setup Peripheral View
 1.	Build and Debug Project clicking on the Debug icon.
 2.	Pause the Debug session using Debug Controls.
 The execution should be stopped in the main() while loop.  If not, open Call Stack and click main()
@@ -534,7 +536,7 @@ Drag it below the other tool in the right pane to separate them and display both
 The Peripheral View tool now lists all of the registers associated with the device.
 How do you locate the specific registers of interest in your project?
 
-##  10.4    Identify Peripheral of Interest
+###  10.4    Identify Peripheral of Interest
 Use the editor to explore the definitions for the LED in the GPIO Output project.  The editor will drive into the definitions within the project files and provide the GPIO assignment.  Follow the next steps to locate and pin these registers of interest into the Peripheral View tool:
 1.	View the parameters for GPIO_PortToggle() used in main().
 EXAMPLE_LED_GPIO represents the LED on the i.MX RT1060 EVK.
@@ -570,7 +572,7 @@ Right-Click on BOARD_LED_RED_GPIO, then select Go to Definition (F12)
 
     The LED will be on when assigned a high level ‘1’.
 
-##  10.5    View/Change State of Peripheral
+###  10.5    View/Change State of Peripheral
 The next steps will show how to view how the GPIO1 register changes when the example program runs.
 1.	Make sure the program is running.  You may need to click the Continue Debug button.
 2.	The igpio_led_output program toggles the value of the GPIO1 register.

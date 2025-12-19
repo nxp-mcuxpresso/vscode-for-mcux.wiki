@@ -1,49 +1,51 @@
+# Command line for MCUXpresso Installer
+
 The MCUXpresso Installer tool offers command-line support for installing available tools or checking the status of installed ones. The <code>MCUXpressoInstallerCLI</code> executable is included alongside the GUI executable on all operating systems.
 
 ## Help command
-* <code>-h, --help</code>
+* ``-h, --help``
 * Display help for commands.
 
 ## Check updates command
-* <code>--check-updates</code>
+* ``--check-updates``
 * Check if MCUXpresso Installer has updates.
 
 ## Version command
-* <code>-v, --version</code>
+* ``-v, --version``
 * Display the application version.
 
 ## Install command
-* <code>install | i</code>
+* ``install | i``
 * Used to install packages and components from MCUXpresso Installer.
 
 Options:
-* <code>-h, --help</code> - display help for install command. Provides details about options and the choices for arguments.
+* ``-h, --help`` - display help for install command. Provides details about options and the choices for arguments.
 
 ![MCUXpresso Installer - Install Help](./pictures/nxp-installer-cli-install-help.png)
-* <code>-a, --all</code> - install all packages available.
-* <code>-p, --packages <packages...></code> - install one or more packages.
-* <code>-c, --components <components...></code> - install one or more components.
-* <code>-d, --dump [file]</code> - export the installation log using json format.The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify components installation status. In the file, there are two details provided:
+* ``-a, --all`` - install all packages available.
+* ``-p, --packages <packages...>`` - install one or more packages.
+* ``-c, --components <components...>`` - install one or more components.
+* ``-d, --dump [file]`` - export the installation log using json format.The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify components installation status. In the file, there are two details provided:
     * envUpdate: marked as true when the MCUXpresso Installer added the component to the user's PATH
     * exitCode: represents the installation status, 0 for success, non-zero integer for failure with corresponding error code.
-* <code>--undo</code> - undo the latest components installation
+* ``--undo`` - undo the latest components installation
 
 ![MCUXpresso Installer - Install Packages and Components](./pictures/nxp-installer-cli-install.png)
 ![MCUXpresso Installer - Install Packages and Components](./pictures/nxp-installer-cli-undo.png)
 
 ## List command 
- * <code>list | l</code>
+ * ``list | l``
  * Used to give details about packages and components.
  
  Options:
-* <code>-h, --help</code> - display help for list command. Provides details about options and the choices for arguments.
-* <code>-a, --all</code> - list all packages and the status of components.
-* <code>-p, --packages <packages...></code> - this option has the possibility to see updates only for some packages.
-* <code>-c, --components <components...></code> - this option has the possibility to see updates only for some components.
-* <code>-d, --data</code> - list the data from yaml files which contains the relation between packages and components
+* ``-h, --help`` - display help for list command. Provides details about options and the choices for arguments.
+* ``-a, --all`` - list all packages and the status of components.
+* ``-p, --packages <packages...>`` - this option has the possibility to see updates only for some packages.
+* ``-c, --components <components...>`` - this option has the possibility to see updates only for some components.
+* ``-d, --data`` - list the data from yaml files which contains the relation between packages and components
 
 ![MCUXpresso Installer - List Packages and Components](./pictures/nxp-installer-cli-list.png)
-* <code>-e, --export [path]</code> - export the version report using json format. The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify packages and components status. In the file, there are multiple details provided:
+* ``-e, --export [path]`` - export the version report using json format. The user can provide the name of a new or existing json file. If the file is not provided, a reports directory is created in a default location (the MCUXpresso Installer installation path) and a new file is created there. This file can be used in automation systems to identify packages and components status. In the file, there are multiple details provided:
     * name: the name of the components
     * level: 
         * "info" (no action needed)
@@ -82,7 +84,7 @@ Options:
     ]
 }
 ```
-* <code>-u, --updates</code>  - this option can be added to the command to show only the components that need updates.
+* ``-u, --updates``  - this option can be added to the command to show only the components that need updates.
 
 ![MCUXpresso Installer - List updates from all packages](./pictures/nxp-installer-cli-list-all-updates.png)
 
@@ -99,4 +101,3 @@ Options:
 * The names of the packages are case insensitive: arm-gnu-toolchain.
 * A package name can match multiple packages: "toolchain" can be used for "Arm GNU Toolchain" and "Standalone Toolchain Add-ons" at the same time.
 
-[home](Home)

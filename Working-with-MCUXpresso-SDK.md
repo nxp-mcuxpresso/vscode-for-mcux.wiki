@@ -1,3 +1,5 @@
+# Working with MCUXpresso SDK
+
 NXP provides a large series of open source drivers, middleware, and reference example applications to speed your software development. These come in different flavors:
 
 - *[GitHub](https://github.com/NXPmicro/mcux-sdk)* repository
@@ -58,59 +60,10 @@ After agreeing to the license, the selected package will be downloaded and will 
 
 ## Create, build and debug the project
 
-For creating, building and debugging the project, the standard steps described in [create project](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project), [build](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#build-project) and [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation sections should be followed.
+For creating, building and debugging the project, the standard steps described in [create project](./Create-Project.md), [build](./Create-Project.md#build-project) and [debug](./Debug.md) documentation sections should be followed.
 
 >**Note:** For MCUXpresso SDK 2.x version, the examples are only imported as "Freestanding" projects. That means, the project files are copied in the newly created project folder, while the SDK needed files are kept as links in the reference MCUXpresso SDK folder. Being the single "App type" option, this is the default so the "App type" field is not displayed in the wizard form as it is for other repository choices.
 In comparison, for MCUXpresso SDK 24.12 version or newer, "Repository" and "Freestanding" options are available, so the user can choose between keeping the project example in the repository, or copying the project sources in an outside directory (freestanding).
-
-## Component management
-
-### SDK version 24.12 or newer
-
-When using SDK with version 24.12 or newer, component management is done using Kconfig configuration files. This can be easily controlled by using Kconfig graphical interface. To open Kconfig graphical interface go to the context menu of the project and select "Open Kconfig GUI Configuration" under the "Configure" group.
-
-![SDK open kernel configuration](./pictures/nxp-sdk-open-kernel_configuration.png)
-
-This will open guiconfig tool that allows selection on the available components.
-
-![SDK Kconfig interface](./pictures/nxp-sdk-kconfig.png)
-
-### SDK version 2.16 or older
-
-Each project has a "Manage Components" option for viewing and managing all MCUXpresso SDK available components. "Manage Components" option can be accessed from the icon next to the project or from the projects context menu under the "Configure" group options.
-
-![Manage components](./pictures/nxp-manage-components.png)
-
-![Manage components menu](./pictures/nxp-manage-components-alt.png)
-
-A view with the list of all the available components will become open, just select the needed component(s) and press "OK" to add them to your application.
-
-![Select components](./pictures/nxp-select-components.png)
-
-The component will be added in the component list inside CMakeLists.txt file.
-
-## Component management (Modern CMake)
-
-The support for Modern CMake is available starting with MCUXpresso SDK version 2.14.
-
-When a component is selected for a project, its dependencies are also added. This can be checked in "config.cmake" file.
-
-![Select component](./pictures/nxp-select-component-modern-cmake.png)
-
-![Config cmake](./pictures/nxp-config-cmake.png)
-
-If one of the selected components is not compatible with the other used components, an error message is displayed.
-
-![Dependencies error](./pictures/nxp-dependencies-error.png)
-
-When this happens, the user can investigate the issue by checking the dependencies of the selected components in the manifest file. The manifest file is located in the MCUXpresso SDK repository.
-
-Example: project "lpcxpresso55s69_hello_world", component "middleware_sdmmc_host_sdif_interrupt" and component "middleware_sdmmc_host_sdif_freertos".
-
-Manifest file:
-![Dependencies manifest file](./pictures/nxp-dependencies-manifest.png)
-
-If "middleware_sdmmc_host_sdif_interrupt" component was already added, then "middleware_sdmmc_host_sdif_freertos" component cannot be added.
 
 ## Build Configuration
 
@@ -207,7 +160,7 @@ In such cases, simply change the library hosting being used (as described below)
 
 ## Changing toolchain for an existing project
 
-When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project, but you may also change the toolchain for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Toolchain", you should now see the available toolchain options and select the desired value. The already associated toolchain is marked.
+When importing a project or an example from the repository you are required to choose a toolchain to be associated to the project. The associated toolchain can be modified later for an existing project. To change it, right-click on the project, navigate to "Configure", and select "Associate Toolchain". For more details, please refer to the [Toolchain Management Documentation](./Create-Project.md#toolchain-management).
 
 ![Associate toolchain](./pictures/nxp-associate-toolchain.png)
 
@@ -237,4 +190,4 @@ Example command to build the project appears in green. The command is constructe
 
 ![Build in terminal](./pictures/nxp-terminal-mcuxsdk-build-project.png)
 
-[home](Home)
+

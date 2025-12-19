@@ -1,6 +1,8 @@
+# Collaborative Work On Projects
+
 One typical scenario on collaborative work on projects is to share them across multiple machines with various operating systems using git for versioning and storage.
 
-# Source Control Management (SCM) / Git
+## Source Control Management (SCM) / Git
 
 VS Code natively integrates [source control management using Git](https://code.visualstudio.com/docs/sourcecontrol/overview). 
 
@@ -23,7 +25,7 @@ Also, some files are dynamically generated and should not be stored in a SCM. Th
 
 This file can be added in the gitignore file to be intentionally ignored by the SCM tracking.
 
-# Moving the project to another machine
+## Moving the project to another machine
 
 Two main methods are recommended to move a project between different machines:
 - Using a SCM software - Git is the typical one, natively integrated within VS Code
@@ -33,9 +35,9 @@ Regardless the used method, once a project is on a new machine, two main setting
 - the toolchain used to build the application. This can be achieved by selecting an existing one using Project Options -> Configure -> Associate Toolchain (for MCUXpresso SDK) or Project Options -> Configure -> Associate Zephyr SDK (for Zephyr project)
 - the source repository (if it is the case) integrated with the project. This can be done using Project Options -> Configure -> Associate Repository (for both MCUXpresso SDK and Zephyr projects).
 
-# Machine independent project
+## Machine independent project
 
-The above two elements (toolchain and repository paths) are typically absolute paths as they are not found inside the application project but somewhere else on disk. Still, to be able to have a "common" version on git that will not appear as modified each time the user is changing the paths, it is recommended to use variables (VS Code or environment ones). See [this section](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#variables-reference) for details on the variables capabilities and alternatives.
+The above two elements (toolchain and repository paths) are typically absolute paths as they are not found inside the application project but somewhere else on disk. Still, to be able to have a "common" version on git that will not appear as modified each time the user is changing the paths, it is recommended to use variables (VS Code or environment ones). See [this section](./Create-Project.md#variables-reference) for details on the variables capabilities and alternatives.
 
 One possible example for a MCUXpresso SDK based project:
 - using the toolchain provided by MCUXpresso Installer which is located on user home path, the path in mcuxpresso-tools.json can be written as:
@@ -51,4 +53,4 @@ One possible example for a MCUXpresso SDK based project:
     "path": "$env{NXP_SRC_REPO}"
 ```
 
-[home](Home)
+

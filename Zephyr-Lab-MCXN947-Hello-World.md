@@ -1,4 +1,6 @@
-#   Objectives
+# Zephyr Lab MCXN947 Hello World
+
+##   Objectives
 
 In this lab, you will learn:
 - How to import an example from the Zephyr Repo in the VS Code workspace
@@ -6,10 +8,10 @@ In this lab, you will learn:
 - How to connect the Serial Monitor for UART console
 - How to navigate and edit files in the Explorer view
 
-#   Hello_World Lab
+##   Hello_World Lab
 After successfully installing Zephyr and setting up the VS Code extension for MCUXpresso, let’s go through the detailed steps to run the Zephyr *hello_world* application on the FRDM-MCXN947.
 
-##  1. Import *hello_world*  
+###  1. Import *hello_world*  
 1.	To import the *hello_world* application from the Zephyr Repository, click **Import example from Repository** in the Quickstart Panel.
 
     ![Import example from repo](./pictures/training-zephyr-install-import-example.png)
@@ -25,7 +27,7 @@ Make sure that the board ends with `cpu0`.
     ![Import example project](./pictures/training-zephyr-mcxn947-hello-import.png)
     <br/>
 
-##  2. Build the application
+###  2. Build the application
 We need to build *hello_world* project to generate the application image. After the code builds without any errors, the application can be run on the board. 
 
 3.	Build the project by clicking the **Build Project** icon. 
@@ -36,7 +38,7 @@ We need to build *hello_world* project to generate the application image. After 
 
     ![Build output](./pictures/training-zephyr-mcxn947-hello-memory.png)
 
-##  3. Connect Serial Monitor to the board
+###  3. Connect Serial Monitor to the board
 To use the Serial Monitor integrated into VS Code, connect the USB Type-C cable to J17 to power the board. 
 The onboard debugger provides a USB-UART bridge to interface with the Serial monitor.
 
@@ -61,7 +63,7 @@ The onboard debugger provides a USB-UART bridge to interface with the Serial mon
      ![Settings for Serial Monitor](./pictures/training-zephyr-1-3-6.png)
      <br/>
 
-##  4. Debug the application
+###  4. Debug the application
 
 This section uses the GDB debugger to connect to the MCU, and program the flash.  
 
@@ -80,7 +82,7 @@ This section uses the GDB debugger to connect to the MCU, and program the flash.
      ![Hello_World printed to Console](./pictures/training-zephyr-mcxn947-hello-prints.png)
      <br/>
 
-##  5. Clean up after lab
+###  5. Clean up after lab
 
 This lab is completed.  But the following steps will clean up the VS Code workspace:
 
@@ -99,4 +101,4 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
     <br/>
 
 ---
->Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947)
+>Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947.md)

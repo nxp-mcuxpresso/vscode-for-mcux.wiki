@@ -1,4 +1,6 @@
-#   Objectives
+# Zephyr Lab RT1060 Kconfig
+
+##   Objectives
 In this lab, you will learn:
 - How to verify Kconfig settings for a Zephyr application
 - How to modify Kconfigs for an application
@@ -7,7 +9,7 @@ In this lab, you will learn:
 - How to change the compiler optimization **Kconfigs**
 - How to increase Kconfigs for stack sizes
 
-#  Kconfig Lab
+##  Kconfig Lab
 The software used to build Zephyr applications can be configured at build time to adapt for specific application and platform needs. Configuration is handled through Kernel Config (Kconfig), which is the same configuration system used by the Linux kernel. The goal is to support configuration without having to change any source code.
 
 Configuration options (often called symbols) are defined in Kconfig files, which also specify dependencies between symbols that determine what configurations are valid.  Kconfig definitions and settings come from many sources in the Zephyr tree, including:
@@ -29,10 +31,10 @@ Kconfigs can be defined as different types.  In this lab, we will explore 3 diff
 
 For Zephyr application development, typically Kconfig options are set at the application level.  This lab will give some simple examples to get familiar with how Kconfigs are modified for applications.  These lab sections include modifying the *prj.conf* file, which is the Kconfig file at the application level.  And also create a new board-specific Kconfig file, which configures the app when it is built for a specific board.
 
-##  1. Changing a Kconfig symbol for an application
+###  1. Changing a Kconfig symbol for an application
 First we will import a Zephyr sample application into VS Code, build it, explore the existing Kconfig symbols, and make a simple Kconfig change.  This section uses the *blinky* application, and will modify the application Kconfig in [prj.conf](https://github.com/zephyrproject-rtos/zephyr/blob/main/samples/basic/blinky/prj.conf).
 
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World).
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World.md).
 
     ![Import Zephyr Example](./pictures/training-zephyr-2-1-1.png)
     <br/>
@@ -135,21 +137,21 @@ Because the *.config* file is generated during the build, it is important to und
 16.	**Rebuild the blinky application**.  When the build finishes, the memory usage in the *Output view* shows a slight reduction in the flash size, since the Console subsystem has been removed from the application:
 
     ### CONFIG_CONSOLE = y	
-    | Memory region |        Size |  % Used 
-    |:--------------|------------:|-----------:
-    |FLASH:         |     30522 B |    0.36% 
-    |RAM:           |      4288 B |    0.01% 
+    | Memory region |    Size | % Used |
+    | :------------ | ------: | -----: |
+    | FLASH:        | 30522 B |  0.36% |
+    | RAM:          |  4288 B |  0.01% |
 
     ### CONFIG_CONSOLE = n
-    | Memory region |        Size |  % Used 
-    |:--------------|------------:|-----------:
-    |FLASH:         |     30398 B |    0.36%   
-    |RAM:           |      4288 B |    0.01%   
+    | Memory region |    Size | % Used |
+    | :------------ | ------: | -----: |
+    | FLASH:        | 30398 B |  0.36% |
+    | RAM:          |  4288 B |  0.01% |
 <br/>
 
 17.	If you debug the *blinky* application now with the Serial Monitor connected, you will find the app no longer prints the boot banner with the Console removed.  You can see the application still executes correctly with the LED blinking.
 
-##  2. *guiconfig* tool to explore Kconfig symbols 
+###  2. *guiconfig* tool to explore Kconfig symbols 
 In this section, we will introduce a tool integrated with Zephyr called *guiconfig*.  This is an interactive tool to explore and configure Kconfig symbols.  *Guiconfig* can be helpful to search for Kconfig symbols, see the different options, understand the dependencies with other symbols, and find where the symbols are located in the source files.  
 
 Zephyr offers two similar tools for this, the other is called *menuconfig*.  The difference is *menuconfig* is text-based for CLI, while *guiconfig* opens a new window and works with the mouse.  The MCUXpresso extension enables opening *guiconfig* for a project directly in VS Code.
@@ -227,18 +229,18 @@ But how does one find that these Kconfigs exist, or how to use them?  One option
 28.	In the MCUXpresso view, rebuild the *blinky* application.  At the end of the build, the memory usage shows a large increase in flash usage after optimizations are disabled.  But this change can also make the app much easier to debug.
 
     ### CONFIG_SIZE_OPTIMIZATIONS=y	
-    |Memory region  |       Size |  % Used
-    |---------------|-----------:|-----------:
-    |FLASH:         |    30398 B |    0.36%   
-    |RAM:           |     4288 B |    0.01%
+    | Memory region |    Size | % Used |
+    | ------------- | ------: | -----: |
+    | FLASH:        | 30398 B |  0.36% |
+    | RAM:          |  4288 B |  0.01% |
 
     ### CONFIG_NO_OPTIMIZATIONS=y
-    |Memory region  |       Size |  % Used
-    |---------------|-----------:|-----------:
-    |FLASH:         |  51210 B   |     0.61%
-    |RAM:           |   4352 B   |     0.01%
+    | Memory region |    Size | % Used |
+    | ------------- | ------: | -----: |
+    | FLASH:        | 51210 B |  0.61% |
+    | RAM:          |  4352 B |  0.01% |
 
-##  3. Board-specific Kconfigs for an application
+###  3. Board-specific Kconfigs for an application
 The previous sections set application Kconfigs using the app’s *prj.conf* file.  Kconfigs in the *prj.conf* apply across any hardware platform that app is built on.  Another option is to create a board-specific Kconfig file for the application.  This is useful when you want the same application to build on multiple boards, and may want different Kconfigs depending on the hardware.  This method is frequently used by the sample applications in the Zephyr repository, like [samples/net/zperf/boards/mimxrt1060_evk_mimxrt1062_qspi.conf](https://github.com/zephyrproject-rtos/zephyr/blob/main/samples/net/zperf/boards/mimxrt1060_evk_mimxrt1062_qspi.conf).  This lab section will give an example of setting board-specific Kconfigs for an app.
 
 In the last section, the lab steps disabled compiler optimizations to ease debugging.  A common consequence of disabling optimizations for an application is that a stack size may need to increase to enable the larger RAM requirement.  These steps will first intentionally overflow the existing stack size for the Main thread, and then increase the Main thread stack size using `CONFIG_MAIN_STACK_SIZE`.  Other stack size settings frequently used in Zephyr applications include:
@@ -332,11 +334,11 @@ This Kconfig lab is completed.  But the following steps will clean up the VS Cod
     ![Stop Serial Monitor](./pictures/training-zephyr-rt1060-stop-serial-monitor.png)
     <br/>
 
-# Additional Resources
+## Additional Resources
 [Kconfig Zephyr documentation](https://docs.zephyrproject.org/latest/build/kconfig/index.html)
 [Kconfig interactive tools: guiconfig and menuconfig ](https://docs.zephyrproject.org/latest/build/kconfig/menuconfig.html)
 [Kconfig symbols source, and how they are merged](https://docs.zephyrproject.org/latest/build/kconfig/setting.html#the-initial-configuration)
 Webinar with more Kconfig training: [Application Portability Made Easy With Zephyr OS and NXP](https://www.nxp.com/design/training/application-portability-made-easy-with-zephyr-os-and-nxp:TIP-APPLICATION-PORTABILITY-MADE-EASY-WITH-ZEPHYR)
 
 ---
-> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060)
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Zephyr-Getting-Started-RT1060.md)

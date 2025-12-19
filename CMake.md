@@ -1,3 +1,5 @@
+# CMake
+
 ## CMake Variables
 
 CMake variables can be defined and passed to CMake during builds. For example with Zephyr, building with a shield board uses a CMake variable to include the shield of the devicetree and Kconfigs in the build. When building for the [G1120B0MIPI](https://docs.zephyrproject.org/latest/boards/shields/g1120b0mipi/doc/index.html) display shield with command line, `-DSHIELD=g1120b0mipi` is added to the command for CMake.
@@ -18,4 +20,4 @@ You can define additional CMake variables to the `CMakePresets.json` file using 
 ![extra-args-build-config-ui](./pictures/nxp-ui-extra-cmake-args.png)
 
 
-[home](Home)
+

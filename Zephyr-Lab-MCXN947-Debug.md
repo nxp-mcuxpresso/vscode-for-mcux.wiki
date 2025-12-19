@@ -1,4 +1,6 @@
-#   Objectives
+# Zephyr Lab MCXN947 Debug
+
+##   Objectives
 In this lab, you will learn:
 - How to build and debug a Zephyr application in VS Code
 - How to use various debugging tools and controls
@@ -6,11 +8,11 @@ In this lab, you will learn:
 - How to view thread details in the debugger
 - How to enable and use the Peripheral view
 
-#   Debug Lab
+##   Debug Lab
 In this lab, we will go through detailed steps to run the Zephyr *Synchronization* sample application. The Debug lab includes steps to build/debug the application and details on debug tools/controls in VS Code. It also includes steps to enable thread awareness by setting up Kconfig symbols for the application example. We will take a closer look at key features like Thread status, Stack usage, Call Stack, Thread structure, and more.
 
-## 1.  Import *Synchronization* application example 
-Follow the steps to import the example, similar to the steps in the [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World).
+### 1.  Import *Synchronization* application example 
+Follow the steps to import the example, similar to the steps in the [Zephyr Lab MCXN947 Hello World](./Zephyr-Lab-MCXN947-Hello-World.md).
 
 1.	To import the *synchronization* application from the Zephyr Repository, click **Import Example from Repository** in the Quickstart Panel.  
 
@@ -27,8 +29,8 @@ Follow the steps to import the example, similar to the steps in the [Zephyr Lab 
         ![Import Synchronization](./pictures/Training-zephyr-mcxn947-debug-import-sync.png)
         <br/>
  
-##  2. Enable thread awareness and build the example
-To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [Zephyr Lab MCXN947 Kconfig](./Zephyr-Lab-MCXN947-Kconfig) guide.
+###  2. Enable thread awareness and build the example
+To enable thread awareness for debugging, we need to add specific Kconfig symbols to the application example. These steps will modify the *prj.conf* file and verify the generated *.config* file, similar to the [Zephyr Lab MCXN947 Kconfig](./Zephyr-Lab-MCXN947-Kconfig.md) guide.
 
 3.	Add the following Kconfig symbols to the **prj.conf** file and save the file (Ctrl+S):
 
@@ -51,7 +53,7 @@ To enable thread awareness for debugging, we need to add specific Kconfig symbol
     ![Build Output Results](./pictures/Training-zephyr-mcxn947-debug-sync-built.png)
     <br/>
 
-To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation) guide and follow the steps to import the MCUXpresso SDK repository.
+To enable the Peripheral view in VS Code for debugging, we need to edit the debugger `launch.json` file, and add the `svdPath` pointing to the SVD file.  The SVD files are located in a repository included with the MCUXpresso SDK.  Please refer to the [Zephyr Lab Installation and Preparation](./Zephyr-Lab-Installation-and-Preparation.md) guide and follow the steps to import the MCUXpresso SDK repository.
 
 5.	Switch to the **Explorer view** (Ctrl+Shift+E) and open the file
 
@@ -66,7 +68,7 @@ To enable the Peripheral view in VS Code for debugging, we need to edit the debu
     ![SVD Path Added](./pictures/Training-zephyr-mcxn947-debug-svd-file.png)
     <br/>
 
-##  3. Exploring Debug Tools and Controls 
+###  3. Exploring Debug Tools and Controls 
 After building the application and enabling thread awareness, let’s explore the debug tools and controls in the Run and Debug view. 
 
 6.	If not already connected to the board, connect the USB Type-C cable to J17, to power and debug the board. Connect the Serial monitor to the board’s COM port and click **Start Monitoring**. 
@@ -94,7 +96,7 @@ After building the application and enabling thread awareness, let’s explore th
     ![Serial Monitor Output](./pictures/Training-zephyr-mcxn947-debug-sync-prints.png)
     <br/>
 
-##  4. Debugging with Thread awareness – RTOS Details
+###  4. Debugging with Thread awareness – RTOS Details
 The synchronization application has two threads (threadA and threadB) taking turns printing a message to the console. The example uses semaphores to synchronize the two tasks. 
 
 10.	While the debug session is active, go to the **Run and Debug** view, and open the source file with the main() subroutine in the editor.
@@ -144,7 +146,7 @@ The synchronization application has two threads (threadA and threadB) taking tur
     ![Peripheral View LPUART4](./pictures/Training-zephyr-mcxn947-debug-peripheral-view-lpuart4.png)
     <br/>    
 
-##  5. Clean up after lab
+###  5. Clean up after lab
 This lab is completed.  But the following steps will clean up the VS Code workspace:
 
 15.	 Click **Stop** to end the debug session.
@@ -159,11 +161,11 @@ This lab is completed.  But the following steps will clean up the VS Code worksp
     ![Stop Serial Monitor](./pictures/Training-zephyr-mcxn947-stop-serial-monitor.png)
     <br/>
 
-# Additional Resources
+## Additional Resources
 [VS Code Debugging](https://code.visualstudio.com/docs/editor/debugging)
-[Peripherals View](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Peripherals)
-[RTOS Details View](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/RTOS-Details)
+[Peripherals View](./Peripherals.md)
+[RTOS Details View](./RTOS-Details.md)
 
 
 ---
-> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947)
+> Lab completed.  Return to the MCXN947 Zephyr Labs Overview [Training Zephyr Getting Started MCXN947](./Training-Zephyr-Getting-Started-MCXN947.md)

@@ -1,18 +1,19 @@
-VS Code extension works with ConfigTools standalone version
+# Working with MCUXpresso Config Tools
 
-## Download and install MCUXpresso Config Tools
+The MCUXpresso Config Tools is a suite of evaluation and configuration tools that helps you from initial evaluation to production software development. The MCUXpresso for VS Code extension integrates with the MCUXpresso Config Tools for a seamless development experience.
 
-Standalone MCUXpresso Config Tools can be downloaded from:
+## Install MCUXpresso Config Tools
 
-Download standalone version of [MCUXpresso Config Tools](https://www.nxp.com/configtools).
+You can install the standalone MCUXpresso Config Tools using the MCUXpresso Installer.
 
-After install, you can use MCUXpresso Config Tools from the VS Code extension.
+    In MCUXpresso for VS Code extension, navigate to Quickstart Panel → Open MCUXpresso Installer.
+    Select and install MCUXpresso Configuration Tools.
+
+After installation, you can use MCUXpresso Config Tools from the MCUXpresso for VS Code extension.
 
 ## Use MCUXpresso Config Tools
 
->Note: MCUXpresso Config Tools do not support toolchain projects based on the west build system. For such projects the update of the import and export of generated files have to be managed manually, see the section 'Github SDK projects' below.
-
-Open your MCUXpresso for VS Code extension and right click on the project you want to configure using MCUXpresso Config Tools and choose -> Open with MCUXpresso Config Tools.
+Open MCUXpresso for VS Code extension, right click on the project you want to configure using MCUXpresso Config Tools and choose "Open with MCUXpresso Config Tools".
 
 ![Open Project Configuration](./pictures/nxp-configtools.png)
 
@@ -20,9 +21,11 @@ If the MCUXpresso Config Tools has been installed in a location different than t
 
 ![Provide Installation Path](./pictures/nxp-configtools-provide-installation-path.png)
 
-MCUXpresso Config Tools will open and load the configuration for the selected project.
+The chosen MCUXpresso Config Tools path is set in MCUXpresso for VS Code extension settings, and it is used by default. When a newer MCUXpresso Config Tools version is found in the local file system, you will be notified with the option of updating the MCUXpresso Config Tools version in settings.
 
->Note: Starting with MCUXpresso SDK 25.0
+![Update Installation Path](./pictures/nxp-configtools-update-version.png)
+
+MCUXpresso Config Tools will open and load the configuration for the selected project.
 
 For Zephyr project the MCUXpresso Config Tools will open with the choice of creating a new configuration for Zephyr RTOS.
 
@@ -30,46 +33,44 @@ For Zephyr project the MCUXpresso Config Tools will open with the choice of crea
 
 For further details on using the MCUXpresso Config Tools please refer to the [Desktop MCUXpresso Config Tools User Guide](https://www.nxp.com/webapp/Download?colCode=GSMCUXCTUG)
 
+## MCUXpresso SDK 25.9 (or newer) projects
 
-## Github SDK projects
+Integration with MCUXpresso Config Tools for MCUXpresso SDK 25.9 (or newer) projects is performed in one or two stages, depending on the version of MCUXpresso Config Tools version. This scenario applies for Matter projects as well.
 
-The following steps describe how to modify pins or clocks configuration in the projects based on the west tool build system available via SDK GitHub repository.
+Common workflow: 
+1. Use the MCUXpresso for VS Code extension to create ([Create project](Create-Project)) or import project.
+2. Right click on the project and choose "Open with MCUXpresso Config Tools".
+Compatibility version checks between MCUXpresso for VSCode extension, MCUXpresso SDK and MCUXpresso Config Tools are performed at this point:
 
-1. Launch the standalone MCUXpresso Config Tools desktop application.
-2. Click on the `Cancel` button in the Start development dialog
-3. Select `File > Import...` menu command and select `Import Source` option
+    To open MCUXpresso Config Tools with the support for SDK 25.9 (or newer) project, the following minimum versions are required:
+    - MCUXpresso for VS Code extension minimum version 25.9
+    - MCUXpresso Config Tools minimum version 25.09
+    - MCUXpresso SDK / Matter MCUXpresso SDK: 25.9 version or later
 
-   ![Import dialog](./pictures/cfg-tools-import.png)
+    Without these minimum requirements MCUXpresso Config Tools will open without loading a corresponding configuration for the project.
 
-   
-4. In the import dialog click the browse button and locate the pin_mux.c that is used by the project.
+    For the capability to apply in MCUXpresso for VS Code project changes performed in MCUXpresso Config Tools, the following minimum versions are required:
+    - MCUXpresso for VS Code extension minimum version 25.12
+    - MCUXpresso Config Tools minimum version 25.12
+    - MCUXpresso SDK minimum version 25.12
 
-    ![Import dialog](./pictures/cfg-tools-import-file-select.png)
+    Without these minimum requirements MCUXpresso for VS Code extension will not be able to apply changes generated in MCUXpresso Config Tools. To fully benefit from the integration of MCUXpresso for VS Code extension with MCUXpresso Config Tools we suggest upgrading to latest versions of MCUXpresso Config Tools, MCUXpresso for VS Code extension and MCUXpresso SDK.
 
-5. Then confirm the import by clicking the Finish button.
+    >**Note:** For MCUXpresso SDK 25.9 projects, MCUXpresso Config Tools will open with the corresponding configuration, but applying changes in MCUXpresso for VS Code extension will not be available. 
+    
+    >**Note:** Applying changes for Matter MCUXpresso SDK projects will be available only for releases with integrated SDK version newer than 25.12.
+    
+3. Do the configuration-specific changes inside MCUXpresso Config Tools.
+4. Generate/update code in MCUXpresso Config Tools.
+If minimum requirements are met for applying the changes in MCUXpresso for VS Code extension, note the message in MCUXpresso Config Tools that redirects you to MCUXpresso for VS Code extension and go on with the next steps.
 
-    ![Import dialog](./pictures/cfg-tools-import-finish.png)
+![Update Code](./pictures/nxp-configtools-apply-message.png)
 
+5. Go to MCUXpresso for VS Code extension, note that it automatically detects changes made in MCUXpresso Config Tools and prompts you to apply those changes. Even when updates have been done multiple times in MCUXpresso Config Tools, only one action of "Apply changes" is needed in MCUXpresso for VS Code extension.
+By default, all needed changes are checked in the "Apply changes" checkbox, but you have the option of applying partial changes.
 
-Now the configuration is imported from the information stored in the selected file including the processor selection. 
+![Apply Changes](./pictures/nxp-configtools-quick-pick.png)
 
-6. If you would like to import the clocks configuration, repeat the steps from step 3, except that locate and select the clock_config.c file instead.
+6. Press OK in the quick pick to apply the selected changes. Progress message is visible until the action has finished.
 
-7. Save the configuration using the menu command `File > Save...`. Specify a name for the .mex file and save it into the project folder or some temporary folder on the disk. 
-
-8. Use the MCUXpresso Config Tools to add or modify pins or clocks configuration.
-
->Note: In case you are using multi-core MCU, you might encounter a problem that active core is not selected. In such case, select the appropriate core by using the `File > Select Core` command. Please note that the active should match with the core configured at functional group properties dialog in the individual tools.
-
-9. After you have the configuration ready in the MCUXpresso Config Tools, click on the Update Code button and confirm the Update Files dialog with OK button.  This will write the generated files into the 'board' subfolder at the .mex file location. 
-
-    ![Import dialog](./pictures/cfg-tools-update-code.png)
-
-10. Now the files generated by MCUXpresso Config Tools are available on the disk in the board folder.
-**You need to replace the original files used by your project or modify the toolchain project files to reference the newly generated files so they are used in the build.**
-
->Note: Please note that board files in the SDK repository are shared. They can be found under the {sdk_repo}/mcuxsdk/examples/_board/{your_board}/{example}... folder. When you overwrite them at the original location, other projects using them will be influenced.
-
->Tip: For furhter modification of the configuation later, you can open the saved .mex file instead of  importing the configuration from the generated files.
-
-[home](Home)
+![Apply Changes](./pictures/nxp-configtools-apply-changes.png)

@@ -1,3 +1,5 @@
+# Git Authentication
+
 Sometimes, it may be necessary to access Git repositories that require authentication. For instance, custom remote repositories, that may require authentication via HTTPS or SSH key, can be imported and registered into the extension.
 
 ## HTTPS Authentication
@@ -22,4 +24,3 @@ Upon using an SSH repository URL in a control, an instance of the SSH agent will
 
 If the password is incorrect, a new input will be shown. To exit the prompt, the user can press **'Enter'** with an empty passphrase or **'Escape'**.
 
-[home](Home)

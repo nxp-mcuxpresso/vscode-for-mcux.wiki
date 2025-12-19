@@ -1,3 +1,5 @@
+# New Project Wizard
+
 ## Introduction
 
 New Project Wizard can be used to generate a minimal project from scratch. The Wizard can be found in the QUICKSTART PANEL.

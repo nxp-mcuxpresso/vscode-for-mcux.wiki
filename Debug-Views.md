@@ -1,3 +1,5 @@
+# Debug Views
+
 ## Run Control
 ### Debug Toolbar
 Once a debug session starts, the **Debug toolbar** will appear on the top of the window.
@@ -267,4 +269,4 @@ In this version, ANALYSIS view has the capability to load an existing [Energy Me
 
 Additionally, this view provides the SWO clock configuration utility as a setup prerequisites for working with [SWO ITM](SWO).
 
-[home](Home)
+

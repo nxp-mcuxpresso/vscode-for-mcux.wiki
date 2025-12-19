@@ -1,3 +1,5 @@
+# Linked Projects
+
 Various software repositories offer mechanisms to generate one or multiple binary images to be integrated in more complex applications: multicore, TrustZone (with secure and none secure applications), libraries to be included in other projects, etc.
 
 This is the case when multiple projects contribute to the same target application.

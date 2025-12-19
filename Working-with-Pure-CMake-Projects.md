@@ -1,3 +1,5 @@
+# Working with Pure CMake Projects
+
 ## Pure CMake Projects
 
 SDKs built on the *[MCUXpresso SDK Builder](https://mcuxpresso.nxp.com/en/welcome)* support downloading standalone examples, as opposed to the full SDK archive. These standalone projects do not require an SDK, instead relying only on CMake and the included files.
@@ -26,6 +28,5 @@ Associating a repository to a pure CMake project is optionally, but it can be do
 
 ## Building and debugging the project
 
-For building and debugging the project, the standard steps described in [build](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Create-Project#build-project) and [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation sections should be followed.
+For building and debugging the project, the standard steps described in [build](./Create-Project.md#build-project) and [debug](./Debug.md) documentation sections should be followed.
 
-[home](Home)

@@ -1,12 +1,14 @@
-# Overview
+# Serial Memory Quick Start Guide
+
+## Overview
 
 The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamlines serial memory configuration and validation for NXP microcontrollers. With an intuitive graphical interface, developers can easily configure memory parameters, validate settings on real hardware, and generate FCB binaries—all without leaving VS Code.
 
-**Note**: This user guide is for NXP Serial Memory Tool version 25.9. For the latest updates and information, check the extension marketplace page.
+>**Note**: This user guide applies to NXP Serial Memory Tool version 25.12. For the latest updates and information, check the extension marketplace [page](https://marketplace.visualstudio.com/items?itemName=NXPSemiconductors.flexspi).
 
-**Note**: The software is subject to the [NXP software license agreement](https://www.nxp.com/docs/en/disclaimer/LA_OPT_NXP_SW.html).
+>**Note**: The software is subject to the [NXP software license agreement](https://www.nxp.com/docs/en/disclaimer/LA_OPT_NXP_SW.html).
 
-# Key features
+## Key features
 
 - Serial memory configuration and validation
 - Real-time validation
@@ -15,33 +17,34 @@ The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamline
 - Import/save capability
 - FCB generation
 - User-friendly UI for creating and modifying the memory lookup table
+- Link a C project to apply configurations changes
 
-# System requirements
+## System requirements
 
-## Supported operating systems
+### Supported operating systems
 
 - Windows 10 (64-bit)
 - Windows 11 (64-bit)
 
-## Software requirements
+### Software requirements
 
 - Visual Studio Code (the latest version is recommended)
 - Python environment (the tool configures this automatically)
 
-## Hardware support
+### Hardware support
 
 - RT1180 microcontroller family
 
-# Installation
+## Installation
 
-## Installing the extension
+### Installing the extension
 
 - Open Visual Studio Code
 - Go to the **Extensions** view (Ctrl+Shift+X)
 - Search for "Serial Memory Tool for VS Code"
 - Click **Install**
 
-## Setting up the Python environment
+### Setting up the Python environment
 
 1. After installation, the **Install Toolchain** button appears in the tool interface.
 
@@ -52,9 +55,9 @@ The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamline
 
     ![Install Toolchain Notification](serialmemory/_images/install_toolchain_notification_icon.png)
 
-# Getting started
+## Getting started
 
-## Working with Serial Memory Tool
+### Working with Serial Memory Tool
 
 1. Open VS Code
 2. Access the Serial Memory Tool:
@@ -92,13 +95,30 @@ The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamline
 - Memory LUT Configuration provides the option to add or remove LUT commands as it is needed for advanced memory configurations.
 
     ![Memory LUT Config](serialmemory/_images/memory_lut_configuration.png)
+    
+- To save any configuration changes, press Ctrl+S or navigate to **File->Save**.
 
-- If the configuration is changed, it is called a "Custom" configuration and the Save Configuration button becomes active.
+    ![Save configuration](serialmemory/_images/save_configuration.png)
 
-    ![Save Config](serialmemory/_images/save_configuration.png)
+5. Link an SDK C project (optional):
 
-5. Board detection:
+- Click the **Link C Project** button to associate the current configuration with an SDK C project.
 
+    ![Link C project](serialmemory/_images/link_c_project.png)
+
+- Select the project folder containing the SDK C project files.
+- Once linked, **Editing mode** is enabled for configuration modifications. All modified files will be listed in the **Modified Files** section.
+
+    ![Editing SDK files](serialmemory/_images/editing_sdk_files.png)
+
+- Changes are highlighted in the project explorer and can be reviewed before validation.
+
+    ![Highlighted changes](serialmemory/_images/code_highlighted.png)
+
+6. Board detection:
+
+- Before connecting, ensure the board is configured to boot in Serial Downloader mode. 
+- Connect one cable to the USB_OTG1 for the Serial Downloader interface and the second cable to the Debug USB port for UART communication.
 - A connected board can be detected using the "Refresh current connection" button available in the Connection group.
 
     ![Refresh Connection](serialmemory/_images/refresh_connection.png)
@@ -108,7 +128,7 @@ The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamline
 
     ![Board Detection](serialmemory/_images/board_detection.png)
 
-6. Validate configuration by executing tests on the target:
+7. Validate configuration by executing tests on the target:
 
 ***Configure test parameters:***
 
@@ -129,39 +149,36 @@ The **NXP Serial Memory Tool** is a Visual Studio Code extension that streamline
 
 - The Test execution log is displayed in the **Serial Memory Tool for VS Code** console that is automatically opened in the bottom once a test is started.
 
-7. **Save / Import configuration:**
+8. **Import configuration:**
 
-- Save and Import buttons are available in the top right corner in the "MCU & Memory" panel.
-- Saved -> The **Save** button is enabled after the default configuration is modified.
-
-    ![Save Config](serialmemory/_images/save_configuration.png)
+- The **Import** button is located in the top-right corner in the "MCU & Memory" panel.
 
 - Imported -> A saved configuration can be imported using the import button.
 
-    ![Import Config](serialmemory/_images/import_configuration.png)
+    ![Import configuration](serialmemory/_images/import_configuration.png "Import configuration")
 
-8. Generate FCB:
+9. Generate FCB:
 
 - The **FCB** button is available in the top-right corner in the "MCU & Memory" panel.
 - To generate and save FCB binary, use the **Generate FCB** button.
 
     ![Generate FCB](serialmemory/_images/generate_fcb.png)
 
-## Basic workflow
+### Basic workflow
 
 ```
 Start Tool → Select MCU and Memory Chip → Configure Memory Settings → Board detection → Validate Configuration by executing tests on target -> Generate FCB or save configuration
 ```
 
-## User interface overview
+### User interface overview
 
-### Main interface components
+#### Main interface components
 
-#### Welcome Panel
+##### Welcome Panel
 
 The Welcome Panel is located in the top-right corner of the interface and serves as the starting point for toolchain management and initial setup. It provides access to options such as installing and managing the toolchain, allowing users to configure their development environment. Through this panel, it is possible execute commands to install the toolchain, uninstall it if needed, and check for available updates to ensure the setup remains current and functional.
 
-#### Device selection panel (MCU & Memory)
+##### Device selection panel (MCU & Memory)
 
 This panel is located at the top of the interface, making it easily accessible as the starting point for configuration. The panel allows choosing the target microcontroller unit (MCU) and the memory chip you intend to work with. This selection is essential for tailoring the configuration and generation process to your specific hardware setup. Currently, the RT1180 microcontroller is available for selection. Additional devices will be supported in future updates.
 
@@ -171,7 +188,7 @@ Panel sections:
 - Memory Chip selection: Select the memory chip that will be paired with the chosen MCU.
 - Import / Save / Generate FCB Buttons: Use these buttons to import existing configurations, save your current setup, or generate the Flash Configuration Block (FCB) based on your selections.
 
-#### Configuration panel
+##### Configuration panel
 
 The Configuration Panel is located in the center area of the interface and is used to set up parameters for serial memory. 
 
@@ -182,19 +199,19 @@ Panel sections:
 - FlexSPI connection configuration
 - Memory LUT Configuration
 
-#### Tests panel
+##### Tests panel
 
 The Tests Panel is located on the right side of the center area and is designed to display validation results and errors. It features validation, providing feedback on the correctness of the configuration, and indicates whether the current setup passes or fails. This helps users identify and resolve issues, ensuring an accurate configuration process.
 
-#### Connection panel
+##### Connection panel
 
 The Connection Panel is located at the bottom right side of the interface and is used to detect whether a development board is connected. It shows the current connection status and allows users to manually refresh the connection by clicking the **Refresh connection** button. This helps ensure that the system is properly linked to the hardware before proceeding with further configuration or testing.
 
-## Troubleshooting
+### Troubleshooting
 
 This chapter contains known problems and recommended solutions.
 
-### Issue: tool does not start
+#### Issue: tool does not start
 
 **Symptoms:** Extension loads but the tool interface does not appear.
 
@@ -206,7 +223,7 @@ This chapter contains known problems and recommended solutions.
 4. Reinstall Toolchain using "Install Toolchain" button
 5. Check VS Code output panel for error messages
 
-### Issue: device is not recognized
+#### Issue: device is not recognized
 
 **Symptoms:** RT1180 does not appear in the device list.
 
@@ -216,11 +233,11 @@ This chapter contains known problems and recommended solutions.
 2. Update the extension to the latest version
 3. Check system requirements
 
-## Known issues and limitations
+### Known issues and limitations
 
 This chapter contains limitations and possible workaround.
 
-### Current limitations
+#### Current limitations
 
 1. Operating system support:
 
@@ -232,19 +249,19 @@ This chapter contains limitations and possible workaround.
 - Limited to RT1180 microcontroller family
 - Additional device support is in development
 
-### Workarounds
+#### Workarounds
 
-#### Unsupported operating systems
+##### Unsupported operating systems
 
 - Use a Windows virtual machine
 - Wait for future OS support updates
 
-#### Additional device support
+##### Additional device support
 
 - Check for extension updates regularly
 - Contact NXP support for roadmap information
 
-# References
+## References
 
 1. **Documentation:**
 
@@ -263,13 +280,14 @@ This chapter contains limitations and possible workaround.
 - Contact your local NXP representative (link - TBD)
 
 
-# Revision history 
+## Revision history 
 
 |Document ID|Release date|Description|
 |-----------|------------|-----------|
-|UG10328 v.1.0| 24 September 2025  |Initial version.|
+|UG10328 v.2.0| 12 December 2025 |Updated for 25.12.|
+|UG10328 v.1.0| 4 December 2025  |Initial version.|
 
-# Note about the source code in the document
+## Note about the source code in the document
 
 Example code shown in this document has the following copyright and BSD-3-Clause license:
 
@@ -284,9 +302,9 @@ Copyright 2025 NXP Redistribution and use in source and binary forms, with or wi
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES \(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION\) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT \(INCLUDING NEGLIGENCE OR OTHERWISE\) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## Legal information
+### Legal information
 
-### Definitions
+#### Definitions
 
 **Draft** — A draft status on a document indicates that the content is still under internal review and subject to formal approval, which may result in modifications or additions. NXP Semiconductors does not give any representations or warranties as to the accuracy or completeness of information included in a draft version of a document and shall have no liability for the consequences of use of such information.
 
@@ -324,11 +342,11 @@ In the event that customer uses the product for design-in and use in automotive 
 
 Customer shall select products with security features that best meet rules, regulations, and standards of the intended application and make the ultimate design decisions regarding its products and is solely responsible for compliance with all legal, regulatory, and security related requirements concerning its products, regardless of any information or support that may be provided by NXP.
 
-NXP has a Product Security Incident Response Team \(PSIRT\) \(reachable at [PSIRT@nxp.com](mailto:PSIRT@nxp.com)\) that manages the investigation, reporting, and solution release to security vulnerabilities of NXP products.
+NXP has a Product Security Incident Response Team \(PSIRT\) (reachable at [PSIRT@nxp.com](mailto:PSIRT@nxp.com)) that manages the investigation, reporting, and solution release to security vulnerabilities of NXP products.
 
 **NXP B.V.** — NXP B.V. is not an operating company and it does not distribute or sell products.
 
-### Trademarks
+#### Trademarks
 
 Notice: All referenced brands, product names, service names, and trademarks are the property of their respective owners.
 

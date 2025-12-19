@@ -1,0 +1,20 @@
+{% extends "!footer.html" %}
+{% block contentinfo %}
+<p>
+    {%- if show_copyright %}
+    Copyright {{ copyright }}.
+    {%- endif %}
+
+    {%- if last_updated %}
+    <span class="lastupdated">
+        Last generated on {{ last_updated }}; branch {{ branch_info }}, revision {{ rev_info }}.
+    </span>
+    {%- endif -%}
+</p>
+<div class="footer-info">
+    <p>Use the <a href="https://github.com/nxp-mcuxpresso/vscode-for-mcux/issues">GitHub Issues</a> section to report
+        ambiguities or problems encountered in this documentation. For
+        MCUXpresso for Visual Studio Code extension issues, feedback or search for solutions and ideas please follow <a
+            href="https://community.nxp.com/t5/MCUXpresso-for-VSCode/bd-p/mcuxpresso-vscode">Community page</a>.</p>
+</div>
+{% endblock %}

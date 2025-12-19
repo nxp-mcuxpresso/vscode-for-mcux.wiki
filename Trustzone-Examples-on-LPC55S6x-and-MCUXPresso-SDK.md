@@ -1,3 +1,5 @@
+# TrustZone Examples on LPC55S6x and MCUXPresso SDK
+
 The following are required to follow this chapter:
 
 - MCUXpresso for VS Code v1.0 or later
@@ -26,7 +28,7 @@ First, ensure you have imported SDK version (at least) 2.13 for the LPCXpresso55
 
 ![TrustZone Imported Repo](./pictures/nxp-tz-importedrepo.png)
 
-Also, use [MCUXpresso Installer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) to install at least ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
+Also, use [MCUXpresso Installer](./Dependency-Installation.md) to install at least ARM GNU toolchain component plus a Debug Probe software dedicated for your available debug probe (LinkServer, SEGGER J-Link, or PEmicro).
 
 From the Quickstart view, select the 'Import Example from Repository', then select the imported repository, toolchain, and the LPCXpresso55S69 board.
 
@@ -155,7 +157,7 @@ It is possible to program an image into flash that when run prevents further deb
 - Disconnect the USB cable from your board to remove power
 - Place a jumper on the ISP header (J10) - this will prevent the board booting the image in flash by forcing the MCU to enter ISP mode
 - Now reconnect the USB cable to Debug Link connector (P6)
-- Select [Flash Programmer](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Flash) (from QUICKSTART PANEL view or directly from the DEBUG PROBES view) - and use this to mass erase the flash
+- Select [Flash Programmer](./Flash.md) (from QUICKSTART PANEL view or directly from the DEBUG PROBES view) - and use this to mass erase the flash
 
 If this succeeds, then:
 

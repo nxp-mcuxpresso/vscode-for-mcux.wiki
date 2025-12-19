@@ -1,4 +1,6 @@
-#   Objectives
+# Zephyr Lab RT1060 Devicetree
+
+##   Objectives
 In this lab, you will learn:
 - How to use the MCUXpresso Device Tree viewer for VS Code
 - How to verify devicetree settings for a Zephyr application
@@ -7,10 +9,10 @@ In this lab, you will learn:
 - How to change the devicetree pin properties for GPIO
 - How to change the baud rate property for a UART in the devicetree
 
-#   Devicetree Lab
+##   Devicetree Lab
 This lab uses the Zephyr [*button* sample application](https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/basic/button), which reacts when a button on the board is pressed.  The following sections will make changes to the devicetree, and use the *button* sample to confirm these changes.  These devicetree changes include the polarity of the GPIO signal for the button, and the baud rate of the Console UART.
 
-##  1. Devicetree Overview
+###  1. Devicetree Overview
 A devicetree is a hierarchical data structure that is used to describe and configure hardware.  Like Linux, Zephyr uses devicetree to describe the hardware platform.  Unlike Linux, Zephyr’s devicetree uses very little memory, is static, and set at build-time.  
 
 The devicetree is a hierarchy of nodes and sub-nodes.  A node typically describes a hardware component.  Nodes have properties that describe the characteristics of the node, and can be used to configure the hardware.  Below is an example of a GPIO node from the [MIMXRT1060-EVK devicetree board file](https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/arm/mimxrt1060_evk/mimxrt1060_evk.dts).  This is the GPIO signal connected to the button on the board.  The node name is `button-1`, and has a node label `user_button`.  The properties of this node tie it to GPIO port5 pin0, and configure it as an active-low signal with a pull-up resistor enabled.  In this lab, we will change the property of this pin to active-high, and confirm how this changes the behavior of the *button* sample application.
@@ -45,12 +47,12 @@ Devicetrees can also include chosen nodes.  Chosen nodes are similar to aliases,
         };
 ```
 
-##  2. Explore with the MCUXpresso Device Tree viewer
+###  2. Explore with the MCUXpresso Device Tree viewer
 First we will import the Zephyr *button* sample application into VS Code, build it, and explore the devicetree.  
 
 This lab focuses on using the Devicetree Viewer included in the MCUXpresso extension.  The Viewer enables a user to confirm the settings in the devicetree, and help find the source that specifies those settings.  There is another option to confirm the devicetree without the Viewer.  When an application is built, the tools generate a file `zephyr.dts` which lists the final merged devicetree used during that build.  The build generates a build folder, and this file is located at `<build path>/zephyr/zephyr.dts`.
 
-1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World).
+1.	Open VS Code.  In the Quickstart Panel, click **Import Example from Repository**.  If needed, the steps to import an example, build, and debug it are included in [Zephyr Lab RT1060 Hello World](./Zephyr-Lab-RT1060-Hello-World.md).
 
     ![Import Repository](./pictures/training-zephyr-install-import-example.png)
     <br/>
@@ -151,7 +153,7 @@ Because `sw0` is an alias, notice the Device Tree viewer also shows us the full 
     ![Button Node Properties](./pictures/training-zephyr-4-2-15.png)
     <br/>
 
-##  3. Modify a board devicetree file
+###  3. Modify a board devicetree file
 Now that we found the `button-1` GPIO node in the board’s devicetree source file, we will modify its properties, and see how it changes the behavior of the button sample application.  We will change this pin to be active-high, and confirm that the button event in the app now occurs on the rising-edge of the button release.
 
 16.	The board devicetree file *mimxrt1060_evk.dts* is already open in the editor.  Modify the `gpios` property for the `button-1` node highlighted below, and change it to `GPIO_ACTIVE_HIGH`.  Save the file (Ctrl-S).
@@ -205,7 +207,7 @@ Now that we found the `button-1` GPIO node in the board’s devicetree source fi
     ![Stop Debug](./pictures/training-zephyr-stop-debugger.png)
     <br>
 
-##  4. Create a devicetree overlay file for UART baud rate
+###  4. Create a devicetree overlay file for UART baud rate
 In the last section, we changed the hardware configuration by modifying the board’s devicetree file.  That source file is used by every application built for that board.  That is a common method when working with a custom board, which would likely be managed in your personal repository, not in the public Zephyr repository.  For a custom board, it is best to clone an existing board using a similar SOC, like NXP’s EVK boards.  And then modify that new board’s files to match your hardware and applications.  For the specific steps to clone a board, see [Zephyr’s Board Porting Guide](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html).
 
 In this section, we will modify the devicetree using a different method: called an overlay file.  Overlays work with the existing devicetree files, rather than modifying the original files.  The devicetree properties in the overlay files will override the same settings in the board and SOC devicetree files.  Basically, the board files create a default hardware configuration used for most applications.  But if one application wants a change to the hardware configure, it can add an overlay file.  Since Zephyr has hundreds of sample and test applications that run on the same boards, some Zephyr applications use overlay files when hardware changes are required.  For example, the Zephyr ADC driver sample at [samples/drivers/adc/boards](https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/drivers/adc/boards) has many board overlay files for different boards, which specify the channel properties for the ADC example.  If you test your own application on an EVK, overlay files are a good option to configure the hardware for your needs.
@@ -343,7 +345,7 @@ Now that we learned how to confirm the default baud rate, and what that rate is,
         pinctrl-names = "default";
     };
     ```
-##  5. Clean up after lab
+###  5. Clean up after lab
 This Devicetree lab has completed.  But the following steps will clean up the VS Code workspace:
 
 43.	Stop the Debugger
@@ -367,4 +369,4 @@ This Devicetree lab has completed.  But the following steps will clean up the VS
 -	Webinar with more Devicetree training: [Application Portability Made Easy With Zephyr OS and NXP](https://www.nxp.com/design/training/application-portability-made-easy-with-zephyr-os-and-nxp:TIP-APPLICATION-PORTABILITY-MADE-EASY-WITH-ZEPHYR)   
 
 ---
-> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Getting-Started-RT1060)
+> Lab completed.  Return to the RT1060 Zephyr Labs Overview [Training Zephyr Getting Started RT1060](./Training-Getting-Started-RT1060.md)

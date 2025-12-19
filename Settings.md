@@ -1,3 +1,5 @@
+# Settings
+
 The NXP MCUXpresso for VS Code extension provides various settings you can use to set up the environment.
 
 To configure these settings, open the **Settings** editor from the Command Palette (Ctrl+Shift+P) with Preferences: Open Settings and search __MCUXpresso__.

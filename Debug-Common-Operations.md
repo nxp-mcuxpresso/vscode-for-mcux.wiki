@@ -1,8 +1,10 @@
+# Debug Common Operations
+
 Where possible, MCUXpresso for VS Code extension attempts to provide a common debug experience regardless of the used debug solution. In this section, we discuss some common debug operations and, where applicable, the particularities for each debug solution.
 
 ## DEBUG PROBES view
 
-DEBUG PROBES view displays all available probes, grouped by their provider (i.e. SEGGER, LinkServer, PEmicro). Initially, if software for them is not installed, the DEBUG PROBES view will visually indicate this information. Follow [dependencies installation](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation) chapter to find how to get MCUXpresso Installer and install the debug probes software.
+DEBUG PROBES view displays all available probes, grouped by their provider (i.e. SEGGER, LinkServer, PEmicro). Initially, if software for them is not installed, the DEBUG PROBES view will visually indicate this information. Follow [dependencies installation](./Dependency-Installation.md) chapter to find how to get MCUXpresso Installer and install the debug probes software.
 
 ![Debug probes software not installed](./pictures/nxp-debug-probes-na.png)
 
@@ -17,6 +19,16 @@ Each installed debug probe will display a documentation icon, linking to the ava
 The projects currently being debugged are shown under the corresponding probe. A refresh button will force re-reading the list of available probes.
 
 ![Debug refresh probes list](./pictures/nxp-debug-refresh-probes.png)
+
+## Clean-up debug
+
+MCUXpresso for VS Code extension provides a clean-up action that might be useful in case debug-related processes aren't properly terminated, and debug resources remain locked by those processes.
+
+The "Clean-up Debug" action is accessible through the Command Palette. The same functionality is also exposed as an UI action in the DEBUG PROBES view.
+
+![Clean-up Debug](./pictures/nxp-debug-probes-cleanup-debug.png)
+
+The "Clean-up Debug" action kills all debug-specific processes associated with LinkServer, PEmicro, and SEGGER J-Link debug connections. Moreover, depending on the type of projects (and their associated toolchains) present in the current workspace, the associated GDB clients will also be attempted to be killed.
 
 ## Reset debug probe selection
 
@@ -155,4 +167,4 @@ Sometimes you might need to debug without building the application. In this case
 
 If the project was built before, then a incremental build will not be performed, and the existing executable will be used to debug. Otherwise, the debug session will fail since in this case a build is required.
 
-[home](Home)
+

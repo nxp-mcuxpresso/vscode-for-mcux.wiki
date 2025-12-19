@@ -1,4 +1,6 @@
-#   Objectives
+# MCX Lab Facial Recognition
+
+##   Objectives
 In this lab, you will learn:
 - How to import an example in the VS Code workspace using Application Code Hub
 - How to build, clean, debug, and run the example
@@ -6,10 +8,10 @@ In this lab, you will learn:
 - How to navigate and edit files in the Explorer view
 - How to modify project/code related to the Neural Processing Unit (NPU)
 
-#   Facial Recognition Lab
+##   Facial Recognition Lab
 After successfully installing the VS Code extension for MCUXpresso, let’s go through the detailed steps to use NXP's Application Code Hub to run the Facial Recognition Lab on MCX FRDM board.
 
-##  1. Verify Installation
+###  1. Verify Installation
 
 The prework instructions should be completed before starting this lab.  The instructions walk through the installation for the required software.  
 After finishing, the system should have the following:
@@ -22,12 +24,12 @@ MCXUXpresso Installer - required to install 3rd party tools for MCUXpresso proje
 
 FRDM-MCXN947 SDK 2.14.0 - required to provide software libraries for middleware and drivers referenced in the example
 
-##  2. Import Project with Application Code Hub
-The Application Code Hub (ACH) repository enables engineers to easily find microcontroller software examples, code snippets, application software packs and demos developed by our in-house experts. This space provides a quick, easy and consistent way to find microcontroller applications. Find more information at [www.nxp.com/ach](www.nxp.com/ach)  
+###  2. Import Project with Application Code Hub
+The Application Code Hub (ACH) repository enables engineers to easily find microcontroller software examples, code snippets, application software packs and demos developed by our in-house experts. This space provides a quick, easy and consistent way to find microcontroller applications. Find more information at [www.nxp.com/ach](https://www.nxp.com/ach)  
 
 The MCUXpresso for VS Code extension has integrated the Application Code Hub into the development environment.  The extension provides an Import Wizard to simplify adding examples from the Application Code Hub.  The wizard handles the steps required to clone the selected project repository.  
 
->**_NOTE:_** The Application Code Hub examples are delivered from GitHub at [www.github.com/nxp-appcodehub](www.github.com/nxp-appcodehub) The integrated viewer makes it easier for customers to explore.  Alternatively, customers can manually add the projects using traditional methods to clone GitHub repositories and importing the local project folder.
+>**_NOTE:_** The Application Code Hub examples are delivered from GitHub at [www.github.com/nxp-appcodehub](https://www.github.com/nxp-appcodehub) The integrated viewer makes it easier for customers to explore.  Alternatively, customers can manually add the projects using traditional methods to clone GitHub repositories and importing the local project folder.
 
 Here are the steps to import a new Example from the Application Code Hub: 
 1. Go to the Quick Start Panel 
@@ -74,7 +76,7 @@ A ***Successful Conversion*** notification is displayed at the bottom of the scr
 ![ACH Succesful Convert](./pictures/mcx-gs-heartrate-1-successful-convert.png)
 
 
-## 3. Navigating a Project in VS Code
+### 3. Navigating a Project in VS Code
 The MCUXpresso for VS Code extension includes a PROJECTS section to help users access useful project information.  
 A user can review and modify project information with the following steps.
 
@@ -110,7 +112,7 @@ Go to Explorer -> Click on MCX N Face Recognition and you will find the Source f
 
 
 
-##  4. Build the application
+###  4. Build the application
 The *MCX Lab Facial Recognition* project needs to build the application image. After the code builds without any errors, the application can be run on the FRDM board. 
 
 If not done already, connect the USB-C cable to J17 to power the FRDM board. 
@@ -123,7 +125,7 @@ This provides power to the board and the onboard debugger provides a USB-UART br
     ![Build output](./pictures/mcx-gs-facedetect-build-2.png)
 
 
-##  5. Debug the application
+###  5. Debug the application
 This section uses the GDB debugger to connect to the MCU, and program the flash.  
 
 14.	Click the play icon to **Debug** the application:  
@@ -143,7 +145,7 @@ This section uses the GDB debugger to connect to the MCU, and program the flash.
 
 18. Record the NPU Inference Time/Latency for comparison
 
-## 6. Modify NPU
+### 6. Modify NPU
 In the Explorer tab, go to the imported project i.e., MCX-N-Face-Recognition and click on the file model_data.s  
 ![Find the file to modify the NPU model](./pictures/mcx-gs-facedetect-modify-npu-1.png)
 

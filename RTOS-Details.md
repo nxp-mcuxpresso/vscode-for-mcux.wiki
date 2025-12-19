@@ -1,3 +1,5 @@
+# RTOS Details
+
 The RTOS DETAILS view shows various information about RTOS Tasks/Threads.
 The view appears in the bottom pane, once a debug session is started, and disappears after debugging ends.
 

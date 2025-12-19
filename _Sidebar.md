@@ -34,6 +34,7 @@
   <summary>Project Management</summary>
 
 * [[Create Project]]
+* [[Component Management]]
 * [[MCUXpresso IDE Project Converter]]
 * [[New Project Wizard]]
 * [[Working with Pure CMake Projects]]

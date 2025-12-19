@@ -1,3 +1,5 @@
+# Flash
+
 Quick access links to program the flash or to fully erase the flash are available on the project context menu.
 
 ![Flash erase quick access options](./pictures/nxp-debug-program-erase.png)

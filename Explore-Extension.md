@@ -1,3 +1,5 @@
+# Explore Extension
+
 The NXP MCUXpresso for Visual Studio Code (VS Code) extension can be easily enabled by selecting the MCUXpresso for VS Code icon from the toolbar on the left side.
 This will open a view that contains the main contributions of the extension, including Quickstart Panel, Imported Repositories, Projects, Debug Probes, Device Tree, Image Info.
 
@@ -67,4 +69,4 @@ Provides a binary image analysis consisting of a static function callgraph, memo
 
 ![Image Info](./pictures/nxp-imageinfo.png)
 
-[home](Home)
+

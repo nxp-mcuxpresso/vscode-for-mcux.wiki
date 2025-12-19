@@ -1,3 +1,5 @@
+# Create Project
+
 PROJECTS view provides a suite of possibilities for creating or importing an application. Also, this view is responsible to manage the created projects in order to add/remove components, build, debug, remove existing ones.
 
 ## Import a project from source repository
@@ -19,13 +21,73 @@ You then have to fulfill some required fields:
 - **Choose a repository** - select from the imported source repository (can be MCUXpresso, Zephyr or a custom one)
 - **Choose a board** - select one listed here (the ones available within the selected repository)
 - **Choose a template** - this is the list of available project templates for selected repository/board from above
-- **App type** - choose "Repository application" if you want to use the application directly in the repository folder (example's sources will not be copied), "Freestanding application" if you want to keep the application in the MCUXpresso's workspace (example's sources will be copied) or "Workspace application" if you want to generate the project in the repository workspace (see [Zephyr Application Development](https://docs.zephyrproject.org/latest/develop/application/index.html) for details). If this field is not available, it means there is only a single option and this is chosen by default. At the time of writing this document, for MCUXpresso SDK older than 24.12 only "Freestanding" options is available, while for Matter only "Repository application" can be used. The rest of repositories have several options as described in each "Working with \<repository\>" documentation page. 
+- **App type** - application type selection 
 - **Name** - project name. This will be further referred in the workspace. If the project's name already exists, an error will indicate this
 - **Location** - path for the project. The path will be created if not exists. This field is available, unless the application is kept in repository. 
 - **Choose a toolchain** - select one of the already installed toolchains
 - **Open readme file after project is imported** - this option will open existing example readme in case it exists (when the project will be created, after pressing "Import" button); this option is unchecked by default
 
+## Application Types
 
+The following application types are available depending on the selected repository type:
+- `Repository application` - application is located directly in the repository folder (example's source code will not be copied)
+- `Freestanding application` - example's source code will be copied in the destination folder 
+- `Workspace application` - project is in the repository workspace (see [Zephyr Application Development](https://docs.zephyrproject.org/latest/develop/application/index.html) for details).
+- `Standalone application` - project is self-contained and independent of the repository.
+
+<table>
+  <tr>
+    <td align="center" rowspan="2" style="border: 1px solid;">&nbsp;Repository Type&nbsp;</td>
+    <td colspan="4" align="center" style="border: 1px solid;">&nbsp;Application Type&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid;">&nbsp;Repository&nbsp;</td>
+    <td style="border: 1px solid;">&nbsp;Freestanding&nbsp;</td>
+    <td style="border: 1px solid;">&nbsp;Workspace&nbsp;</td>
+    <td style="border: 1px solid;">&nbsp;Standalone&nbsp;</td>
+  </tr>
+  <tr>
+    <td align="center" style="border: 1px solid;">MCUXpresso SDK 2.x</td>
+    <td style="border: 1px solid;"></td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td style="border: 1px solid;"></td>
+    <td style="border: 1px solid;"></td>
+  </tr>
+  <tr>
+    <td align="center" style="border: 1px solid;">MCUXpresso SDK 24.12 to 25.09</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td style="border: 1px solid;"></td>
+    <td style="border: 1px solid;"></td>
+  </tr>
+  <tr>
+    <td align="center" style="border: 1px solid;">MCUXpresso SDK 25.12 and newer</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td style="border: 1px solid;"></td>
+    <td align="center" style="border: 1px solid;">✓</td>
+  </tr>
+  <tr>
+    <td align="center" style="border: 1px solid;">Zephyr</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td style="border: 1px solid;"></td>
+  </tr>
+  <tr>
+    <td align="center" style="border: 1px solid;">Matter</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td align="center" style="border: 1px solid;">✓</td>
+    <td style="border: 1px solid;"></td>
+    <td style="border: 1px solid;"></td>
+  </tr>
+</table>
+</p>
+If the "Application Type" field is not available, it means there is only a single option and this is chosen by default.
+
+>**Note:** For now, support for "Standalone application" is marked as "Experimental" and needs to be enabled first. To enable it go to Settings->Extensions->MCUXpresso for VS Code and check the "Enable Standalone Projects" checkbox.
+
+(import-an-existing-project)=
 ## Import an existing project
 
 Import an existing MCUXpresso project by selecting one of the following options:
@@ -73,6 +135,7 @@ Otherwise, a quick pick will appear listing the available projects in the given 
 
 > **Note:** Importing projects from installed repositories is not available using "Import Project from Folder". To import an SDK project, please use the "Import Example from Repository" option. 
 
+(export-a-project)=
 ## Export a project
 
 An existing project can be exported to an archive. This can be achieved by selecting a project, open context menu and select Project -> Export MCUXpresso Project Archive.
@@ -127,9 +190,9 @@ Debug configuration editing is achieved by using the built-in VS Code editor. Th
 
 ![Debug configuration editing](./pictures/nxp-debug-configuration-editing.png)
 
-## Changing toolchain
+## Toolchain Management
 
-One important aspect is the toolchain management. This extension is able to identify existing MCUXpresso SDK or Zephyr installed toolchains, depending on the selected repository type, or new ones can be identified. A user can select the desired toolchain when creating a new project or adding a new toolchain.
+One important aspect is the toolchain management. This extension is able to identify existing MCUXpresso SDK or Zephyr installed toolchains, depending on the selected repository type, and can also detect the user-added options. Users can choose their preferred toolchain either during project creation or when configuring an existing project.
 
 ![Toolchain selection](./pictures/nxp-import-toolchain.png)
 
@@ -137,7 +200,50 @@ Once the project is created, the toolchain selection is preserved in project set
 
 ![Toolchain settings](./pictures/nxp-import-toolchain-settings.png)
 
-From this point, the toolchain can be manually updated in this json file or using the *MCUXpresso for VS Code: Add/update build tool* from the command palette.
+### Changing the associated toolchain or Zephyr SDK for an existing project
+
+The associated toolchain or Zephyr SDK can be modified for an existing project. To change it, right-click on the project, navigate to "Configure", and select "Associate Toolchain" or "Associate Zephyr SDK". 
+
+![Associate toolchain](./pictures/nxp-associate-toolchain.png)
+
+![Zephyr Associate SDK](./pictures/nxp-zephyr-associate-sdk.png)
+
+A quick pick menu will appear with the following options:
+1. **Available toolchains or Zephyr SDKs** - Lists all toolchains or Zephyr SDKs currently installed on your system.
+2. **Add toolchain path...** - Allows you to manually specify a custom toolchain location.
+3. **Use recommended version** - Automatically detects and installs the recommended toolchain version for your project. This option ensures compatibility with the associated repository requirements. When selected, the extension will:
+   - Detect the recommended toolchain version from the repository information.
+   - Verify if the version is already installed on your system.
+   - Initiate an automatic installation process if the version is not found.
+   >**Note:** Automatic installation requires installer integration support to be enabled. See [Installer Integration NXP GitHub Documentation](./MCUXpresso-Installer-Integration.md) for more details.
+   - Once the recommended version is installed and detected, it will be automatically associated with your project.
+4. **Default Zephyr SDK** - Available only for Zephyr projects, this option allows you to use the default Zephyr SDK configuration, the build system will decide which Zephyr SDK to use from the installed ones.
+
+![Associate toolchain options](./pictures/nxp-associate-toolchain-options.png)
+
+![Zephyr SDK options](./pictures/nxp-zephyr-associate-sdk-options.png)
+
+### Toolchain and Zephyr SDK version validation when building a project
+
+When building a project, if the associated toolchain or Zephyr SDK version does not match the recommended version for that project, the extension will display a warning notification. This ensures that your project builds with the correct toolchain or Zephyr SDK configuration and helps avoid potential compatibility issues.
+
+![Toolchain version mismatch warning](./pictures/nxp-toolchain-version-warning.png)
+
+![Zephyr SDK version mismatch warning](./pictures/nxp-zephyr-sdk-version-warning.png)
+
+The notification will show:
+- The current toolchain or Zephyr SDK version associated with your project.
+- The recommended toolchain or Zephyr SDK version for your project.
+- Options to update or keep the current version.
+
+Selecting "Yes" triggers an automatic update to the recommended version. The extension will detect and install the recommended version if needed, following the same workflow as the "Use recommended version" option detailed in the "Changing the associated toolchain or Zephyr SDK for an existing project" section above.
+
+![Toolchain install notification](./pictures/nxp-toolchain-install-info.png)
+
+![Zephyr SDK install notification](./pictures/nxp-zephyr-sdk-install-info.png)
+
+Selecting "No" maintains the currently associated version for your project. 
+Additionally, you can select "Don't show again" to disable future version mismatch warnings for this specific project.
 
 ## Rename project
 
@@ -158,4 +264,3 @@ The following predefined variables are supported:
 - `${workspaceFolderBasename}` - the name of the current project
 - `${pathSeparator}` - the path separator used by the operating system
 
-[home](Home)

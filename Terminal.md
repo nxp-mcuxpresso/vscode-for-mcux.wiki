@@ -1,3 +1,5 @@
+# MCUXpresso Terminal
+
 MCUXpresso Terminal is designed to enable command-line interaction with imported repositories.
 
 Like any other terminal, it can be opened by navigating to Terminal -> New Terminal and selecting it from the menu.

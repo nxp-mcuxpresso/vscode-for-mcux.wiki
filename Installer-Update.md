@@ -1,3 +1,5 @@
+# Installer Update
+
 The installer is able to self-update whenever a new version is available. The update status can be checked in the toolbar of the application, in the top right corner.
 
 >**Note:** This update is different from components update. Components updates will be silently installed until a new version of the Installer is available. In order to continue to get components update, it is necessary to update the Installer to the latest version, using this feature. Once updated, components updates will resume.
@@ -57,4 +59,4 @@ After the updates are downloaded, the user will be notified via a console messag
 
 After closing the application, the updates will be applied automatically.
 
-[home](Home)
+

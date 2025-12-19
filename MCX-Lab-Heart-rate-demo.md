@@ -1,14 +1,16 @@
-#   Objectives
+# MCX Lab Heart Rate Demo
+
+##   Objectives
 In this lab, you will learn:
 - How to use Application Code Hub to import an example into the VS Code workspace
 - How to build, clean, debug, and run the example
 - How to connect the Serial Monitor for UART console
 - How FreeMASTER can be used as a real-time debug monitor and data visualization tool
 
-#   Heart Rate Monitor Lab
+##   Heart Rate Monitor Lab
 The NXP Application Code Hub provides a complete example of how to use the MCXA-153 microcontroller in a Heart Rate and SPO2 monitor application.  This lab will walk through the steps to import, build, program and debug the example.  The final section of the lab shows how to use FreeMASTER as a data-visualization tool for the acquired sensor data from the FRDM-MCXA153 evaluation board.
 
-##  1. Verify Installation
+###  1. Verify Installation
 
 The prework instructions should be completed before starting this lab.  The instructions walk through the installation for the required software.  
 After finishing, the system should have the following:
@@ -18,12 +20,13 @@ After finishing, the system should have the following:
 - FRDM-MCXA153 SDK 2.14.0 - required to provide software libraries for middleware and drivers referenced in the example
 - [Link to Installation and Preparation](./MCX-Lab-Installation-and-Preparation.md)  
 
-##  2. Import Project with Application Code Hub
-The Application Code Hub (ACH) repository enables engineers to easily find microcontroller software examples, code snippets, application software packs and demos developed by NXP in-house experts. This space provides a quick, easy and consistent way to find microcontroller applications. Find more information at [www.nxp.com/ach](www.nxp.com/ach)  
+(2-import-project-with-application-code-hub)=
+###  2. Import Project with Application Code Hub
+The Application Code Hub (ACH) repository enables engineers to easily find microcontroller software examples, code snippets, application software packs and demos developed by NXP in-house experts. This space provides a quick, easy and consistent way to find microcontroller applications. Find more information at [www.nxp.com/ach](https://www.nxp.com/ach)  
 
 The MCUXpresso for VS Code extension has integrated the Application Code Hub into the development environment.  The extension provides an Import Wizard to simplify adding examples from the Application Code Hub.  The wizard handles the steps required to clone the selected project repository.  
 
->**_NOTE:_** The Application Code Hub examples are delivered from GitHub at [www.github.com/nxp-appcodehub](www.github.com/nxp-appcodehub) The integrated viewer makes it easier for customers to explore.  Alternatively, customers can manually add the projects using traditional methods to clone GitHub repositories and importing the local project folder.
+>**_NOTE:_** The Application Code Hub examples are delivered from GitHub at [www.github.com/nxp-appcodehub](https://www.github.com/nxp-appcodehub) The integrated viewer makes it easier for customers to explore.  Alternatively, customers can manually add the projects using traditional methods to clone GitHub repositories and importing the local project folder.
 
 Here are the steps to import a new Example from the Application Code Hub:  
 1. Go to the Quick Start Panel 
@@ -70,7 +73,7 @@ At this time the wizard completes importing the project into the workspace.
 A ***Successful Conversion*** notification is displayed at the bottom of the screen.  It is important to recognize that the selected Heart Rate example is a working project within the MCUXpresso IDE (Eclipse based).  The VS Code extension has a ability to convert an existing project with a few requirements.  
 ![ACH Succesful Convert](./pictures/mcx-gs-facedetect-successful-convert.png)
 
-## 3. Navigating a Project in VS Code
+### 3. Navigating a Project in VS Code
 The MCUXpresso for VS Code extension includes a PROJECTS section to help users access useful project information.  
 A user can review and modify project information with the following steps.
 
@@ -110,7 +113,7 @@ To view the project files:
      ![Build project](./pictures/mcx-gs-heartrate-1-source-files.png)
 
 
-##  4. Build the application
+###  4. Build the application
 The *MCXA153 FreeMASTER Heart Rate* project needs to build the application image. After the code builds without any errors, the application can be run on the FRDM board.   
 
 The following steps require that you return to the MCUXpresso perspective by clicking the **MCUXpresso for VS Code** X icon in the left navigation pane.
@@ -123,7 +126,7 @@ The following steps require that you return to the MCUXpresso perspective by cli
 
     ![Build output](./pictures/mcx-gs-heartrate-1-build-success.png)
 
-##  5. Connect Serial Monitor to the board
+###  5. Connect Serial Monitor to the board
 To use the Serial Monitor integrated into VS Code:   
 1. Connect the **USB-C cable to J15** to power the FRDM board. 
 The onboard debugger provides a USB-UART bridge to interface with the Serial monitor.  
@@ -135,7 +138,7 @@ The onboard debugger provides a USB-UART bridge to interface with the Serial mon
 
      ![Serial Monitor](./pictures/mcx-gs-facedetect-build-3.png)
 
-##  6. Flash/Debug the Application
+###  6. Flash/Debug the Application
 This section uses the on-board debugger to connect to the MCU, and program the flash.  LinkServer from NXP manages the GDB server for communicating with the NXP MCULink on-board debug probe.  It includes support for flash programming.
 
 1. Click the play icon to **Debug** the application:
@@ -171,7 +174,7 @@ The following should be displayed in the SERIAL MONITOR tab after a finger is pl
      g_sample_count:251, hr:72 ecg:68, blood:81:
      ```
 
-## 7. FreeMASTER Data Visualization
+### 7. FreeMASTER Data Visualization
 FreeMASTER is a standalone application provided by NXP to help developers visualize, monitor and manipulate data available from their projects.  
 The Heart Rate example includes a **/freemaster** folder that helps users get started using the tool.  
 The settings in the Application Code Hub were established for an MCUXpresso IDE based project.  There are a few changes that need to be made after the project is converted to a VS Code project.  

@@ -1,3 +1,5 @@
+# Binary Utilities
+
 Context menu on the object or executable files provides various operations that can be done using different binary utilities:
 - **Create binary** - generates the binary format file invoking *objcopy* utility
 - **Create hex** - generates the hex format file invoking *objcopy* utility
@@ -9,4 +11,3 @@ Context menu on the object or executable files provides various operations that 
 
 ![Binary utilities](./pictures/nxp-build-binary-utilities.png)
 
-[home](Home)

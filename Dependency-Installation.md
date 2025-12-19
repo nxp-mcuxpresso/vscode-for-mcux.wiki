@@ -1,3 +1,5 @@
+# MCUXpresso Installer
+
 In addition to the extension itself, some extra tools and software components are required for the full development flow within VS Code.
 
 All of these dependencies are managed by the MCUXpresso Installer tool, designed to guide you through the installation process.
@@ -30,7 +32,7 @@ This provides options to install:
 
 MCUXpresso Installer involves a few steps, aiming to install (or upgrade to a minimal required version) the dependencies.
 
-### Default view:
+## Default view
 
 ![MCUXpresso Installer](./pictures/nxp-installer.png)
 
@@ -42,7 +44,7 @@ In order to select the version of the package to be installed, you can click on 
 
 The "Install" button installs all components from selected packages that do not already exist at the required versions.
 
-### Custom view:
+## Custom view
 
 ![MCUXpresso Installer](./pictures/nxp-installer-details.png)
 
@@ -65,10 +67,10 @@ Special case: to avoid inconsistencies, when a package is deselected, its compon
 
 The detailed panel is shown when the user clicks "Show details", and hidden when the "Hide details" button is clicked.
 
-## Software kits environments:
+## Software kits environments
 - **MCUXpresso SDK Developer** - it contains necessary dependencies for users targeting to develop applications based on [MCUXpresso SDK](https://mcuxpresso.nxp.com).
 - **Zephyr Developer** - aims to create an environment for [Zephyr RTOS](https://www.zephyrproject.org/) based applications.
-- **Matter Developer** - includes the necessary components that must be installed to set up a development environment for [**Matter**](https://project-chip.github.io/connectedhomeip-doc/index.html) applications.
+- **Matter Developer** - includes the necessary components that must be installed to set up a development environment for [Matter](https://project-chip.github.io/connectedhomeip-doc/index.html) applications.
 
 ### MCUXpresso Virtual Environment
 Pip, west and other Python requirements are installed in a Python virtual environment located on:
@@ -185,23 +187,23 @@ The feature is available on all platforms:
 -   Linux: A desktop shortcut in the user's desktop environment
 -   macOS: An application included in the disk image file
 
-## ARM components:
+## ARM components
 - [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) - toolchain for MCUXpresso SDK development plus NXP extension pack used to provide extra functionalities (i.e. additional runtime libraries, semihosting, trace, multicore, etc.).
 - **Standalone Toolchain Add-ons** - NXP toolchain extension pack used to provide extra functionalities that can be used on top of an Arm GNU Toolchain distribution (i.e. runtime libraries, semihosting, trace, multicore, etc.). Although it is built and tested with a particular baseline version of Arm GNU Toolchain (which also gives this pack version number) it can be also copied on top of a user custom Arm GNU Toolchain version in order to benefit on all provided MCUXpresso for VS Code extension functionalities. To achieve this, be sure the content of this archive is unzipped and copied on top of the desired Arm GNU Toolchain root installed file layout.
 >**Note:** Multiple versions of [**Arm GNU Toolchain**](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) and **Standalone Toolchain Add-ons** are available to download and install.\
 The latest version of the **ARM Components** is available on all operating systems, while version 13.2 is unavailable on **Ubuntu 24.04** due to missing system dependencies.
 
-## Debug probes software:
+## Debug probes software
 - [**LinkServer**](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER) - GDB server and low level debug utilities for NXP debug probes.
 - [**Segger J-Link**](https://www.segger.com/) - software pack for J-Link debug probes.
 - [**PEmicro**](https://www.pemicro.com) - PEmicro's GDB Server to debug supported NXP ARM Cortex-M processor targets
-## Standalone Tools:
+## Standalone Tools
 - [**MCUXpresso Configuration Tools**](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-config-tools-pins-clocks-and-peripherals:MCUXpresso-Config-Tools) - pin, clock, peripheral, memory and trusted execution configuration utilities.
 - [**MCUXpresso Secure Provisioning Tool**](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING) - GUI and utilities for securing application code and provisioning devices.
 - [**GUI Guider**](https://www.nxp.com/design/design-center/software/development-software/gui-guider:GUI-GUIDER) - HMI design tool for embedded GUI and host-side FreeMASTER visualization design using LVGL.
 - [**FreeMASTER**](https://www.nxp.com/design/design-center/software/development-software/freemaster-run-time-debugging-tool:FREEMASTER) - Real-time debug monitor that enables runtime visualization and control of application variables.
 
-# Package and component status, version and updates
+## Package and component status, version and updates
 
 Each package and component indicates with a colored badge its update status as following:
 
@@ -216,6 +218,10 @@ Each package and component indicates with a colored badge its update status as f
 - ![yellowbadge](./pictures/nxp-installer-badge-yellow.png) **(yellow badge)**: package or component with an older version than the latest one available. Tooltip indicates component installed version and newer available version. If this component is intended to be used, it is recommended to update it. In case of package, the tooltip indicates which components have available updates.
 
     ![MCUXpresso Installer Component Lower](./pictures/nxp-installer-comp-lower.png)
+
+- ![bluebadge](./pictures/nxp-installer-badge-blue.png) **(blue badge)**: package or component with an older version than the latest one available. Tooltip indicates that the component needs a manual update. If this component is intended to be used, it is recommended to update it. In case of package, the tooltip indicates which components have available updates.
+
+    ![MCUXpresso Installer Component Lower](./pictures/nxp-installer-comp-manual-update.png)
 
 - ![redbadge](./pictures/nxp-installer-badge-red.png) **(red badge)**: package or component does not meet minimum required version or the versions are incompatible. Tooltip indicates the minimum required version. If this component is intended to be used, it is highly recommended to update it. In case of package, the tooltip indicates which components need to be updated.
 
@@ -250,7 +256,7 @@ All operations are also available as keyboard shortcuts:
 
 ![MCUXpresso Installer Console Menu](./pictures/nxp-installer-console-menu.png)
 
-# Undoing the latest installation
+## Undoing the latest installation
 The **Undo latest installation** feature offers the possibility to automatically revert the components installed during the latest installation process.
 
 >**Revert** : Completely uninstall the specified component, maintaining the older versions of the component, which already existed prior to the latest installation process.\
@@ -274,11 +280,10 @@ After the completion of the undo process, a list of such components is presented
 These components can be **manually removed** by the user.\
 ![MCUXpresso Installer Undo Warning](./pictures/nxp-installer-undo-warning.png)
 
-# Dark/light theme
+## Dark/light theme
 
 From the top toolbar, user can switch between dark and light themes.
 
 ![MCUXpresso Installer Theme Dark](./pictures/nxp-installer-theme.png)
 ![MCUXpresso Installer Theme Light](./pictures/nxp-installer-theme-light.png)
 
-[home](Home)

@@ -1,3 +1,5 @@
+# Working with Zephyr
+
 Zephyr is a small real-time operating system for connected, resource-constrained and embedded devices supporting multiple architectures, published on the [Zephyr Project website](https://www.zephyrproject.org).
 
 The purpose of this extension is to provide a full development flow experience, starting from installing tools, source repository, capability to create and manage projects, source configuration management, build and debug applications.
@@ -73,7 +75,7 @@ To open Kconfig graphical interface go to the context menu of the project and se
 
 ## Changing the associated Zephyr SDK for an existing project
 
-When importing a project or an example from the repository you are required to choose a Zephyr SDK to be associated to the project, but you may also change the Zephyr SDK for an existing project. To do this go to the context menu of the project, select "Configure" and then "Associate Zephyr SDK", you should now see the available Zephyr SDKs options and select the desired value.
+When importing a project or an example from the repository you are required to choose a Zephyr SDK to be associated to the project. The associated Zephyr SDK can be modified later for an existing project. To change it, right-click on the project, navigate to "Configure", and select "Associate Zephyr SDK". For more details, please refer to the [Toolchain Management Documentation](./Create-Project.md#toolchain-management).
 
 ![Zephyr Associate SDK](./pictures/nxp-zephyr-associate-sdk.png)
 
@@ -85,7 +87,7 @@ You can also change the repository associated to an existing project. To do this
 
 ## Debug the project
 
-For debugging the project, the standard steps described in [debug](https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Debug) documentation section should be followed.
+For debugging the project, the standard steps described in [debug](./Debug.md) documentation section should be followed.
 
 ## Change board
 
@@ -165,4 +167,3 @@ Example command to build the project appears in green. The command is constructe
 
 ![Build in terminal](./pictures/nxp-terminal-zephyr-build-project.png)
 
-[home](Home)

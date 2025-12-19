@@ -1,7 +1,9 @@
+# MCUXpresso Installer Integration
+
 The MCUXpresso for VS Code extension provides a robust integration with the MCUXpresso Installer for automatic dependency verification. The integration is currently ***experimental***.
 
 ## Prerequisites
-The integration requires at least extension version 25.09 and MCUXpresso Installer version 25.09.
+The integration requires at least extension version 25.12 and MCUXpresso Installer version 25.12.
 
 ## Dependency Verification
 

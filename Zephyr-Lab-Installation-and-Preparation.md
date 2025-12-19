@@ -9,7 +9,7 @@ The necessary installations include:
 - Zephyr Repository in VS Code
 - (Optional) MCUXpresso SDK Repository in VS Code
 
-# Software Versions
+## Software Versions
 
 This lab guide was written with the following versions
 - MCUXpresso extension for VS Code v25.3.72
@@ -19,7 +19,7 @@ This lab guide was written with the following versions
 - LinkServer v25.3.31
 
 
-# Zephyr Revision
+## Zephyr Revision
 
 Before importing the Zephyr repository, determine the Zephyr revision to checkout.  Upstream Zephyr manages the revisions with Git: Zephyr releases have Git tags for the versions, or the latest code is in the `main` branch.
 
@@ -28,9 +28,9 @@ For development, it is ideal to use a Zephyr release.  Releases go through the Z
 One resource available to confirm support in different revisions is the Zephyr Project documentation.  For example, the [Supported Boards and Shields](https://docs.zephyrproject.org/latest/boards/index.html) is a living document for the hardware currently in the `main` branch, and is updated frequently.
 
 
-# Installation Steps
+## Installation Steps
 
-## VS Code and MCUXpresso extension
+### VS Code and MCUXpresso extension
 
 1.   To install Visual Studio Code (VS Code), download the installer here: https://code.visualstudio.com/download	
 
@@ -44,7 +44,7 @@ One resource available to confirm support in different revisions is the Zephyr P
     The MCUXpresso extension will be added to the installed list after successful installation.
     <br/>
 
-## Zephyr dependencies and debugger tools
+### Zephyr dependencies and debugger tools
 
 Zephyr development environment needs some host dependencies like: CMake, Python, Devicetree, Zephyr SDK, and other… LinkServer is also required to debug with the NXP on-board probes.
 
@@ -61,7 +61,7 @@ Zephyr development environment needs some host dependencies like: CMake, Python,
 
 5.  Restart VS Code to enable the changes to environment variables.
 
-#  Import the software repositories
+##  Import the software repositories
 
 6.	To import the Zephyr repository, open the MCUXpresso view in VS Code and click **Import Repository** in the Quickstart Panel.
 
@@ -75,7 +75,7 @@ Zephyr development environment needs some host dependencies like: CMake, Python,
 > **Note** This import step takes a long time to clone the Zephyr repo, and dependency repos (currently 70!).  VS Code shows a progress bar pop-up with the status of the West tool as it clones all the repos. The repository should be added to the Imported Repository view once the import is successful. <br/>
 
 
-8.	Optionally, the MCUXpresso SDK repository can be imported the same way.  This is not required when working with Zephyr.  But the debugger guide in [Training Zephyr Getting Started](./Training-Zephyr-Getting-Started) shows how to add the Peripheral Register view to the debugger, and this requires some SVD files located in the MCUXpresso SDK repository.  
+8.	Optionally, the MCUXpresso SDK repository can be imported the same way.  This is not required when working with Zephyr.  But the debugger guide in [Training Zephyr Getting Started](./Training-Zephyr-Getting-Started.md) shows how to add the Peripheral Register view to the debugger, and this requires some SVD files located in the MCUXpresso SDK repository.  
 
 Select the following board settings to import the MCUXpresso SDK repository:
 -	`Repository` select **MCUXpresso SDK - 24.12 or newer** 
@@ -96,4 +96,4 @@ Select the following board settings to import the MCUXpresso SDK repository:
 10.	To ensure successful installation, follow the steps in the Hello World guide to run the hello_world example from the Zephyr repo.
 
 
-> Lab completed.  Return to the Zephyr Labs Overview [Training Zephyr Getting Started](./Training-Zephyr-Getting-Started)
+> Lab completed.  Return to the Zephyr Labs Overview [Training Zephyr Getting Started](./Training-Zephyr-Getting-Started.md)
