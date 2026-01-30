@@ -1,3 +1,3 @@
 # MCUXpresso for Visual Studio Code
 
-MCUXpresso tools extension for Microsoft Visual Studio Code provides an easy and fast way to create, build and debug applications based on [MCUXpresso SDK](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-software-development-kit-sdk:MCUXpresso-SDK), [Zephyr](https://www.zephyrproject.org/) or [Matter](https://docs.mcuxpresso.nxp.com/matter/latest/html/index.html) projects.
+Documentation migrated to [MCUXpresso for VS Code documentation](https://mcuxpresso.nxp.com/mcux-vscode/latest/html/index.html). Please follow this link for product documentation and release notes.
